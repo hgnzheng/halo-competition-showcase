@@ -1258,3 +1258,14 @@ nav .short {
     text-align: right;
   }
 }
+/* Keep the keyboard focus ring fully visible inside the scrolling section bar */
+nav a:focus-visible {
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+/* Phones and tablets open track details in a dialog; keep the side panel hidden before the page finishes loading so it doesn't flash and jump */
+@media (max-width: 960px) {
+  .optgrid > .details {
+    display: none;
+  }
+}
