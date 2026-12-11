@@ -1,0 +1,62 @@
+{
+  "NCT06158841": {
+    "choice": 0,
+    "observedBy": "2026-09-03",
+    "endpointId": "test_s26_NCT06158841_108"
+  },
+  "NCT05066308": {
+    "choice": 1,
+    "observedBy": "2026-07-10",
+    "endpointId": "test_s26_NCT05066308_2"
+  },
+  "NCT06930612": {
+    "choice": 0,
+    "observedBy": "2026-08-09",
+    "endpointId": "test_s26_NCT06930612_263"
+  },
+  "NCT07480096": {
+    "choice": 0,
+    "observedBy": "2026-07-07",
+    "endpointId": "test_s26_NCT07480096_211"
+  },
+  "NCT04309864": {
+    "choice": 1,
+    "observedBy": "2026-10-09",
+    "endpointId": "fall26_NCT04309864_om0_an0"
+  },
+  "NCT05382221": {
+    "choice": 1,
+    "observedBy": "2026-11-12",
+    "endpointId": "fall26_NCT05382221_om3_an0"
+  },
+  "NCT03746535": {
+    "choice": 1,
+    "observedBy": "2026-10-16",
+    "endpointId": "fall26_NCT03746535_om0_an0"
+  },
+  "NCT05619497": {
+    "choice": 1,
+    "observedBy": "2026-11-04",
+    "endpointId": "fall26_NCT05619497_om1_an0"
+  },
+  "NCT06090604": {
+    "choice": 1,
+    "observedBy": "2026-11-18",
+    "endpointId": "fall26_NCT06090604_om0_an3"
+  },
+  "NCT06101823": {
+    "choice": 1,
+    "observedBy": "2026-09-11",
+    "endpointId": "fall26_NCT06101823_om0_an0"
+  },
+  "NCT06444529": {
+    "choice": 0,
+    "observedBy": "2026-11-10",
+    "endpointId": "fall26_NCT06444529_om0_an0"
+  },
+  "NCT06826742": {
+    "choice": 1,
+    "observedBy": "2026-10-21",
+    "endpointId": "fall26_NCT06826742_om0_an0"
+  }
+}

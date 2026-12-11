@@ -1,0 +1,6 @@
+[
+ {"capability":"code","source":"React + Vite static site","outcome":"migrated to TanStack Start routes","status":"done","next_action":"none"},
+ {"capability":"routes","source":"hash sections #optimization..#partners","outcome":"real pages /, /forecasts, /trials, /code, /partners","status":"done","next_action":"none"},
+ {"capability":"bundled data","source":"src/data/verified_metrics.json, public/outcomes.json","outcome":"copied unchanged","status":"done","next_action":"none"},
+ {"capability":"schema/records/auth/storage/providers/secrets","source":"none detected","outcome":"not applicable","status":"verified","next_action":"none"}
+]

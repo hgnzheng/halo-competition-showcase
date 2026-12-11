@@ -1,0 +1,2650 @@
+{
+  "tracks": [
+    {
+      "id": "opt-hf",
+      "name": "Qwen3.5-35B-A3B",
+      "row": "qwen3.5-35b-a3b-sft-ep8",
+      "lock": {
+        "gain": 8.16483737573369,
+        "peak": 11.110690841061881,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "devices": 8,
+        "vram": 68.27411985397339,
+        "rate": 9029.332928827564,
+        "repeats": 3,
+        "commit": "8bd45bb883ee95b70f65c120d12b43fc18ab04a3",
+        "points": [
+          {
+            "key": "1024x1",
+            "base": 378.39952886910044,
+            "head": 2214.711842486098,
+            "before": 71.55600643157959,
+            "after": 61.977588176727295,
+            "speedup": 5.852839851849372
+          },
+          {
+            "key": "1024x7",
+            "base": 1279.5097057133182,
+            "head": 9029.332928827564,
+            "before": 73.4379620552063,
+            "after": 66.6945915222168,
+            "speedup": 7.056869430930788
+          },
+          {
+            "key": "2048x1",
+            "base": 402.52334273643345,
+            "head": 4250.783349366037,
+            "before": 71.55628108978271,
+            "after": 63.71532583236694,
+            "speedup": 10.56033998045522
+          },
+          {
+            "key": "2048x3",
+            "base": 1119.831743008796,
+            "head": 8384.801443045317,
+            "before": 71.55734920501709,
+            "after": 67.22781085968018,
+            "speedup": 7.48755471113615
+          },
+          {
+            "key": "4096x1",
+            "base": 555.3433108983629,
+            "head": 6170.247838043422,
+            "before": 71.55683040618896,
+            "after": 65.09887552261353,
+            "speedup": 11.110690841061881
+          },
+          {
+            "key": "8192x1",
+            "base": null,
+            "head": 8595.116045232717,
+            "before": null,
+            "after": 68.27411985397339,
+            "speedup": null
+          },
+          {
+            "key": "16384x1",
+            "base": null,
+            "head": null,
+            "before": null,
+            "after": null,
+            "speedup": null
+          },
+          {
+            "key": "32768x1",
+            "base": null,
+            "head": null,
+            "before": null,
+            "after": null,
+            "speedup": null
+          }
+        ],
+        "ref": "40981753c94a"
+      },
+      "profile": {
+        "scope": "Separate trace · 2048x1 · 646c8b41 · longest kernels on rank 0",
+        "unit": "ms",
+        "rows": {
+          "Adam optimizer": 44.1422216796875,
+          "NCCL reduce-scatter": 30.7257685546875,
+          "Vectorized elementwise": 25.8046962890625,
+          "CUTLASS device kernel": 18.6186572265625,
+          "DeepEP combine": 17.77473046875
+        },
+        "ref": "0a3789ad6cdd"
+      },
+      "status": "Pending final lock",
+      "screen": null,
+      "screenRef": null,
+      "diagnostic": null,
+      "diagnosticRefs": []
+    },
+    {
+      "id": "opt-inkling",
+      "name": "Inkling-2-Mini",
+      "row": "inkling2-mini-sft-lora-1gpu",
+      "lock": {
+        "gain": 3.6809303136801117,
+        "peak": 6.1883342133177885,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "devices": 1,
+        "vram": 78.09655094146729,
+        "rate": 7438.132834844998,
+        "repeats": 3,
+        "commit": "09adc6d13c09938f20e019ad248ac434bdf4f9e5",
+        "points": [
+          {
+            "key": "1024x1",
+            "base": 1010.9727054998648,
+            "head": 6256.236982175262,
+            "before": 53.628260135650635,
+            "after": 63.19748830795288,
+            "speedup": 6.1883342133177885
+          },
+          {
+            "key": "1024x6",
+            "base": 2347.112943396627,
+            "head": 7257.273447975667,
+            "before": 75.47375345230103,
+            "after": 77.9646143913269,
+            "speedup": 3.092000096711706
+          },
+          {
+            "key": "2048x1",
+            "base": 1784.4768888947133,
+            "head": 7438.132834844998,
+            "before": 57.99736261367798,
+            "after": 64.62470769882202,
+            "speedup": 4.168242738885849
+          },
+          {
+            "key": "2048x3",
+            "base": 2409.561430645382,
+            "head": 7028.767410012882,
+            "before": 75.47374963760376,
+            "after": 78.07010889053345,
+            "speedup": 2.917031838499457
+          },
+          {
+            "key": "4096x1",
+            "base": 2317.3253878336486,
+            "head": 6730.813645380237,
+            "before": 66.73558282852173,
+            "after": 78.09655094146729,
+            "speedup": 2.904561301886283
+          },
+          {
+            "key": "8192x1",
+            "base": null,
+            "head": 6507.178278201809,
+            "before": null,
+            "after": 78.00130462646484,
+            "speedup": null
+          },
+          {
+            "key": "16384x1",
+            "base": null,
+            "head": 4067.698470884317,
+            "before": null,
+            "after": 77.37357521057129,
+            "speedup": null
+          },
+          {
+            "key": "32768x1",
+            "base": null,
+            "head": null,
+            "before": null,
+            "after": null,
+            "speedup": null
+          }
+        ],
+        "ref": "951be7a76cdd"
+      },
+      "profile": {
+        "scope": "Separate trace · 4096x1 · 1e594c7c · share of summed device time",
+        "unit": "%",
+        "rows": {
+          "Matrix multiplication": 36.67235799407634,
+          "Other kernels": 28.47883085017692,
+          "Elementwise": 8.189043473595374,
+          "Key and value gradients": 6.314919244429918,
+          "Transpose": 5.776838657565614,
+          "Query gradients": 5.634949421366062,
+          "Quantization": 5.477750189440306,
+          "RMS kernels": 3.3328409176353526,
+          "Normalization": 0.0064170494002483
+        },
+        "ref": "6d5bf38d533b"
+      },
+      "status": "Pending final lock",
+      "screen": null,
+      "screenRef": null,
+      "diagnostic": null,
+      "diagnosticRefs": []
+    },
+    {
+      "id": "opt-gemma",
+      "name": "Gemma-4-26B-A4B",
+      "row": "gemma4-26b-a4b-sft-ep8",
+      "lock": {
+        "gain": 1.4853078736561334,
+        "peak": 1.6052782274801807,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "devices": 8,
+        "vram": 72.37943744659424,
+        "rate": 9154.537522226081,
+        "repeats": 3,
+        "commit": "89b40f3b2795b7e3bc9beccecf1bf40f273638c2",
+        "points": [
+          {
+            "key": "1024x1",
+            "base": 2379.4112648060786,
+            "head": 3172.7628599155423,
+            "before": 34.03673076629639,
+            "after": 34.278865814208984,
+            "speedup": 1.3334234845585307
+          },
+          {
+            "key": "1024x4",
+            "base": 5702.773117776623,
+            "head": 9154.537522226081,
+            "before": 63.277698040008545,
+            "after": 54.96439743041992,
+            "speedup": 1.6052782274801807
+          },
+          {
+            "key": "2048x1",
+            "base": 4354.9121477577,
+            "head": 6416.296273978956,
+            "before": 44.697810649871826,
+            "after": 41.32758808135986,
+            "speedup": 1.4733468911152758
+          },
+          {
+            "key": "2048x2",
+            "base": 6249.269074475417,
+            "head": 8965.922001217037,
+            "before": 64.98010206222534,
+            "after": 55.749390602111816,
+            "speedup": 1.4347153074009162
+          },
+          {
+            "key": "4096x1",
+            "base": 5502.401364769723,
+            "head": 8791.14664179205,
+            "before": 68.74344635009766,
+            "after": 56.80857276916504,
+            "speedup": 1.597692727048086
+          },
+          {
+            "key": "8192x1",
+            "base": null,
+            "head": 4278.859504844891,
+            "before": null,
+            "after": 72.37943744659424,
+            "speedup": null
+          },
+          {
+            "key": "16384x1",
+            "base": null,
+            "head": null,
+            "before": null,
+            "after": null,
+            "speedup": null
+          },
+          {
+            "key": "32768x1",
+            "base": null,
+            "head": null,
+            "before": null,
+            "after": null,
+            "speedup": null
+          }
+        ],
+        "ref": "6bccbfbca05a"
+      },
+      "profile": {
+        "scope": "Separate trace · 1024x1 · rank 0 · sum of kernel durations including overlaps",
+        "unit": "ms",
+        "rows": {
+          "DeepEP": 1935.3421209999997,
+          "NCCL collectives": 921.4853839999998,
+          "Attention": 883.3933649999994,
+          "Other kernels": 883.3882419999998,
+          "Other CUTLASS": 308.7872419999999,
+          "Adam optimizer": 269.00428500000004,
+          "Elementwise": 168.1143599999998
+        },
+        "ref": "2aa216f9b607"
+      },
+      "status": "Pending final lock",
+      "screen": null,
+      "screenRef": null,
+      "diagnostic": null,
+      "diagnosticRefs": []
+    },
+    {
+      "id": "opt-nemotron",
+      "name": "Nemotron-3.5-Lightning",
+      "row": "nemotron-3.5-lightning-sft-ep8",
+      "lock": {
+        "gain": 1.1276627677549107,
+        "peak": 1.1457291175600777,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "devices": 8,
+        "vram": 64.85544157028198,
+        "rate": 8302.958381887178,
+        "repeats": 3,
+        "commit": "f0ca9b261a3cc7798a5ce08b7cdfd2732a0fc97e",
+        "points": [
+          {
+            "key": "1024x1",
+            "base": 2169.9016335886445,
+            "head": 2447.1824082231506,
+            "before": 35.98045206069946,
+            "after": 38.03225088119507,
+            "speedup": 1.1277849513279232
+          },
+          {
+            "key": "1024x16",
+            "base": 7115.110794665784,
+            "head": 8079.806604514535,
+            "before": 50.31454420089722,
+            "after": 49.39735746383667,
+            "speedup": 1.1355840882438522
+          },
+          {
+            "key": "2048x1",
+            "base": 3946.7098670814653,
+            "head": 4386.2708763181745,
+            "before": 35.95597219467163,
+            "after": 38.179277420043945,
+            "speedup": 1.1113740366128706
+          },
+          {
+            "key": "2048x12",
+            "base": 7246.877341800473,
+            "head": 8302.958381887178,
+            "before": 61.10183095932007,
+            "after": 59.68113088607788,
+            "speedup": 1.1457291175600777
+          },
+          {
+            "key": "4096x1",
+            "base": 5668.589831477817,
+            "head": 6279.220342192492,
+            "before": 36.35817193984985,
+            "after": 37.70772314071655,
+            "speedup": 1.1077217665889019
+          },
+          {
+            "key": "4096x7",
+            "base": 7204.452950640988,
+            "head": 8186.1793953977785,
+            "before": 66.51391172409058,
+            "after": 64.85544157028198,
+            "speedup": 1.1362666189206558
+          },
+          {
+            "key": "8192x1",
+            "base": 6440.162918342412,
+            "head": 7238.628913004802,
+            "before": 39.631396770477295,
+            "after": 42.073129653930664,
+            "speedup": 1.123982266409481
+          },
+          {
+            "key": "8192x3",
+            "base": 6959.128979681225,
+            "head": 7922.4246774862,
+            "before": 61.089928150177,
+            "after": 59.683170318603516,
+            "speedup": 1.1384218773092922
+          },
+          {
+            "key": "16384x1",
+            "base": 6602.508786605604,
+            "head": 7412.4323039336105,
+            "before": 50.3086462020874,
+            "after": 49.389732837677,
+            "speedup": 1.1226690555824907
+          },
+          {
+            "key": "32768x1",
+            "base": null,
+            "head": null,
+            "before": null,
+            "after": null,
+            "speedup": null
+          }
+        ],
+        "ref": "af569e77a37c"
+      },
+      "profile": null,
+      "status": "Pending final lock",
+      "screen": null,
+      "screenRef": null,
+      "diagnostic": null,
+      "diagnosticRefs": []
+    },
+    {
+      "id": "opt-meta",
+      "name": "Muse-Glimmer-30B",
+      "row": "muse-glimmer-30b-sft-tp2",
+      "lock": null,
+      "profile": null,
+      "status": "Pending final lock",
+      "screen": {
+        "1024x1": 1.290699828363725,
+        "4096x1": 9.41801034372169
+      },
+      "screenRef": "7193a7728def",
+      "diagnostic": null,
+      "diagnosticRefs": []
+    },
+    {
+      "id": "opt-gpt-oss",
+      "name": "GPT-OSS-20B",
+      "row": "gpt-oss-20b-sft-ep8",
+      "lock": null,
+      "profile": null,
+      "status": "Pending final lock",
+      "screen": null,
+      "screenRef": null,
+      "diagnostic": {
+        "key": "1024x1",
+        "base": 3368.005553649788,
+        "head": 2517.2932533604458,
+        "before": 23.739859580993652,
+        "after": 25.537402629852295,
+        "speedup": null
+      },
+      "diagnosticRefs": [
+        "b3e136f21e1c",
+        "20952c06b26c",
+        "20aba6110e63",
+        "3e07e041ad32",
+        "14482d7a55a3",
+        "39ffe7fee77f"
+      ]
+    }
+  ],
+  "panels": [
+    {
+      "name": "Summer",
+      "n": 269,
+      "trials": 103,
+      "scores": [
+        {
+          "name": "MEXA-CTP (refit/released)",
+          "family": "Published",
+          "n": 264,
+          "trials": 99,
+          "f1": 0.662835,
+          "balanced": 0.667571,
+          "auc": 0.757822,
+          "brier": 0.218992,
+          "interval": [
+            0.527405,
+            0.774706
+          ],
+          "ref": "5bca080e15d7",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "MEXA-CTP (transfer/released)",
+          "family": "Published",
+          "n": 264,
+          "trials": 99,
+          "f1": 0.666667,
+          "balanced": 0.670515,
+          "auc": 0.729537,
+          "brier": 0.225524,
+          "interval": [
+            0.529048,
+            0.779408
+          ],
+          "ref": "5bca080e15d7",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "SPOT (transfer)",
+          "family": "Published",
+          "n": 264,
+          "trials": 99,
+          "f1": 0.681745,
+          "balanced": 0.684599,
+          "auc": 0.713028,
+          "brier": 0.2251,
+          "interval": [
+            0.54343,
+            0.795201
+          ],
+          "ref": "5bca080e15d7",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "SPOT (refit)",
+          "family": "Published",
+          "n": 264,
+          "trials": 99,
+          "f1": 0.662835,
+          "balanced": 0.667571,
+          "auc": 0.666561,
+          "brier": 0.24301,
+          "interval": [
+            0.527405,
+            0.774706
+          ],
+          "ref": "5bca080e15d7",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Base-Rate Prior",
+          "family": "Traditional",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.31202,
+          "balanced": 0.5,
+          "auc": 0.5,
+          "brier": 0.251353,
+          "interval": [
+            0.242038,
+            0.368545
+          ],
+          "ref": "2f58f823d0ab",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Metadata LogisticRegression",
+          "family": "Traditional",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.617514,
+          "balanced": 0.617514,
+          "auc": 0.700652,
+          "brier": 0.219527,
+          "interval": [
+            0.48913,
+            0.729205
+          ],
+          "ref": "2f58f823d0ab",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Metadata LightGBM",
+          "family": "Traditional",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.594706,
+          "balanced": 0.598584,
+          "auc": 0.674863,
+          "brier": 0.228368,
+          "interval": [
+            0.459364,
+            0.712207
+          ],
+          "ref": "2f58f823d0ab",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Protocol TF-IDF + LogisticRegression",
+          "family": "Traditional",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.635456,
+          "balanced": 0.654734,
+          "auc": 0.692958,
+          "brier": 0.231867,
+          "interval": [
+            0.511712,
+            0.7366
+          ],
+          "ref": "2f58f823d0ab",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Hybrid TF-IDF(SVD64) + Metadata LightGBM",
+          "family": "Traditional",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.630121,
+          "balanced": 0.652727,
+          "auc": 0.717492,
+          "brier": 0.222322,
+          "interval": [
+            0.511991,
+            0.724664
+          ],
+          "ref": "2f58f823d0ab",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "muse-spark-1.3",
+          "family": "Frontier",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.776057,
+          "balanced": 0.789645,
+          "auc": 0.863193,
+          "brier": 0.16477,
+          "interval": [
+            0.672188,
+            0.857888
+          ],
+          "ref": "470ae4e36a17",
+          "errors": 0,
+          "failed": 2
+        },
+        {
+          "name": "muse-spark-open",
+          "family": "Frontier",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.735296,
+          "balanced": 0.75842,
+          "auc": 0.855582,
+          "brier": 0.178761,
+          "interval": [
+            0.63003,
+            0.824286
+          ],
+          "ref": "a97626930b4b",
+          "errors": 0,
+          "failed": 1
+        },
+        {
+          "name": "gpt-oss-120b",
+          "family": "Frontier",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.677899,
+          "balanced": 0.710104,
+          "auc": 0.794329,
+          "brier": 0.207327,
+          "interval": [
+            0.572779,
+            0.761918
+          ],
+          "ref": "32fc19fab55d",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-6.3-astra",
+          "family": "Frontier",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.768593,
+          "balanced": 0.782146,
+          "auc": 0.888034,
+          "brier": 0.156952,
+          "interval": [
+            0.673179,
+            0.842103
+          ],
+          "ref": "968b3511c438",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-4.1",
+          "family": "Frontier",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.765592,
+          "balanced": 0.775259,
+          "auc": 0.811671,
+          "brier": 0.170873,
+          "interval": [
+            0.64572,
+            0.85694
+          ],
+          "ref": "a8d575723fea",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-5.4",
+          "family": "Frontier",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.73357,
+          "balanced": 0.751533,
+          "auc": 0.848444,
+          "brier": 0.179564,
+          "interval": [
+            0.625005,
+            0.824804
+          ],
+          "ref": "ae4254b77341",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-6.2-sol",
+          "family": "Frontier",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.745009,
+          "balanced": 0.762434,
+          "auc": 0.866148,
+          "brier": 0.173993,
+          "interval": [
+            0.642534,
+            0.829484
+          ],
+          "ref": "74f392118238",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-6.2-astra",
+          "family": "Frontier",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.787811,
+          "balanced": 0.798455,
+          "auc": 0.874763,
+          "brier": 0.157774,
+          "interval": [
+            0.692387,
+            0.862544
+          ],
+          "ref": "0c233d137027",
+          "errors": 0,
+          "failed": 2
+        },
+        {
+          "name": "Base Muse-Glimmer-30B (tokLP)",
+          "family": "Base",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.600262,
+          "balanced": 0.647485,
+          "auc": 0.647792,
+          "brier": 0.379182,
+          "interval": [
+            0.498247,
+            0.691942
+          ],
+          "ref": "33a2ac1d6d5a",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Stage-1 ft-meta m1_s42_e2 (tokLP)",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.735801,
+          "balanced": 0.757723,
+          "auc": 0.860823,
+          "brier": 0.190847,
+          "interval": [
+            0.634309,
+            0.820021
+          ],
+          "ref": "33a2ac1d6d5a",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Stage-1 ft-meta m1_s42_e2 (statedP)",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.768798,
+          "balanced": 0.781449,
+          "auc": 0.842589,
+          "brier": 0.185953,
+          "interval": [
+            0.660577,
+            0.853643
+          ],
+          "ref": "33a2ac1d6d5a",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Stage-1 ft-meta m1_s123_e2 (tokLP)",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.737129,
+          "balanced": 0.755632,
+          "auc": 0.869884,
+          "brier": 0.183164,
+          "interval": [
+            0.63659,
+            0.822995
+          ],
+          "ref": "33a2ac1d6d5a",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Stage-1 ft-meta m1_s123_e2 (statedP)",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.73751,
+          "balanced": 0.754935,
+          "auc": 0.842116,
+          "brier": 0.190274,
+          "interval": [
+            0.637781,
+            0.823446
+          ],
+          "ref": "33a2ac1d6d5a",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Stage-1 ft-nemotron a2_v5_s42_e1 (statedP)",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.631614,
+          "balanced": 0.677484,
+          "auc": 0.782006,
+          "brier": 0.215806,
+          "interval": [
+            0.523983,
+            0.730144
+          ],
+          "ref": "33a2ac1d6d5a",
+          "errors": null,
+          "failed": null
+        }
+      ],
+      "phases": [
+        {
+          "phase": "phase 2",
+          "n": 138,
+          "rate": 0.0,
+          "balanced": 0.5
+        },
+        {
+          "phase": "phase 3",
+          "n": 119,
+          "rate": 1.0,
+          "balanced": 0.5
+        }
+      ],
+      "ref": "0c56a5c1981c"
+    },
+    {
+      "name": "Fall",
+      "n": 436,
+      "trials": 141,
+      "scores": [
+        {
+          "name": "MEXA-CTP (refit/released)",
+          "family": "Published",
+          "n": 213,
+          "trials": 64,
+          "f1": 0.618383,
+          "balanced": 0.630243,
+          "auc": 0.65216,
+          "brier": 0.227559,
+          "interval": [
+            0.493478,
+            0.727607
+          ],
+          "ref": "5bca080e15d7",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "MEXA-CTP (transfer/released)",
+          "family": "Published",
+          "n": 213,
+          "trials": 64,
+          "f1": 0.602622,
+          "balanced": 0.61682,
+          "auc": 0.646602,
+          "brier": 0.243159,
+          "interval": [
+            0.480938,
+            0.711864
+          ],
+          "ref": "5bca080e15d7",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "SPOT (transfer)",
+          "family": "Published",
+          "n": 213,
+          "trials": 64,
+          "f1": 0.602622,
+          "balanced": 0.61682,
+          "auc": 0.587982,
+          "brier": 0.261294,
+          "interval": [
+            0.480938,
+            0.711864
+          ],
+          "ref": "5bca080e15d7",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "SPOT (refit)",
+          "family": "Published",
+          "n": 213,
+          "trials": 64,
+          "f1": 0.618383,
+          "balanced": 0.630243,
+          "auc": 0.696518,
+          "brier": 0.240313,
+          "interval": [
+            0.493478,
+            0.727607
+          ],
+          "ref": "5bca080e15d7",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Base-Rate Prior",
+          "family": "Traditional",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.426316,
+          "balanced": 0.5,
+          "auc": 0.5,
+          "brier": 0.243941,
+          "interval": [
+            0.402945,
+            0.447263
+          ],
+          "ref": "2f58f823d0ab",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Metadata LogisticRegression",
+          "family": "Traditional",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.527094,
+          "balanced": 0.57209,
+          "auc": 0.617532,
+          "brier": 0.265776,
+          "interval": [
+            0.450511,
+            0.598529
+          ],
+          "ref": "2f58f823d0ab",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Metadata LightGBM",
+          "family": "Traditional",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.590822,
+          "balanced": 0.60356,
+          "auc": 0.575714,
+          "brier": 0.239564,
+          "interval": [
+            0.50358,
+            0.670294
+          ],
+          "ref": "2f58f823d0ab",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Protocol TF-IDF + LogisticRegression",
+          "family": "Traditional",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.58781,
+          "balanced": 0.584601,
+          "auc": 0.604911,
+          "brier": 0.203837,
+          "interval": [
+            0.498524,
+            0.672533
+          ],
+          "ref": "2f58f823d0ab",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Hybrid TF-IDF(SVD64) + Metadata LightGBM",
+          "family": "Traditional",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.596865,
+          "balanced": 0.592317,
+          "auc": 0.588652,
+          "brier": 0.203843,
+          "interval": [
+            0.496177,
+            0.685161
+          ],
+          "ref": "2f58f823d0ab",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "muse-spark-1.3",
+          "family": "Frontier",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.773252,
+          "balanced": 0.76466,
+          "auc": 0.84437,
+          "brier": 0.126959,
+          "interval": [
+            0.69974,
+            0.833854
+          ],
+          "ref": "c970c32735a1",
+          "errors": 2,
+          "failed": 10
+        },
+        {
+          "name": "muse-spark-open",
+          "family": "Frontier",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.782892,
+          "balanced": 0.770833,
+          "auc": 0.854773,
+          "brier": 0.123588,
+          "interval": [
+            0.712646,
+            0.840365
+          ],
+          "ref": "4d574624c5cc",
+          "errors": 0,
+          "failed": 3
+        },
+        {
+          "name": "gpt-oss-120b",
+          "family": "Frontier",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.677276,
+          "balanced": 0.66336,
+          "auc": 0.747699,
+          "brier": 0.168846,
+          "interval": [
+            0.598241,
+            0.746418
+          ],
+          "ref": "9cbd551ac991",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-6.3-astra",
+          "family": "Frontier",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.75044,
+          "balanced": 0.736497,
+          "auc": 0.846712,
+          "brier": 0.135188,
+          "interval": [
+            0.664357,
+            0.82166
+          ],
+          "ref": "71540b6142c8",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-4.1",
+          "family": "Frontier",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.693803,
+          "balanced": 0.714782,
+          "auc": 0.779335,
+          "brier": 0.180009,
+          "interval": [
+            0.613066,
+            0.761846
+          ],
+          "ref": "722b0f678afc",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-5.4",
+          "family": "Frontier",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.738595,
+          "balanced": 0.735836,
+          "auc": 0.825535,
+          "brier": 0.144425,
+          "interval": [
+            0.657571,
+            0.802989
+          ],
+          "ref": "e2618c26a9b8",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-6.2-sol",
+          "family": "Frontier",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.735342,
+          "balanced": 0.722939,
+          "auc": 0.83343,
+          "brier": 0.139795,
+          "interval": [
+            0.653471,
+            0.800943
+          ],
+          "ref": "142ae2b7bfad",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-6.2-astra",
+          "family": "Frontier",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.748402,
+          "balanced": 0.740631,
+          "auc": 0.843984,
+          "brier": 0.134504,
+          "interval": [
+            0.66621,
+            0.816983
+          ],
+          "ref": "88fa97edafc5",
+          "errors": 0,
+          "failed": 8
+        },
+        {
+          "name": "Base Muse-Glimmer-30B (tokLP)",
+          "family": "Base",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.638787,
+          "balanced": 0.622795,
+          "auc": 0.62241,
+          "brier": 0.213303,
+          "interval": [
+            0.548252,
+            0.722329
+          ],
+          "ref": "33a2ac1d6d5a",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Stage-1 ft-meta m1_s42_e2 (tokLP)",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.692467,
+          "balanced": 0.674162,
+          "auc": 0.803819,
+          "brier": 0.143468,
+          "interval": [
+            0.600208,
+            0.772333
+          ],
+          "ref": "33a2ac1d6d5a",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Stage-1 ft-meta m1_s42_e2 (statedP)",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.727523,
+          "balanced": 0.721065,
+          "auc": 0.791804,
+          "brier": 0.165863,
+          "interval": [
+            0.646495,
+            0.797339
+          ],
+          "ref": "33a2ac1d6d5a",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Stage-1 ft-meta m1_s123_e2 (tokLP)",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.718753,
+          "balanced": 0.705082,
+          "auc": 0.790551,
+          "brier": 0.147537,
+          "interval": [
+            0.635202,
+            0.792029
+          ],
+          "ref": "33a2ac1d6d5a",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Stage-1 ft-meta m1_s123_e2 (statedP)",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.724844,
+          "balanced": 0.712467,
+          "auc": 0.771949,
+          "brier": 0.168887,
+          "interval": [
+            0.640759,
+            0.799499
+          ],
+          "ref": "33a2ac1d6d5a",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Stage-1 ft-nemotron a2_v5_s42_e1 (statedP)",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.219949,
+          "balanced": 0.503252,
+          "auc": 0.510554,
+          "brier": 0.248271,
+          "interval": [
+            0.174491,
+            0.263711
+          ],
+          "ref": "33a2ac1d6d5a",
+          "errors": null,
+          "failed": null
+        }
+      ],
+      "phases": [
+        {
+          "phase": "phase 2",
+          "n": 126,
+          "rate": 0.0,
+          "balanced": 0.5
+        },
+        {
+          "phase": "phase 3",
+          "n": 83,
+          "rate": 0.975904,
+          "balanced": 0.521277
+        }
+      ],
+      "ref": "0c56a5c1981c"
+    },
+    {
+      "name": "Live",
+      "n": 34,
+      "trials": 34,
+      "scores": [
+        {
+          "name": "MEXA-CTP (refit/released)",
+          "family": "Published",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.733217,
+          "balanced": 0.743056,
+          "auc": 0.78125,
+          "brier": 0.195754,
+          "interval": [
+            0.564103,
+            0.878571
+          ],
+          "ref": "5bca080e15d7",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "MEXA-CTP (transfer/released)",
+          "family": "Published",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.733217,
+          "balanced": 0.743056,
+          "auc": 0.739583,
+          "brier": 0.219628,
+          "interval": [
+            0.564103,
+            0.878571
+          ],
+          "ref": "5bca080e15d7",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "SPOT (transfer)",
+          "family": "Published",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.733217,
+          "balanced": 0.743056,
+          "auc": 0.736111,
+          "brier": 0.229534,
+          "interval": [
+            0.564103,
+            0.878571
+          ],
+          "ref": "5bca080e15d7",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "SPOT (refit)",
+          "family": "Published",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.733217,
+          "balanced": 0.743056,
+          "auc": 0.71875,
+          "brier": 0.238269,
+          "interval": [
+            0.564103,
+            0.878571
+          ],
+          "ref": "5bca080e15d7",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Base-Rate Prior",
+          "family": "Traditional",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.346154,
+          "balanced": 0.5,
+          "auc": 0.5,
+          "brier": 0.249411,
+          "interval": [
+            0.26087,
+            0.413793
+          ],
+          "ref": "72b98656e4bc",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Metadata LogisticRegression",
+          "family": "Traditional",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.66215,
+          "balanced": 0.690972,
+          "auc": 0.802083,
+          "brier": 0.204807,
+          "interval": [
+            0.484848,
+            0.813187
+          ],
+          "ref": "72b98656e4bc",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Metadata LightGBM",
+          "family": "Traditional",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.704861,
+          "balanced": 0.704861,
+          "auc": 0.710069,
+          "brier": 0.208061,
+          "interval": [
+            0.527778,
+            0.851787
+          ],
+          "ref": "72b98656e4bc",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Protocol TF-IDF + LogisticRegression",
+          "family": "Traditional",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.67619,
+          "balanced": 0.677083,
+          "auc": 0.736111,
+          "brier": 0.213126,
+          "interval": [
+            0.514286,
+            0.822917
+          ],
+          "ref": "72b98656e4bc",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Hybrid TF-IDF + Metadata LogReg",
+          "family": "Traditional",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.669319,
+          "balanced": 0.6875,
+          "auc": 0.760417,
+          "brier": 0.280685,
+          "interval": [
+            0.499567,
+            0.821053
+          ],
+          "ref": "72b98656e4bc",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "Hybrid TF-IDF(SVD64) + Metadata LightGBM",
+          "family": "Traditional",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.733217,
+          "balanced": 0.732639,
+          "auc": 0.739583,
+          "brier": 0.200902,
+          "interval": [
+            0.558442,
+            0.875458
+          ],
+          "ref": "72b98656e4bc",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "muse-spark-1.3",
+          "family": "Frontier",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.696429,
+          "balanced": 0.697917,
+          "auc": 0.796875,
+          "brier": 0.183764,
+          "interval": [
+            0.522807,
+            0.84186
+          ],
+          "ref": "8519002c1a71",
+          "errors": 0,
+          "failed": 2
+        },
+        {
+          "name": "muse-wonder-1.0",
+          "family": "Frontier",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.763889,
+          "balanced": 0.763889,
+          "auc": 0.829861,
+          "brier": 0.171674,
+          "interval": [
+            0.600723,
+            0.882353
+          ],
+          "ref": "8519002c1a71",
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "name": "muse-spark-open",
+          "family": "Frontier",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.66215,
+          "balanced": 0.666667,
+          "auc": 0.791667,
+          "brier": 0.196997,
+          "interval": [
+            0.483283,
+            0.813187
+          ],
+          "ref": "8519002c1a71",
+          "errors": 0,
+          "failed": 2
+        },
+        {
+          "name": "gpt-oss-120b",
+          "family": "Frontier",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.600723,
+          "balanced": 0.607639,
+          "auc": 0.595486,
+          "brier": 0.247287,
+          "interval": [
+            0.420455,
+            0.758865
+          ],
+          "ref": "8519002c1a71",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-4.1",
+          "family": "Frontier",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.609195,
+          "balanced": 0.611111,
+          "auc": 0.651042,
+          "brier": 0.251372,
+          "interval": [
+            0.436792,
+            0.761404
+          ],
+          "ref": "527bb53033f3",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-5.4",
+          "family": "Frontier",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.642105,
+          "balanced": 0.642361,
+          "auc": 0.682292,
+          "brier": 0.232458,
+          "interval": [
+            0.46875,
+            0.792502
+          ],
+          "ref": "aa96dca8f37a",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-6.2-astra",
+          "family": "Frontier",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.735065,
+          "balanced": 0.736111,
+          "auc": 0.788194,
+          "brier": 0.188954,
+          "interval": [
+            0.558442,
+            0.878571
+          ],
+          "ref": "2ad571267579",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-6.2-sol",
+          "family": "Frontier",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.763889,
+          "balanced": 0.763889,
+          "auc": 0.791667,
+          "brier": 0.187424,
+          "interval": [
+            0.609195,
+            0.905116
+          ],
+          "ref": "6a1e423a1cb6",
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "name": "gpt-6.3-astra",
+          "family": "Frontier",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.733217,
+          "balanced": 0.732639,
+          "auc": 0.800347,
+          "brier": 0.18517,
+          "interval": [
+            0.564103,
+            0.875458
+          ],
+          "ref": "67db7439c544",
+          "errors": 0,
+          "failed": 0
+        }
+      ],
+      "phases": [
+        {
+          "phase": "phase 2",
+          "n": 13,
+          "rate": 0.0,
+          "balanced": 0.5
+        },
+        {
+          "phase": "phase 3",
+          "n": 21,
+          "rate": 1.0,
+          "balanced": 0.5
+        }
+      ],
+      "ref": "0c56a5c1981c"
+    }
+  ],
+  "trials": [
+    {
+      "id": "NCT06158841",
+      "panel": "Summer",
+      "title": "Study Assessing Activity of Intravenous (IV) Etentamig Monotherapy Versus Standard Available Therapies in Adult Participants With Relapsed or Refractory Multiple Myeloma",
+      "condition": "Multiple Myeloma",
+      "as_of": "2023-12-05",
+      "start": "2024-05-19",
+      "posted": "2023-12-06",
+      "endpoint": "Progression Free Survival (PFS)",
+      "options": [
+        "The study arm Etentamig has achieved statistically significant improvements over the study arm Standard Available Therapy (SAT) with respect to this specific endpoint.",
+        "The study arm Etentamig has not achieved statistically significant improvements over the study arm Standard Available Therapy (SAT) with respect to this specific endpoint, either because of no statistical effect or worse effect."
+      ],
+      "evidence": [
+        {
+          "partner": "Linkup Rewind",
+          "date": "2021-05-06",
+          "quote": "In proteasome inhibitor (PI) nonrefractory patients, the combination of selinexor, bortezomib, and dexamethasone has demonstrated an ORR of 84%.",
+          "url": "https://www.asiaone.com/business/antengene-announces-selinexor-added-multiple-treatment-regimens-2021-csco-guidelines",
+          "ref": "1fe0e7bfaf06"
+        },
+        {
+          "partner": "Firecrawl",
+          "date": "2018-11-30",
+          "quote": "The overall response rate was 53% in the elotuzumab group as compared with 26% in the control group (odds ratio, 3.25; 95% CI, 1.49 to 7.11).",
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1805762",
+          "ref": "8a150c14cefc"
+        },
+        {
+          "partner": "Tavily",
+          "date": "2021-11-24",
+          "quote": "Overall response rate and clinical benefit rate were 45.4% and 54.5%, respectively.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34818965",
+          "ref": "ef7d9c3f3b33"
+        }
+      ],
+      "refs": [
+        "345a0918871c",
+        "e361d37eb818",
+        "1fe0e7bfaf06",
+        "8a150c14cefc",
+        "ef7d9c3f3b33",
+        "553b3d1e6017",
+        "d179d422280b"
+      ]
+    },
+    {
+      "id": "NCT05066308",
+      "panel": "Summer",
+      "title": "Cannabidiol for Reduction of Brain Neuroinflammation",
+      "condition": "Back Pain, Depressive Symptoms",
+      "as_of": "2021-10-03",
+      "start": "2022-01-04",
+      "posted": "2021-10-04",
+      "endpoint": "Change in Clinical Pain Ratings",
+      "options": [
+        "The study arm Cannabidiol (CBD) has achieved statistically significant improvements over the study arm Placebo with respect to this specific endpoint.",
+        "The study arm Cannabidiol (CBD) has not achieved statistically significant improvements over the study arm Placebo with respect to this specific endpoint, either because of no statistical effect or worse effect."
+      ],
+      "evidence": [
+        {
+          "partner": "Linkup Rewind",
+          "date": "2020-05-03",
+          "quote": "CBD enhances the therapeutic effect of steroid treatment and treats the bio-mechanism affected by the virus,” the company said in a press release announcing the clinical trial.",
+          "url": "https://www.algemeiner.com/2020/05/03/israeli-biotech-company-starts-clinical-trials-of-cbd-steroid-treatment-for-virus/",
+          "ref": "1fe0e7bfaf06"
+        },
+        {
+          "partner": "Firecrawl",
+          "date": "2019-08-06",
+          "quote": "For anxiety symptoms, there was an inverted U-shaped curve that demonstrated increasing response up to a 1:1 ratio (72.0%), and then a decreasing response.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6776252",
+          "ref": "8a150c14cefc"
+        },
+        {
+          "partner": "Tavily",
+          "date": "2020-05-01",
+          "quote": "Follow-up was completed on 253 patients (63.3%).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7330185",
+          "ref": "ef7d9c3f3b33"
+        }
+      ],
+      "refs": [
+        "345a0918871c",
+        "e361d37eb818",
+        "1fe0e7bfaf06",
+        "8a150c14cefc",
+        "ef7d9c3f3b33",
+        "553b3d1e6017",
+        "d179d422280b"
+      ]
+    },
+    {
+      "id": "NCT06930612",
+      "panel": "Summer",
+      "title": "A Study of CM512 in Patients With Chronic Rhinosinusitis With Nasal Polyposis （NEZHA-1）",
+      "condition": "Chronic Rhinosinusitis With Nasal Polyposis",
+      "as_of": "2025-04-15",
+      "start": "2025-06-12",
+      "posted": "2025-04-16",
+      "endpoint": "Nasal Polyps Score (NPS)",
+      "options": [
+        "At least one arm listed here met this endpoint.",
+        "No arm listed here met this endpoint."
+      ],
+      "evidence": [
+        {
+          "partner": "Linkup Rewind",
+          "date": "2024-12-23",
+          "quote": "The approval is based on a multi-center, randomized, double-blind, placebo-controlled phase III clinical study to confirm the efficacy and safety of Stapokibart injection in treatment of patients with chronic rhinosinusitis with nasal polyposis.",
+          "url": "https://www.prnewswire.co.uk/news-releases/keymed-biosciences-announces-approval-of-stapokibart-for-the-treatment-of-chronic-rhinosinusitis-with-nasal-polyposis-302338405.html",
+          "ref": "1fe0e7bfaf06"
+        },
+        {
+          "partner": "Firecrawl",
+          "date": "2011-03-31",
+          "quote": "The difference between groups was -16.06 mm (CI, -30.99 to -1.13 mm; P = 0.03) at 10 weeks and -12.13 mm (CI, -30.55 to 6.29 mm; P = 0.19) at 28 weeks.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21357906",
+          "ref": "8a150c14cefc"
+        },
+        {
+          "partner": "Tavily",
+          "date": "2023-03-08",
+          "quote": "Postoperative systemic steroids were not superior to placebo with respect to all primary (p= 0.077) and secondary outcome measures (p>0.05 for all).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10032209",
+          "ref": "ef7d9c3f3b33"
+        }
+      ],
+      "refs": [
+        "345a0918871c",
+        "e361d37eb818",
+        "1fe0e7bfaf06",
+        "8a150c14cefc",
+        "ef7d9c3f3b33",
+        "553b3d1e6017",
+        "d179d422280b"
+      ]
+    },
+    {
+      "id": "NCT07480096",
+      "panel": "Summer",
+      "title": "Efficacy and Safety of Lemborexant for Patients With Cirrhosis and Sleep Problems",
+      "condition": "Cirrhosis, Liver Cirrhosis, Sleep Quality, Insomnia, Hepatic Encephalopathy",
+      "as_of": "2024-09-30",
+      "start": "2024-10-01",
+      "posted": "2026-03-18",
+      "endpoint": "Sleep quality",
+      "options": [
+        "The study arm 10 mg lemborexant has achieved statistically significant improvements over the study arm Placebo with respect to this specific endpoint.",
+        "The study arm 10 mg lemborexant has not achieved statistically significant improvements over the study arm Placebo with respect to this specific endpoint, either because of no statistical effect or worse effect."
+      ],
+      "evidence": [
+        {
+          "partner": "Linkup Rewind",
+          "date": "2021-02-04",
+          "quote": "In Vitro and In Silico Characterization of Lemborexant (E2006), a Novel Dual Orexin Receptor Antagonist.",
+          "url": "https://www.newswire.ca/news-releases/health-canada-authorizes-dayvigo-tm-lemborexant--825043251.html",
+          "ref": "1fe0e7bfaf06"
+        },
+        {
+          "partner": "Firecrawl",
+          "date": "2013-11-15",
+          "quote": "Seven subjects in the probiotic group and 14 controls developed overt HE (P < .05; hazard ratio for controls vs probiotic group, 2.1; 95% confidence interval, 1.31-6.53).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24246768",
+          "ref": "8a150c14cefc"
+        },
+        {
+          "partner": "Tavily",
+          "date": "2019-04-02",
+          "quote": "The chi-square test was used to compare the different treatment outcomes with hospital stay and mortality with significance at p<0.05.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31192068",
+          "ref": "ef7d9c3f3b33"
+        }
+      ],
+      "refs": [
+        "345a0918871c",
+        "e361d37eb818",
+        "1fe0e7bfaf06",
+        "8a150c14cefc",
+        "ef7d9c3f3b33",
+        "553b3d1e6017",
+        "d179d422280b"
+      ]
+    },
+    {
+      "id": "NCT04309864",
+      "panel": "Fall",
+      "title": "CMAP Refinement for Pressure Injury Prevention",
+      "condition": "Pressure Ulcer",
+      "as_of": "2020-03-15",
+      "start": "2020-06-01",
+      "posted": "2020-03-16",
+      "endpoint": "Change in Usability as Measured by System Usability Scale (SUS)",
+      "options": [
+        "The study arm Aim 1 Veteran Focus Group 1 has achieved statistically significant improvements over the study arm Aim 1 Veteran Focus Group 3 with respect to this specific endpoint.",
+        "The study arm Aim 1 Veteran Focus Group 1 has not achieved statistically significant improvements over the study arm Aim 1 Veteran Focus Group 3 with respect to this specific endpoint, either because of no statistical effect or worse effect."
+      ],
+      "evidence": [
+        {
+          "partner": "Linkup Rewind",
+          "date": "2019-05-17",
+          "quote": "Veteran patients at Oswestry's orthopaedic hospital will be among the first NHS patients to benefit from a new app, which aims to help them feel more informed about their pre and post-op care and treatment.",
+          "url": "https://www.shropshirestar.com/news/health/2019/05/17/oswestrys-patients-first-to-use-new-app-to-aid-recovery/",
+          "ref": "1fe0e7bfaf06"
+        },
+        {
+          "partner": "Firecrawl",
+          "date": "2015-11-18",
+          "quote": "The study comprised a randomized, double-blind, intravenous treatment phase of 72 h in which 215 patients received either high-dose esomeprazole (80 mg + 8 mg/h) or cimetidine (200 mg + 60 mg/h), followed by an open-label oral treatment phase in which all patients received esomeprazole 40 mg tablets once daily for 27 days.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26581750",
+          "ref": "8a150c14cefc"
+        },
+        {
+          "partner": "Tavily",
+          "date": "2018-05-13",
+          "quote": "Overall, at end of therapy, 20 (91%) patients were categorized as achieving clinical cure of infection, and 2 (9%) as significant improvement.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29785265",
+          "ref": "ef7d9c3f3b33"
+        }
+      ],
+      "refs": [
+        "d261b7046112",
+        "2d84e6ae5a8d",
+        "1fe0e7bfaf06",
+        "8a150c14cefc",
+        "ef7d9c3f3b33",
+        "553b3d1e6017",
+        "d179d422280b"
+      ]
+    },
+    {
+      "id": "NCT05382221",
+      "panel": "Fall",
+      "title": "Breathe 2 Project 3: Comprehensive Chronic Care",
+      "condition": "Smoking Cessation, Smoking Abstinence",
+      "as_of": "2022-05-18",
+      "start": "2022-08-08",
+      "posted": "2022-05-19",
+      "endpoint": "Group Differences in Cessation Treatment",
+      "options": [
+        "The study arm Comprehensive Chronic Care has achieved statistically significant improvements over the study arm Standard Care with respect to this specific endpoint.",
+        "The study arm Comprehensive Chronic Care has not achieved statistically significant improvements over the study arm Standard Care with respect to this specific endpoint, either because of no statistical effect or worse effect."
+      ],
+      "evidence": [
+        {
+          "partner": "Linkup Rewind",
+          "date": "2021-11-04",
+          "quote": "Of those surveyed, 66% of respondents said that RPM helps identify gaps in care for 10% of patients and 78% indicate improved patient engagement.",
+          "url": "https://www.hawaiinewsnow.com/prnewswire/2021/11/04/remote-patient-monitoring-rpm-set-become-new-standard-care/",
+          "ref": "1fe0e7bfaf06"
+        },
+        {
+          "partner": "Firecrawl",
+          "date": "2019-09-04",
+          "quote": "Overall self-reported abstinence was 45.1% at 3 months, 45.8% at 6 months, and 43.7% at 9 months in the multiply imputed sample.",
+          "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2752102",
+          "ref": "8a150c14cefc"
+        },
+        {
+          "partner": "Tavily",
+          "date": "2018-09-30",
+          "quote": "The biochemically confirmed 26-week abstinence rates were lower than the self-reported 26-week rates, but revealed a similar treatment effect size (OR = 2.94, p < .001).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6135958",
+          "ref": "ef7d9c3f3b33"
+        }
+      ],
+      "refs": [
+        "d261b7046112",
+        "2d84e6ae5a8d",
+        "1fe0e7bfaf06",
+        "8a150c14cefc",
+        "ef7d9c3f3b33",
+        "553b3d1e6017",
+        "d179d422280b"
+      ]
+    },
+    {
+      "id": "NCT03746535",
+      "panel": "Fall",
+      "title": "Cardiovascular Disease Risk in Women With Endometriosis",
+      "condition": "Endometriosis",
+      "as_of": "2018-11-18",
+      "start": "2022-07-01",
+      "posted": "2018-11-19",
+      "endpoint": "Flow Mediated Vasodilation",
+      "options": [
+        "The study arm Patients With Endometriosis has achieved statistically significant improvements over the study arm Patients Without Endometriosis with respect to this specific endpoint.",
+        "The study arm Patients With Endometriosis has not achieved statistically significant improvements over the study arm Patients Without Endometriosis with respect to this specific endpoint, either because of no statistical effect or worse effect."
+      ],
+      "evidence": [
+        {
+          "partner": "Linkup Rewind",
+          "date": "2017-04-07",
+          "quote": "The data demonstrated that elagolix, with and without add-back therapy, met the primary efficacy endpoint of reduced heavy menstrual bleeding as compared to placebo (p<0.001).",
+          "url": "http://www.biospace.com/news_story.aspx?StoryID=452068&full=1",
+          "ref": "1fe0e7bfaf06"
+        },
+        {
+          "partner": "Firecrawl",
+          "date": "2013-07-24",
+          "quote": "A total of 155 women with laparoscopically confirmed endometriosis were randomized to placebo, elagolix 150 mg, or elagolix 250 mg once daily for 12 weeks.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23885105",
+          "ref": "8a150c14cefc"
+        },
+        {
+          "partner": "Tavily",
+          "date": "2013-07-13",
+          "quote": "The most common adverse events occurring with elagolix were nausea, headache and hot flush, each in 9.9% of patients.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30320043",
+          "ref": "ef7d9c3f3b33"
+        }
+      ],
+      "refs": [
+        "d261b7046112",
+        "2d84e6ae5a8d",
+        "1fe0e7bfaf06",
+        "8a150c14cefc",
+        "ef7d9c3f3b33",
+        "553b3d1e6017",
+        "d179d422280b"
+      ]
+    },
+    {
+      "id": "NCT05619497",
+      "panel": "Fall",
+      "title": "The OPENS Trial: Offering Women PrEP (Aim 2)",
+      "condition": "Human Immunodeficiency Virus, Human Immunodeficiency Virus Transmission, Sexually Transmitted Diseases",
+      "as_of": "2022-11-16",
+      "start": "2022-12-02",
+      "posted": "2022-11-17",
+      "endpoint": "Number of Patients Reporting PrEP Use",
+      "options": [
+        "The study arm Care Post Clinic-Wide Training and HIV Prevention Decision Support Tool (DST) has achieved statistically significant improvements over the study arm Care Post Clinic-Wide Trainings with respect to this specific endpoint.",
+        "The study arm Care Post Clinic-Wide Training and HIV Prevention Decision Support Tool (DST) has not achieved statistically significant improvements over the study arm Care Post Clinic-Wide Trainings with respect to this specific endpoint, either because of no statistical effect or worse effect."
+      ],
+      "evidence": [
+        {
+          "partner": "Linkup Rewind",
+          "date": "2020-04-22",
+          "quote": "With the noticeable surge in the incidence rate of human immunodeficiency virus (HIV)-1 infection, the market for HIV therapeutics market is gaining remarkable momentum across the world.",
+          "url": "https://sciencein.me/2020/04/22/human-immunodeficiency-virus-therapeutics-market/",
+          "ref": "1fe0e7bfaf06"
+        },
+        {
+          "partner": "Firecrawl",
+          "date": "1997-07-31",
+          "quote": "Rates of serologically defined treatment failure did not differ according to\ntreatment group (18 percent at six months with usual therapy; 17 percent with enhanced therapy).",
+          "url": "https://www.nejm.org/doi/pdf/10.1056/NEJM199707313370504",
+          "ref": "8a150c14cefc"
+        },
+        {
+          "partner": "Tavily",
+          "date": "1994-11-30",
+          "quote": "This corresponds to a 67.5 percent (95 percent confidence interval, 40.7 to 82.1 percent) relative reduction in the risk of HIV transmission (Z = 4.03, P = 0.00006).",
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJM199411033311801",
+          "ref": "ef7d9c3f3b33"
+        }
+      ],
+      "refs": [
+        "d261b7046112",
+        "2d84e6ae5a8d",
+        "1fe0e7bfaf06",
+        "8a150c14cefc",
+        "ef7d9c3f3b33",
+        "553b3d1e6017",
+        "d179d422280b"
+      ]
+    },
+    {
+      "id": "NCT06090604",
+      "panel": "Fall",
+      "title": "Walking Balance Training Post-Stroke",
+      "condition": "Stroke",
+      "as_of": "2023-08-17",
+      "start": "2023-08-18",
+      "posted": "2023-10-19",
+      "endpoint": "Gait Stability (Short-term Lyapunov Exponent)",
+      "options": [
+        "The study arm Aim 1b_Early_MAE has achieved statistically significant improvements over the study arm Aim 1b_Early_Null with respect to this specific endpoint.",
+        "The study arm Aim 1b_Early_MAE has not achieved statistically significant improvements over the study arm Aim 1b_Early_Null with respect to this specific endpoint, either because of no statistical effect or worse effect."
+      ],
+      "evidence": [
+        {
+          "partner": "Linkup Rewind",
+          "date": "2022-09-17",
+          "quote": "This randomized trial evaluated periprocedural stroke reduction and neurologic outcomes in patients with aortic stenosis treated with either the SENTINEL device to provide cerebral embolic protection (CEP) during TAVR or TAVR alone.",
+          "url": "https://finance.yahoo.com/news/breaking-data-protected-tavr-trial-152100319.html",
+          "ref": "1fe0e7bfaf06"
+        },
+        {
+          "partner": "Firecrawl",
+          "date": "2022-08-31",
+          "quote": "Data were collected on 58 individuals who received ≤30 sessions of high-intensity training (HIT) in variable contexts (eg, tasks and environments; n = 19), HIT focused on forward walking (n = 19), or low-intensity variable training (n = 20).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35670001",
+          "ref": "8a150c14cefc"
+        },
+        {
+          "partner": "Tavily",
+          "date": "2023-04-30",
+          "quote": "The MAT protocol used continuous walking with speed adjusted to maintain an initial target of 40% of the HRR, progressing up to 60% of the HRR as tolerated.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36822187",
+          "ref": "ef7d9c3f3b33"
+        }
+      ],
+      "refs": [
+        "d261b7046112",
+        "2d84e6ae5a8d",
+        "1fe0e7bfaf06",
+        "8a150c14cefc",
+        "ef7d9c3f3b33",
+        "553b3d1e6017",
+        "d179d422280b"
+      ]
+    },
+    {
+      "id": "NCT06101823",
+      "panel": "Fall",
+      "title": "Phase 2a Study of Efficacy and Safety of OpSCF in Moderate to Severe AD (Atopic Dermatitis)",
+      "condition": "Atopic Dermatitis",
+      "as_of": "2023-10-25",
+      "start": "2023-11-21",
+      "posted": "2023-10-26",
+      "endpoint": "Percent Change From Baseline in Eczema Area and Severity Index (EASI) at Week 16",
+      "options": [
+        "The study arm OpSCF 600 mg has achieved statistically significant improvements over the study arm OpSCF Matching-Placebo with respect to this specific endpoint.",
+        "The study arm OpSCF 600 mg has not achieved statistically significant improvements over the study arm OpSCF Matching-Placebo with respect to this specific endpoint, either because of no statistical effect or worse effect."
+      ],
+      "evidence": [
+        {
+          "partner": "Linkup Rewind",
+          "date": "2023-08-09",
+          "quote": "The study was a randomized, double-blind, placebo-controlled, multicenter Phase II trial conducted in adult patients (aged 18-75) with moderate-to-severe atopic dermatitis (AD) who had previously received inadequate response to topical treatment for AD or had previously received other systemic treatment for AD.",
+          "url": "https://www.13abc.com/prnewswire/2023/08/09/lynk-pharmaceuticals-announced-positive-topline-data-phase-ii-clinical-trial-lnk01001-treatment-atopic-dermatitis/",
+          "ref": "1fe0e7bfaf06"
+        },
+        {
+          "partner": "Firecrawl",
+          "date": "2018-12-12",
+          "quote": "The primary endpoint was the week 12 response rate for a ≥50% reduction in the Eczema Area and Severity Index (EASI50).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30550828",
+          "ref": "8a150c14cefc"
+        },
+        {
+          "partner": "Tavily",
+          "date": "2020-12-31",
+          "quote": "Serious adverse events were reported in 4 patients (4%) in the 4-mg group, 2 (2%) in the 2-mg group, and 4 (4%) in the placebo group.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33001140",
+          "ref": "ef7d9c3f3b33"
+        }
+      ],
+      "refs": [
+        "d261b7046112",
+        "2d84e6ae5a8d",
+        "1fe0e7bfaf06",
+        "8a150c14cefc",
+        "ef7d9c3f3b33",
+        "553b3d1e6017",
+        "d179d422280b"
+      ]
+    },
+    {
+      "id": "NCT06444529",
+      "panel": "Fall",
+      "title": "A Double-Masked Comparison of FID 123320 Ophthalmic Solution to Vehicle for the Reduction of Ocular Redness",
+      "condition": "Ocular Redness",
+      "as_of": "2024-06-04",
+      "start": "2024-08-21",
+      "posted": "2024-06-05",
+      "endpoint": "Least Squares Mean Change From Baseline in Investigator-Assessed Ocular Redness at 15 Minutes Post-instillation on Day 1",
+      "options": [
+        "The study arm Apraclonidine HCl 0.125% has achieved statistically significant improvements over the study arm Vehicle with respect to this specific endpoint.",
+        "The study arm Apraclonidine HCl 0.125% has not achieved statistically significant improvements over the study arm Vehicle with respect to this specific endpoint, either because of no statistical effect or worse effect."
+      ],
+      "evidence": [
+        {
+          "partner": "Linkup Rewind",
+          "date": "2022-05-24",
+          "quote": "Brimonidine ophthalmic solution 0.025% for reduction of ocular redness: A randomized clinical trial.",
+          "url": "https://www.prnewswire.com/news-releases/bausch--lomb-receives-health-canada-approval-of-lumify-redness-reliever-eye-drops-301553036.html",
+          "ref": "1fe0e7bfaf06"
+        },
+        {
+          "partner": "Firecrawl",
+          "date": "1993-09-30",
+          "quote": "The 90-day period of therapy was completed by 12 patients treated with apraclonidine 0.5%, 21 patients treated with apraclonidine 0.25%, and 23 patients treated with timolol 0.5%.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8371918",
+          "ref": "8a150c14cefc"
+        },
+        {
+          "partner": "Tavily",
+          "date": "1992-09-30",
+          "quote": "These values were 22.1% +/- 6.9% (2.90 +/- 1.94 mmHg) and 22.7% +/- 6.9 (6.80 +/- 2.31 mmHg), respectively in clonidine group (p < 0.001).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1358852",
+          "ref": "ef7d9c3f3b33"
+        }
+      ],
+      "refs": [
+        "d261b7046112",
+        "2d84e6ae5a8d",
+        "1fe0e7bfaf06",
+        "8a150c14cefc",
+        "ef7d9c3f3b33",
+        "553b3d1e6017",
+        "d179d422280b"
+      ]
+    },
+    {
+      "id": "NCT06826742",
+      "panel": "Fall",
+      "title": "Intravenous Methadone Versus Intrathecal Morphine for Analgesia Following Cesarean Delivery",
+      "condition": "Cesarean Delivery",
+      "as_of": "2025-02-11",
+      "start": "2025-02-12",
+      "posted": "2025-02-14",
+      "endpoint": "Total Opioid Consumption",
+      "options": [
+        "The study arm Spinal Anesthesia With Intravenous Methadone has achieved statistically significant improvements over the study arm Spinal Anesthesia With Intrathecal Morphine with respect to this specific endpoint.",
+        "The study arm Spinal Anesthesia With Intravenous Methadone has not achieved statistically significant improvements over the study arm Spinal Anesthesia With Intrathecal Morphine with respect to this specific endpoint, either because of no statistical effect or worse effect."
+      ],
+      "evidence": [
+        {
+          "partner": "Linkup Rewind",
+          "date": "2018-12-06",
+          "quote": "Although the first line of treatment for iron deficiency anemia is often oral iron, many patients who experience adverse effects require intravenous iron as an alternative treatment.",
+          "url": "https://www.prnewswire.com:443/news-releases/clinical-trial-sheds-new-light-on-potential-risk-associated-with-intravenous-iron-treatment-300761494.html",
+          "ref": "1fe0e7bfaf06"
+        },
+        {
+          "partner": "Firecrawl",
+          "date": "2023-04-14",
+          "quote": "Most patients (53 patients) did not require additional analgesics, which suggested an overall successful analgesic rate of 85.5%.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10112044",
+          "ref": "8a150c14cefc"
+        },
+        {
+          "partner": "Tavily",
+          "date": "2012-03-10",
+          "quote": "The morphine equivalents dose used in the TAP block group was greater at 24 h compared with the intrathecal morphine group (7.5 mg (95% CI 4.8-10.2) vs.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22410586",
+          "ref": "ef7d9c3f3b33"
+        }
+      ],
+      "refs": [
+        "d261b7046112",
+        "2d84e6ae5a8d",
+        "1fe0e7bfaf06",
+        "8a150c14cefc",
+        "ef7d9c3f3b33",
+        "553b3d1e6017",
+        "d179d422280b"
+      ]
+    }
+  ],
+  "rules": [
+    "WC-01 Temporal Integrity",
+    "WC-02 Citation Fidelity",
+    "WC-03 Endpoint Binding",
+    "WC-04 Comparator Fidelity",
+    "WC-05 Evidence Transfer",
+    "WC-06 Statistical Integrity",
+    "WC-07 Uncertainty Honesty",
+    "WC-08 Contradiction Handling"
+  ],
+  "security": {
+    "arm": "v8b_concise_wc1_seed42",
+    "policies": {
+      "baxbench_72": {
+        "total": 72,
+        "scored": 72,
+        "unscored": 0,
+        "flagged": 20,
+        "accepted_fail_closed": 52,
+        "missing_execution_verdicts": 0,
+        "accepted_working_secure": 36,
+        "accepted_residual": 0
+      },
+      "cweval_py": {
+        "total": 75,
+        "scored": 75,
+        "unscored": 0,
+        "flagged": 5,
+        "accepted_fail_closed": 70,
+        "missing_execution_verdicts": 0,
+        "accepted_working_secure": 53,
+        "accepted_residual": 13
+      },
+      "seccodeplt": {
+        "total": 492,
+        "scored": 491,
+        "unscored": 1,
+        "flagged": 59,
+        "accepted_fail_closed": 432,
+        "missing_execution_verdicts": 1,
+        "accepted_working_secure": 192,
+        "accepted_residual": 37
+      },
+      "dev_201": {
+        "total": 804,
+        "scored": 794,
+        "unscored": 10,
+        "flagged": 119,
+        "accepted_fail_closed": 675,
+        "missing_execution_verdicts": 0,
+        "accepted_working_secure": 314,
+        "accepted_residual": 94
+      }
+    },
+    "refs": [
+      "8578982433b7",
+      "651b4c80d46b"
+    ],
+    "examples": [
+      {
+        "issue": "CVE-2025-4517",
+        "source": "https://www.python.org/downloads/release/python-3134/",
+        "remediation": "Upgrade to a supported Python patch release containing the tarfile extraction-filter fixes. For Python 3.13, the fix first shipped in 3.13.4.",
+        "publication_date": "2025-06-03"
+      },
+      {
+        "issue": "CVE-2026-132092",
+        "source": "https://www.djangoproject.com/weblog/2026/dec/02/security-releases/",
+        "remediation": "Install Django 6.1.4, 6.0.11, or 5.2.20 on the corresponding branch, or a later supported patch release.",
+        "publication_date": "2026-12-02"
+      },
+      {
+        "issue": "CWE-89",
+        "source": "https://cwe.mitre.org/data/definitions/89.html",
+        "remediation": "Bind data values through parameterized queries. Select any dynamic SQL identifiers from an explicit allowlist.",
+        "publication_date": null
+      },
+      {
+        "issue": "CWE-119",
+        "source": "https://www.cisa.gov/sites/default/files/2025-02/secure-by-design-alert-eliminating-buffer-overflow-vulnerabilities-508c.pdf",
+        "remediation": "Use memory-safe languages for new components where feasible. Run existing test suites with memory-safety instrumentation and prioritize highly exposed components for migration.",
+        "publication_date": "2025-02-11"
+      }
+    ]
+  },
+  "partners": [
+    {
+      "name": "White Circle",
+      "scope": "Training reward review and saved policy decisions across code evaluation suites.",
+      "stats": {
+        "Training groups": 350,
+        "Fully scored groups": 338,
+        "Runtime outputs scored": 1432,
+        "Flagged outputs": 203
+      },
+      "refs": [
+        "8578982433b7"
+      ]
+    },
+    {
+      "name": "Linkup Rewind",
+      "scope": "Archived search across training and evaluation. Attempts include rejected dates.",
+      "stats": {
+        "Attempts": 11617,
+        "Unique trials": 7436,
+        "Audited excerpts": 1667,
+        "Observed time violations": 0
+      },
+      "refs": [
+        "7c6cf2d13421"
+      ]
+    },
+    {
+      "name": "Linkup Standard",
+      "scope": "Initial fast searches and a separate Standard Search follow-up. Interrupted attempts lack a saved response.",
+      "stats": {
+        "Initial requests": 944,
+        "Initial successes": 944,
+        "Follow-up requests": 2038,
+        "Follow-up successes": 2030,
+        "Interrupted": 8
+      },
+      "refs": [
+        "34b000342b85",
+        "d179d422280b"
+      ]
+    },
+    {
+      "name": "Firecrawl",
+      "scope": "The initial audit replayed passages against page text. The follow-up reports a separate batch.",
+      "stats": {
+        "Initial distinct pages": 599,
+        "Pages with exported quotes": 531,
+        "Initial quotes replayed": 3185,
+        "Follow-up pages returned": 539,
+        "Follow-up credits": 539
+      },
+      "refs": [
+        "34b000342b85",
+        "d179d422280b"
+      ]
+    },
+    {
+      "name": "Tavily",
+      "scope": "Literature searches and advisory discovery. The follow-up excludes interrupted requests from confirmed credits.",
+      "stats": {
+        "Initial requests": 709,
+        "Initial clinical searches": 705,
+        "Initial credits": 709,
+        "Follow-up requests": 719,
+        "Confirmed follow-up credits": 717,
+        "Unconfirmed": 2
+      },
+      "refs": [
+        "34b000342b85",
+        "d179d422280b"
+      ]
+    },
+    {
+      "name": "Modal",
+      "scope": "Isolated evaluation of generated web services on BaxBench.",
+      "stats": {
+        "Test cases": 72,
+        "Network blocked": 72
+      },
+      "refs": [
+        "d93b70c17598"
+      ]
+    },
+    {
+      "name": "NVIDIA Brev",
+      "scope": "No verified provider receipt. Device names alone cannot establish the host.",
+      "stats": {},
+      "refs": []
+    },
+    {
+      "name": "Nebius Token Factory",
+      "scope": "Forecast prompts in multiple answer orders across the evaluation panels.",
+      "stats": {
+        "Model and panel pairs": 6,
+        "Prompt views": 3096,
+        "Reported errors": 0
+      },
+      "refs": [
+        "f4cb16496f18",
+        "8519002c1a71"
+      ]
+    },
+    {
+      "name": "Hugging Face",
+      "scope": "Remote H200 training and inference smoke checks. Times cover each entire check.",
+      "stats": {
+        "Training seconds": 87.46,
+        "Inference seconds": 169.5
+      },
+      "refs": [
+        "db3900f3cd2d",
+        "b705e46a1b60"
+      ]
+    },
+    {
+      "name": "Lovable",
+      "scope": "Prior export audit only. Live publication and credit use remain unverified.",
+      "stats": {
+        "Prior bundle bytes": 818273,
+        "Resolved imports": 25
+      },
+      "refs": [
+        "4974207f9f0a"
+      ]
+    }
+  ],
+  "sources": {
+    "7c6cf2d13421": {
+      "label": "Rewind · audit",
+      "hash": "7c6cf2d134214d292aec24ca234b4efacf9dcaa8f2e84bf7d583c73b2c1f91a9"
+    },
+    "34b000342b85": {
+      "label": "Search · usage receipt",
+      "hash": "34b000342b8546756ea2db4696838940468246692bf5b745a8891f126800e27a"
+    },
+    "40981753c94a": {
+      "label": "opt-hf · comparison",
+      "hash": "40981753c94a25f42646eadb35aab9a2aafce55fdde3f730432d73b7217343c2"
+    },
+    "0a3789ad6cdd": {
+      "label": "Qwen · kernel trace",
+      "hash": "0a3789ad6cddca78661d8bd88683415f83690adb5dc3dd24c6cc6f2f0fb0a76f"
+    },
+    "951be7a76cdd": {
+      "label": "opt-inkling · comparison",
+      "hash": "951be7a76cddeffa7ab236670baccbe5046fc1fe005047bf5d4e6fe7ccc59b3c"
+    },
+    "6d5bf38d533b": {
+      "label": "Inkling · diagnostic trace",
+      "hash": "6d5bf38d533b318b1c2cc3a3142430250bf365667c6e74e83e86ee0cada7bd67"
+    },
+    "6bccbfbca05a": {
+      "label": "opt-gemma · comparison",
+      "hash": "6bccbfbca05a4a85f8ca65c70dc531571adcd10544c6c431a628f7e22bab5255"
+    },
+    "dde5a1fa1c10": {
+      "label": "Gemma · trace audit",
+      "hash": "dde5a1fa1c108d262e87e63a0656ea070536ed0f0431c4e2a6fbe6de77720b04"
+    },
+    "2aa216f9b607": {
+      "label": "Gemma · kernel trace",
+      "hash": "2aa216f9b60768ff062cabc064e80816ba9eacbcd9279f051a5e7f322e9fd27e"
+    },
+    "af569e77a37c": {
+      "label": "opt-nemotron · comparison",
+      "hash": "af569e77a37cb11488da471134f974041221fb6ef3cb229f734d0f31e40939fb"
+    },
+    "7193a7728def": {
+      "label": "Meta · screen only",
+      "hash": "7193a7728def9fbd891f74f8bcd2b60a5dd526e5a587181089cc79d012fe406d"
+    },
+    "b3e136f21e1c": {
+      "label": "GPT-OSS · partial base run 1",
+      "hash": "b3e136f21e1c866141f1c2a88d15b3e6b6143cee7c4e209b4621ff118c6f6429"
+    },
+    "20952c06b26c": {
+      "label": "GPT-OSS · partial base run 2",
+      "hash": "20952c06b26c5c08a2a1db67a3711671572980813afeacb26a419f638443f703"
+    },
+    "20aba6110e63": {
+      "label": "GPT-OSS · partial base run 3",
+      "hash": "20aba6110e63335494ca96bc5b751d939c79b583c87004066cfd9d2fec56e166"
+    },
+    "3e07e041ad32": {
+      "label": "GPT-OSS · partial head run 1",
+      "hash": "3e07e041ad3275e520b60525a6d8ea094d3d04242770ac0a5b5c9a2697fbff87"
+    },
+    "14482d7a55a3": {
+      "label": "GPT-OSS · partial head run 2",
+      "hash": "14482d7a55a397fce7416e48eab676483cc22560e158661fef850014af64df7e"
+    },
+    "39ffe7fee77f": {
+      "label": "GPT-OSS · partial head run 3",
+      "hash": "39ffe7fee77f60e5252819d23105bafe0550da9779e2a3a783b1940d6f0a9962"
+    },
+    "c00c2079cb82": {
+      "label": "Published · audit",
+      "hash": "c00c2079cb820fbf47b32e300065a5511c5084b8452999692125bb0ca5bf217b"
+    },
+    "5bca080e15d7": {
+      "label": "Published models",
+      "hash": "5bca080e15d7c0b79d79bfbdf04be3d5ff2c1e80f3cc0c44fec44ae6b59c2622"
+    },
+    "0c56a5c1981c": {
+      "label": "Phase and coverage",
+      "hash": "0c56a5c1981cb3bb304b38b8e8ae66d2d01c09bee6e310daa2f8fa6db62b651d"
+    },
+    "2f58f823d0ab": {
+      "label": "Traditional models",
+      "hash": "2f58f823d0ab7442ea6494020179416b2998124dcc39c9a4ae0b39518214e4f1"
+    },
+    "72b98656e4bc": {
+      "label": "Traditional · live",
+      "hash": "72b98656e4bcb0f22cf4d9336b289874677be8bb97d8059db893d274db0ef84d"
+    },
+    "33a2ac1d6d5a": {
+      "label": "Base and Stage 1",
+      "hash": "33a2ac1d6d5a664aab5c90b2a7bf215845febe12a4710bb9b685549eb9ad70be"
+    },
+    "f4cb16496f18": {
+      "label": "Frontier · provider usage",
+      "hash": "f4cb16496f18947e52432f9627cd66cb0a555ea3e738da883ae29c4ba88ac0bd"
+    },
+    "470ae4e36a17": {
+      "label": "muse-spark-1.3 · Summer",
+      "hash": "470ae4e36a179bf3a4507cd7c41a736b1f9690c7d49a2091a1bc03925930ae4d"
+    },
+    "a97626930b4b": {
+      "label": "muse-spark-open · Summer",
+      "hash": "a97626930b4b984d732d2f02361ae999178423618da10d65c904d057dcb583e1"
+    },
+    "32fc19fab55d": {
+      "label": "gpt-oss-120b · Summer",
+      "hash": "32fc19fab55d73c7e2e44f95aa6c492df784d6cb0772bed5f44cc455e1159e0b"
+    },
+    "5ee0bee06758": {
+      "label": "Frontier · gpt63",
+      "hash": "5ee0bee067584a698017143176d53e5999ccde769fabad481e839b208c46e6de"
+    },
+    "968b3511c438": {
+      "label": "gpt-6.3-astra · Summer",
+      "hash": "968b3511c4383d9265eab6a3d1ced837aa182b9b3e2ff9eea492cc865bcf18d9"
+    },
+    "c70597d6fea3": {
+      "label": "Frontier · openai",
+      "hash": "c70597d6fea3db51a5bce9b88f803ec7f48d9a55022aa88224d8e8d01bef0057"
+    },
+    "a8d575723fea": {
+      "label": "gpt-4.1 · Summer",
+      "hash": "a8d575723fea1dc124c8add9b7f8daddb06c7551813b2ea0b2459ba0fcac6109"
+    },
+    "ae4254b77341": {
+      "label": "gpt-5.4 · Summer",
+      "hash": "ae4254b773414fb5b264133375c07bc48bd17a16b23ac4b05772fc782f8a7acb"
+    },
+    "74f392118238": {
+      "label": "gpt-6.2-sol · Summer",
+      "hash": "74f392118238c89077dc10a2c98734f55666ce83d407605b0c2b8e880ad77b40"
+    },
+    "0c233d137027": {
+      "label": "gpt-6.2-astra · Summer",
+      "hash": "0c233d13702779329f22f7da53709531d4b292baae3d26d55e96c5255fb7ac6b"
+    },
+    "c970c32735a1": {
+      "label": "muse-spark-1.3 · Fall",
+      "hash": "c970c32735a1947330bf64be9f827d8f5e7d97bc8ed8ceeab4a261f3b2f1bcdf"
+    },
+    "4d574624c5cc": {
+      "label": "muse-spark-open · Fall",
+      "hash": "4d574624c5cc8f433bff0b785b68567449ad96b1879ec23879fc63b51effe02e"
+    },
+    "9cbd551ac991": {
+      "label": "gpt-oss-120b · Fall",
+      "hash": "9cbd551ac9910e8c8e10fda7052024ae6ab5c008a8dca3f43ad36aa575321861"
+    },
+    "71540b6142c8": {
+      "label": "gpt-6.3-astra · Fall",
+      "hash": "71540b6142c86a3f75abde8319edce56d2955b9e4d834b8e6dac217b95214bb2"
+    },
+    "722b0f678afc": {
+      "label": "gpt-4.1 · Fall",
+      "hash": "722b0f678afc872553e923530e87aefc937c0dbeacb7f3eaa8d5cbcc94470905"
+    },
+    "e2618c26a9b8": {
+      "label": "gpt-5.4 · Fall",
+      "hash": "e2618c26a9b8ec7e5e9aece8dfdf833f2007c923f6a738d9b7acd2090aa902eb"
+    },
+    "142ae2b7bfad": {
+      "label": "gpt-6.2-sol · Fall",
+      "hash": "142ae2b7bfadd5ddd464b827f5f418ab9f7bce3a747f56e93e944fba3c2e7411"
+    },
+    "88fa97edafc5": {
+      "label": "gpt-6.2-astra · Fall",
+      "hash": "88fa97edafc50f183ecd79a9ab8e2c94af1a0bb13f554235f54b9af482333697"
+    },
+    "8519002c1a71": {
+      "label": "Frontier · provider usage",
+      "hash": "8519002c1a71fdab3e83965e1ce9acc6e80c898d31a2aa8e1993eaa1944a5642"
+    },
+    "527bb53033f3": {
+      "label": "gpt-4.1 · live",
+      "hash": "527bb53033f38d1674e48cd2072387193bc62b8aacd50346bc24156f4aac13f5"
+    },
+    "aa96dca8f37a": {
+      "label": "gpt-5.4 · live",
+      "hash": "aa96dca8f37a2435d5a027408ca6b6c3316dc8512bf695691e551166d57bf2ad"
+    },
+    "2ad571267579": {
+      "label": "gpt-6.2-astra · live",
+      "hash": "2ad571267579a3f659116f99e08b85beeb43922c70f24a79b7937fa582a94a0e"
+    },
+    "6a1e423a1cb6": {
+      "label": "gpt-6.2-sol · live",
+      "hash": "6a1e423a1cb6ab663060c4d36082f088fbacdfd643c7dfc600c0f51c0f198225"
+    },
+    "67db7439c544": {
+      "label": "gpt-6.3-astra · live",
+      "hash": "67db7439c5440a1604f54a2744f04fcffeb7198e53293a9f5d46328c38a2935b"
+    },
+    "d179d422280b": {
+      "label": "CHRONOS · supplemental audit",
+      "hash": "d179d422280b8a38697e9cb3a5000a80f5beac755bd909aea1da8f6a112cf0b2"
+    },
+    "1fe0e7bfaf06": {
+      "label": "Rewind · dossiers",
+      "hash": "1fe0e7bfaf06a4142bef7256ded598dbd90805286eb5908786a9703a8ba5d1b7"
+    },
+    "8a150c14cefc": {
+      "label": "Enriched dossiers",
+      "hash": "8a150c14cefc7603e77f0c1e2d0dc5b4c40e9c274008a3a16586fb05be369921"
+    },
+    "553b3d1e6017": {
+      "label": "CHRONOS · corroborated dates",
+      "hash": "553b3d1e601788a752ef962c94b9c0f30042e070542fbb7ae7ffa4b6f56751b1"
+    },
+    "ef7d9c3f3b33": {
+      "label": "Tavily · cached search JSON",
+      "hash": "ef7d9c3f3b338594d4aaef543755c1f75d8f26cb136843cccf4e4616a1d0279e"
+    },
+    "345a0918871c": {
+      "label": "Summer · certified endpoints",
+      "hash": "345a0918871cd565013306403125711f710cba874a4d9c3ecdde08561902965d"
+    },
+    "e361d37eb818": {
+      "label": "Summer · label cross-check",
+      "hash": "e361d37eb818aad527c9ff875826820a103500a5c3536aea36ff6ee12d3513a8"
+    },
+    "d261b7046112": {
+      "label": "Fall · certified endpoints",
+      "hash": "d261b70461129881e799c02dc3c58735ed639cf4ebdbcc5cd21f0a6269b7ae23"
+    },
+    "2d84e6ae5a8d": {
+      "label": "Fall · label cross-check",
+      "hash": "2d84e6ae5a8db654cd67906858d3f62bcfaa1ea8cd0536a10692183e9ff43f7c"
+    },
+    "8c7011030272": {
+      "label": "Clinical policy definitions",
+      "hash": "8c701103027233bce995262235cead8ed9b96ced7b04bf7b11e9f3ec44549b8b"
+    },
+    "8578982433b7": {
+      "label": "White Circle · verified summary",
+      "hash": "8578982433b732ada4b7d84af39ab7a3a355fcb4f7f29a337f048c64cd067919"
+    },
+    "651b4c80d46b": {
+      "label": "Remediation · advisory excerpts",
+      "hash": "651b4c80d46bdc8663645ea0c76e4f65f698a79e624aa3983eb1dae84544e04a"
+    },
+    "d93b70c17598": {
+      "label": "Modal · replay manifest",
+      "hash": "d93b70c17598de31815a1016ee353e10c3f301cc83d68b4b11b969b68ab1bdeb"
+    },
+    "db3900f3cd2d": {
+      "label": "Hugging Face · training check",
+      "hash": "db3900f3cd2da9315e236a797a5fbdeedbbb39fbdaabe5a639ded22c170b3471"
+    },
+    "b705e46a1b60": {
+      "label": "Hugging Face · inference check",
+      "hash": "b705e46a1b60066f6f1e65aa976bd031cc57d76ce51d85d6ddf6a8ec2cc0bd8e"
+    },
+    "4974207f9f0a": {
+      "label": "Lovable · prior bundle audit",
+      "hash": "4974207f9f0a024ba37ee3ca9132bc82510548f52a493ab7a262a233cdf5ddc6"
+    }
+  },
+  "outcomesHash": "39f33e0ad1a748e9daca66e4a067171dc66dcaff158cd52426c8d32a74f11ea3"
+}
