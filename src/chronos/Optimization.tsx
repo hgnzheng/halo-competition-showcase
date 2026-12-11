@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight } from "lucide-react";
-import { benchmarks, fmt, idLabel, type Benchmark, type Track, type Point } from "./model";
+import { benchmarks, fmt, idLabel, sources, type Benchmark, type Track, type Point } from "./model";
 import { Dialog, Heading, Pending, Source, Tabs } from "./ui";
 
 const locked = benchmarks.filter((b) => b.track.lock);
@@ -22,14 +22,14 @@ function Release() {
     [fmt(best.gain) + "×", "Best geometric mean"],
     [fmt(Math.max(...locked.map((b) => b.peak!))) + "×", "Peak speedup"],
     [locked.reduce((n, b) => n + b.count, 0), "Paired workloads"],
-    [locked.length + " / " + benchmarks.length, "Locked tracks"],
+    [locked.length + " / " + benchmarks.length, "GPU locks"],
   ] as const;
   return (
     <>
       <Heading tag="Research Release" title="Accelerating post-training">
-        We measured training speed and memory use for four models on H100 GPUs. Qwen achieved the
-        largest geometric mean speedup at <span className="num">{fmt(best.gain)}×</span> over its
-        baseline.
+        We measured training speed and GPU memory use for {locked.length} models. {best.track.name}{" "}
+        had the largest geometric mean speedup at <span className="num">{fmt(best.gain, 4)}×</span>{" "}
+        over its baseline. We report CPU data preparation separately.
       </Heading>
       <dl className="stats">
         {stats.map(([value, label]) => (
@@ -78,6 +78,13 @@ function Points({ points }: { points: Point[] }) {
 
 function Workloads({ track, close }: { track: Track; close: () => void }) {
   const { lock, profile } = track;
+  const newlyFit = lock?.points.filter((p) => p.head != null && p.base == null) ?? [];
+  const peak = lock?.points.find((p) => p.speedup === lock.peak);
+  const fastest = lock?.points
+    .filter((p) => p.base != null && p.head != null)
+    .sort((a, b) => b.head! - a.head!)[0];
+  const meta =
+    track.id === "opt-meta" && lock?.commit === "d05c8d41f8e8aaaf1e7b0351420a8020ad0da38a";
   return (
     <Dialog title={track.name} close={close}>
       <code>{track.row}</code>
@@ -91,6 +98,20 @@ function Workloads({ track, close }: { track: Track; close: () => void }) {
             {lock.devices} × {lock.gpu} · {lock.repeats} repeats · Peak allocation{" "}
             <span className="num">{fmt(lock.vram, 2)} GiB</span>
           </p>
+          {meta && <p>Wave 2 · Full fine-tuning in BF16 precision</p>}
+          {peak && fastest?.before != null && fastest.after != null && (
+            <p>
+              Speedup peaked at {idLabel(peak.key)}. At {idLabel(fastest.key)}, peak memory changed
+              from {fmt(fastest.before, 1)} to {fmt(fastest.after, 1)} GiB (
+              {fmt(fastest.after - fastest.before, 1)} GiB).
+            </p>
+          )}
+          {newlyFit.length > 0 && (
+            <p>
+              Only the optimized run fit{" "}
+              {new Intl.ListFormat("en").format(newlyFit.map((p) => idLabel(p.key)))} in GPU memory.
+            </p>
+          )}
           <code>Revision {lock.commit}</code>
           <Points points={lock.points} />
           <p className="note">
@@ -104,15 +125,17 @@ function Workloads({ track, close }: { track: Track; close: () => void }) {
           <Pending /> · The preliminary measurements below do not enter the benchmarks.
         </p>
       )}
-      {track.screen && (
+      {track.screen && Object.keys(track.screen).some((k) => !k.includes("/")) && (
         <>
           <h3>Preliminary screen</h3>
-          {Object.entries(track.screen).map(([k, v]) => (
-            <div className="line" key={k}>
-              <span>Tokens × batch &nbsp; {idLabel(k)}</span>
-              <span className="num">{fmt(v)}×</span>
-            </div>
-          ))}
+          {Object.entries(track.screen)
+            .filter(([key]) => !key.includes("/"))
+            .map(([k, v]) => (
+              <div className="line" key={k}>
+                <span>Tokens × batch &nbsp; {idLabel(k)}</span>
+                <span className="num">{fmt(v)}×</span>
+              </div>
+            ))}
           <Source ids={[track.screenRef!]} label="Screen receipt" />
         </>
       )}
@@ -242,8 +265,81 @@ function readout(b: Benchmark, key: Column) {
   const n = b[key];
   if (n == null) return "—";
   if (key === "delta") return (n === 0 ? "" : n > 0 ? "+" : "−") + fmt(Math.abs(n), 2) + " GiB";
-  if (key === "gain" || key === "peak") return fmt(n) + "×";
+  if (key === "gain" || key === "peak") return fmt(n, key === "gain" ? 4 : 3) + "×";
   return fmt(n, 1);
+}
+
+// Each whole-sample CPU measurement has its own receipt. These rates never
+// enter the training chart, which compares paired per-GPU workloads.
+function Preparation() {
+  const tasks = ["Tokenization", "Data processing"] as const;
+  const [task, setTask] = useState<(typeof tasks)[number]>(tasks[0]);
+  const tokenize = task === tasks[0];
+  const method = tokenize ? "tokenization" : "data-processing";
+  const rows = benchmarks
+    .flatMap(({ track }) => {
+      const data = track.screen;
+      if (!data) return [];
+      return Object.keys(data)
+        .filter((key) => key.startsWith(method + "/") && key.endsWith("/gain"))
+        .map((key) => {
+          const prefix = key.slice(0, -4);
+          const ref = key.split("/")[1]!;
+          return {
+            ref,
+            model: sources[ref]!.label.split(" · ")[0],
+            base: data[prefix + "base"]!,
+            head: data[prefix + "head"]!,
+            gain: data[key]!,
+            repeats: data[prefix + "repeats"]!,
+            cpus: data[prefix + "cpus"]!,
+          };
+        });
+    })
+    .sort((a, b) => b.gain - a.gain);
+  const rate = (n: number) => (tokenize ? fmt(n / 1e6, 2) + "M" : fmt(n, 1));
+  return (
+    <section className="section">
+      <div className="row-title">
+        <h2>CPU data preparation</h2>
+        <Tabs items={tasks} value={task} onChange={setTask} label="Preparation task" />
+      </div>
+      <p className="note above">
+        Median throughput in{" "}
+        {tokenize ? "text tokens per second (M = million)" : "input rows per second"} across the
+        full sample. Each run uses {Array.from(new Set(rows.map((r) => r.cpus))).join(" or ")}{" "}
+        pinned CPUs.
+      </p>
+      <table className="bench">
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            <th scope="col">Base</th>
+            <th scope="col">Optimized</th>
+            <th scope="col">Speedup</th>
+            <th scope="col">Repeats</th>
+            <th scope="col">Audit</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.ref}>
+              <th scope="row">{r.model}</th>
+              <td data-label="Base">{rate(r.base)}</td>
+              <td data-label="Optimized">{rate(r.head)}</td>
+              <td data-label="Speedup" className="highlight">
+                {fmt(r.gain, 4)}×
+              </td>
+              <td data-label="Repeats">{r.repeats}</td>
+              <td>
+                <Source label="Receipt" ids={[r.ref]} description={r.model + " " + task} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
 }
 
 export default function Optimization() {
@@ -351,6 +447,7 @@ export default function Optimization() {
           The table retains the last locked result for each track while new runs await verification.
         </p>
       </section>
+      <Preparation />
       {selected && <Workloads track={selected} close={() => setSelected(null)} />}
     </>
   );

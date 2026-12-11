@@ -93,9 +93,20 @@
         },
         "ref": "0a3789ad6cdd"
       },
-      "status": "Pending final lock",
-      "screen": null,
-      "screenRef": null,
+      "status": "Locked",
+      "screen": {
+        "tokenization/d218ca7aa52f/base": 2330300.313528794,
+        "tokenization/d218ca7aa52f/head": 19366955.808968674,
+        "tokenization/d218ca7aa52f/gain": 8.310927006502922,
+        "tokenization/d218ca7aa52f/repeats": 3,
+        "tokenization/d218ca7aa52f/cpus": 16,
+        "data-processing/f0c9331fdf49/base": 2595.9192149940295,
+        "data-processing/f0c9331fdf49/head": 15845.349389954048,
+        "data-processing/f0c9331fdf49/gain": 6.103945491998097,
+        "data-processing/f0c9331fdf49/repeats": 3,
+        "data-processing/f0c9331fdf49/cpus": 16
+      },
+      "screenRef": "d218ca7aa52f",
       "diagnostic": null,
       "diagnosticRefs": []
     },
@@ -196,7 +207,7 @@
         },
         "ref": "6d5bf38d533b"
       },
-      "status": "Pending final lock",
+      "status": "Locked",
       "screen": null,
       "screenRef": null,
       "diagnostic": null,
@@ -297,9 +308,20 @@
         },
         "ref": "2aa216f9b607"
       },
-      "status": "Pending final lock",
-      "screen": null,
-      "screenRef": null,
+      "status": "Locked",
+      "screen": {
+        "tokenization/035b1483c265/base": 3389607.5324131534,
+        "tokenization/035b1483c265/head": 10328908.892847825,
+        "tokenization/035b1483c265/gain": 3.0472285638020153,
+        "tokenization/035b1483c265/repeats": 3,
+        "tokenization/035b1483c265/cpus": 16,
+        "data-processing/d2f57e9b8e32/base": 3147.2272927550825,
+        "data-processing/d2f57e9b8e32/head": 8954.154727793697,
+        "data-processing/d2f57e9b8e32/gain": 2.8450931232091694,
+        "data-processing/d2f57e9b8e32/repeats": 3,
+        "data-processing/d2f57e9b8e32/cpus": 16
+      },
+      "screenRef": "035b1483c265",
       "diagnostic": null,
       "diagnosticRefs": []
     },
@@ -401,9 +423,20 @@
         "ref": "af569e77a37c"
       },
       "profile": null,
-      "status": "Pending final lock",
-      "screen": null,
-      "screenRef": null,
+      "status": "Locked",
+      "screen": {
+        "tokenization/6ed073040a0e/base": 3139585.6683003483,
+        "tokenization/6ed073040a0e/head": 15234189.15811485,
+        "tokenization/6ed073040a0e/gain": 4.852292871613871,
+        "tokenization/6ed073040a0e/repeats": 3,
+        "tokenization/6ed073040a0e/cpus": 16,
+        "data-processing/59cc19941af1/base": 4045.962129794465,
+        "data-processing/59cc19941af1/head": 7190.106413574921,
+        "data-processing/59cc19941af1/gain": 1.7771067011791775,
+        "data-processing/59cc19941af1/repeats": 3,
+        "data-processing/59cc19941af1/cpus": 16
+      },
+      "screenRef": "6ed073040a0e",
       "diagnostic": null,
       "diagnosticRefs": []
     },
@@ -411,14 +444,98 @@
       "id": "opt-meta",
       "name": "Muse-Glimmer-30B",
       "row": "muse-glimmer-30b-sft-tp2",
-      "lock": null,
-      "profile": null,
-      "status": "Pending final lock",
-      "screen": {
-        "1024x1": 1.290699828363725,
-        "4096x1": 9.41801034372169
+      "lock": {
+        "gain": 3.4234401761494135,
+        "peak": 8.458990299774317,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "devices": 8,
+        "vram": 66.37051582336426,
+        "rate": 2037.4149747157107,
+        "repeats": 3,
+        "commit": "d05c8d41f8e8aaaf1e7b0351420a8020ad0da38a",
+        "points": [
+          {
+            "key": "1024x1",
+            "base": 649.1160373539477,
+            "head": 845.2837895307968,
+            "before": 54.75409936904907,
+            "after": 59.2931342124939,
+            "speedup": 1.3022075266796764
+          },
+          {
+            "key": "1024x7",
+            "base": 376.3943866391031,
+            "head": 2037.4149747157107,
+            "before": 74.91820859909058,
+            "after": 59.843602657318115,
+            "speedup": 5.412979170354201
+          },
+          {
+            "key": "2048x1",
+            "base": 984.6956254072343,
+            "head": 1479.5119050812316,
+            "before": 57.81592798233032,
+            "after": 59.27437210083008,
+            "speedup": 1.5025068324735975
+          },
+          {
+            "key": "2048x3",
+            "base": 379.97272693347634,
+            "head": 1994.4107270544212,
+            "before": 71.47200345993042,
+            "after": 59.3804988861084,
+            "speedup": 5.2488259964078745
+          },
+          {
+            "key": "4096x1",
+            "base": 209.9884534974503,
+            "head": 1776.2902911995425,
+            "before": 64.57959413528442,
+            "after": 59.368635177612305,
+            "speedup": 8.458990299774317
+          },
+          {
+            "key": "8192x1",
+            "base": null,
+            "head": 1942.504954662206,
+            "before": null,
+            "after": 60.25607204437256,
+            "speedup": null
+          },
+          {
+            "key": "16384x1",
+            "base": null,
+            "head": 768.1259088139129,
+            "before": null,
+            "after": 66.37051582336426,
+            "speedup": null
+          },
+          {
+            "key": "32768x1",
+            "base": null,
+            "head": null,
+            "before": null,
+            "after": null,
+            "speedup": null
+          }
+        ],
+        "ref": "d8d1d2c8036b"
       },
-      "screenRef": "7193a7728def",
+      "profile": null,
+      "status": "Locked",
+      "screen": {
+        "tokenization/00dfb116b101/base": 3846696.0270965397,
+        "tokenization/00dfb116b101/head": 8510729.478131376,
+        "tokenization/00dfb116b101/gain": 2.212477777859463,
+        "tokenization/00dfb116b101/repeats": 3,
+        "tokenization/00dfb116b101/cpus": 16,
+        "data-processing/1555cfafb9ad/base": 3521.9948578875074,
+        "data-processing/1555cfafb9ad/head": 7454.89786789921,
+        "data-processing/1555cfafb9ad/gain": 2.116669151632623,
+        "data-processing/1555cfafb9ad/repeats": 3,
+        "data-processing/1555cfafb9ad/cpus": 16
+      },
+      "screenRef": "00dfb116b101",
       "diagnostic": null,
       "diagnosticRefs": []
     },
@@ -429,8 +546,19 @@
       "lock": null,
       "profile": null,
       "status": "Pending final lock",
-      "screen": null,
-      "screenRef": null,
+      "screen": {
+        "tokenization/7090feb1d914/base": 3498471.4724406563,
+        "tokenization/7090feb1d914/head": 15084470.69375025,
+        "tokenization/7090feb1d914/gain": 4.311731798466488,
+        "tokenization/7090feb1d914/repeats": 3,
+        "tokenization/7090feb1d914/cpus": 16,
+        "data-processing/fbca8f0be046/base": 3828.337353087554,
+        "data-processing/fbca8f0be046/head": 7920.16473942658,
+        "data-processing/fbca8f0be046/gain": 2.068826231585617,
+        "data-processing/fbca8f0be046/repeats": 3,
+        "data-processing/fbca8f0be046/cpus": 16
+      },
+      "screenRef": "7090feb1d914",
       "diagnostic": {
         "key": "1024x1",
         "base": 3368.005553649788,
@@ -2264,15 +2392,20 @@
   "partners": [
     {
       "name": "White Circle",
-      "scope": "Training reward review and saved policy decisions across code evaluation suites.",
+      "scope": "Training reward review and saved policy decisions across code evaluation suites. In a separate live review, WC-01 checked whether evidence predated each trial’s cutoff.",
       "stats": {
         "Training groups": 350,
         "Fully scored groups": 338,
         "Runtime outputs scored": 1432,
-        "Flagged outputs": 203
+        "Flagged outputs": 203,
+        "Live sessions": 901,
+        "Policy checks": 7208,
+        "WC-01 violations in 901 sessions": 0,
+        "Verified Muse-816B traces": 492
       },
       "refs": [
-        "8578982433b7"
+        "8578982433b7",
+        "740eba5f5879"
       ]
     },
     {
@@ -2353,15 +2486,18 @@
     },
     {
       "name": "Nebius Token Factory",
-      "scope": "Forecast prompts in multiple answer orders across the evaluation panels.",
+      "scope": "Forecast prompts in multiple answer orders across the evaluation panels. Muse-816B also generated training examples for a separate White Circle review.",
       "stats": {
         "Model and panel pairs": 6,
         "Prompt views": 3096,
-        "Reported errors": 0
+        "Reported errors": 0,
+        "Training traces": 1200,
+        "Reused training traces": 141
       },
       "refs": [
         "f4cb16496f18",
-        "8519002c1a71"
+        "8519002c1a71",
+        "740eba5f5879"
       ]
     },
     {
@@ -2428,10 +2564,6 @@
     "af569e77a37c": {
       "label": "opt-nemotron · comparison",
       "hash": "af569e77a37cb11488da471134f974041221fb6ef3cb229f734d0f31e40939fb"
-    },
-    "7193a7728def": {
-      "label": "Meta · screen only",
-      "hash": "7193a7728def9fbd891f74f8bcd2b60a5dd526e5a587181089cc79d012fe406d"
     },
     "b3e136f21e1c": {
       "label": "GPT-OSS · partial base run 1",
@@ -2644,6 +2776,54 @@
     "4974207f9f0a": {
       "label": "Lovable · prior bundle audit",
       "hash": "4974207f9f0a024ba37ee3ca9132bc82510548f52a493ab7a262a233cdf5ddc6"
+    },
+    "d218ca7aa52f": {
+      "label": "Qwen3-4B · CPU tokenization · cd548e0a4511",
+      "hash": "d218ca7aa52f0a36d4a6fd59e74c44b965d9a9341c4d1493b45c08466d2eb540"
+    },
+    "f0c9331fdf49": {
+      "label": "Qwen3-4B · CPU data-processing · cd548e0a4511",
+      "hash": "f0c9331fdf497dd9851703eb288c9e7c4ec623b1fdf22ba5bad7e7a1bce25e29"
+    },
+    "035b1483c265": {
+      "label": "Gemma-4-26B-A4B · CPU tokenization · 5d05e648a87f",
+      "hash": "035b1483c265c9f19452369e423b25e9d517ecfc8b3fe4a89ee54c99ec153b7b"
+    },
+    "d2f57e9b8e32": {
+      "label": "Gemma-4-26B-A4B · CPU data-processing · 5d05e648a87f",
+      "hash": "d2f57e9b8e32bc3728a09d8ba75a0896ae72888355ae5ba91f8d5306f3396640"
+    },
+    "6ed073040a0e": {
+      "label": "Nemotron-3.5-Lightning · CPU tokenization · ba5072681e90",
+      "hash": "6ed073040a0e49b8b1be947bdb025d240dbf658115488e26cf006077b7a3a113"
+    },
+    "59cc19941af1": {
+      "label": "Nemotron-3.5-Lightning · CPU data-processing · 4e85ec20fa29",
+      "hash": "59cc19941af132e01ddc1c2fac1300e119070aacde1eb8114c6f3cdfd324915a"
+    },
+    "d8d1d2c8036b": {
+      "label": "opt-meta · comparison",
+      "hash": "d8d1d2c8036bf85cd381ab25a2f095f3062046d593a50da4764b0046e4d29c8a"
+    },
+    "00dfb116b101": {
+      "label": "Muse-Glimmer-30B · CPU tokenization · 95b7d36a365b",
+      "hash": "00dfb116b1014270afe99d06b52b6e9535eb32ea55be18418bf4035635671b8f"
+    },
+    "1555cfafb9ad": {
+      "label": "Muse-Glimmer-30B · CPU data-processing · 95b7d36a365b",
+      "hash": "1555cfafb9ad56b322ff9adc32ae79ae8500db583dbd5605b40f4c4197ac39d0"
+    },
+    "7090feb1d914": {
+      "label": "GPT-OSS-20B · CPU tokenization · cb8fa8883535",
+      "hash": "7090feb1d91424eb807ade6bd65101303ef22b042372d096dc3bfb29f2961f0b"
+    },
+    "fbca8f0be046": {
+      "label": "GPT-OSS-20B · CPU data-processing · 07537c3f331a",
+      "hash": "fbca8f0be0462e895a3493d59238789089ff983524da1f97fa95e5cd55e2fa14"
+    },
+    "740eba5f5879": {
+      "label": "White Circle and Nebius · Muse-816B review",
+      "hash": "740eba5f58796c2b210479691c0029050e2495dd6fe856571200faec11691667"
     }
   },
   "outcomesHash": "39f33e0ad1a748e9daca66e4a067171dc66dcaff158cd52426c8d32a74f11ea3"

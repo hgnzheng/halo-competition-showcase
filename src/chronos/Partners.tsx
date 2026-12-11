@@ -75,6 +75,13 @@ export function Code() {
           checkpoint &nbsp;<code>{security.arm}</code>
         </p>
       </figure>
+      {security.refs
+        .filter((id) => sources[id]?.label.startsWith("GPT-OSS passed"))
+        .map((id) => (
+          <p className="note below" key={id}>
+            {sources[id]!.label} <Source ids={[id]} label="Comparison receipt" />
+          </p>
+        ))}
       <h2 className="subheading">Remediation references</h2>
       <p className="note above">
         These archived advisories provide independent examples of defensive guidance.

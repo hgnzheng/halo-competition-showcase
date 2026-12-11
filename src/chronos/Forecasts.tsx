@@ -313,7 +313,10 @@ export default function Forecasts() {
           <p>
             Summer and Fall include intermediate checkpoints from the first stage of training.
             “Token” uses the scores of answer tokens. “Stated” uses the probability in the model’s
-            response. Final CHRONOS scores await verification.
+            response.{" "}
+            {panel.scores.some((r) => r.name.startsWith("CHRONOS v2 "))
+              ? "CHRONOS v2 reports each evaluation seed separately."
+              : "Final CHRONOS scores await verification."}
           </p>
           <details>
             <summary>Published predictors by trial phase</summary>
