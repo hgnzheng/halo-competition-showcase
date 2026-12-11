@@ -1,161 +1,171 @@
-import { useState } from 'react'
-import {
-  ArrowUpRight,
-  BookMarked,
-  CheckCheck,
-  CircuitBoard,
-  Cloud,
-  FileSearch,
-  Flame,
-  Heart,
-  History,
-  Search,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react'
-import { security, partners } from './model'
-import { Heading, Source, Segments } from './ui'
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { security, partners, sources } from "./model";
+import { Heading, Source, Tabs } from "./ui";
 
-const names: Record<string, string> = {
-  baxbench_72: 'BaxBench',
-  cweval_py: 'CWEval Python',
-  seccodeplt: 'SecCodePLT',
-  dev_201: 'Development',
-}
+const names = {
+  baxbench_72: "BaxBench",
+  cweval_py: "CWEval Python",
+  seccodeplt: "SecCodePLT",
+  dev_201: "Development",
+};
+type Suite = keyof typeof names;
+
 export function Code() {
-  const [suite, setSuite] = useState('BaxBench')
-  const [key, c] = Object.entries(security.policies).find(([key]) => names[key] === suite)!
+  const [suite, setSuite] = useState<Suite>("baxbench_72");
+  const c = security.policies[suite];
+  const decisions = [
+    ["Accepted", c.accepted_fail_closed],
+    ["Flagged", c.flagged],
+    ["Unscored", c.unscored],
+  ] as const;
   return (
     <>
-      <Heading tag="ft-gpt-oss · defensive evaluation" title="Secure code remediation">
-        Compare White Circle decisions with functional and security tests on archived outputs.
+      <Heading tag="Defensive evaluation" title="Secure code evaluation">
+        White Circle reviewed archived code from a fine-tuned GPT-OSS model. We compared its
+        decisions with the results of functional and security tests.
       </Heading>
-      <section className="box panel">
-        <div className="flex justify-between items-center gap-3 flex-wrap">
-          <h2>White Circle review</h2>
-          <Source ids={security.refs.slice(0, 1)} label="Policy receipt" />
+      <div className="row-title controls">
+        <h2>Review by test suite</h2>
+        <Source ids={security.refs} label="Audit receipts" />
+      </div>
+      <Tabs
+        label="Code suite"
+        items={Object.values(names)}
+        value={names[suite]}
+        onChange={(name) =>
+          setSuite((Object.keys(names) as Suite[]).find((k) => names[k] === name)!)
+        }
+      />
+      <figure className="paper policy">
+        <figcaption>
+          <span className="figure-number">Fig. 3</span> {names[suite]} · {c.scored} of {c.total}{" "}
+          outputs scored
+        </figcaption>
+        <div className="distribution" aria-hidden>
+          {decisions.map(([key, n]) => (
+            <span key={key} style={{ width: (n / c.total) * 100 + "%" }} />
+          ))}
         </div>
-        <p className="muted mt-2 mb-5">
-          Checkpoint <code>{security.arm}</code> · Only nonempty outputs with an explicit unflagged score
-          were accepted.
-        </p>
-        <Segments
-          label="Code suite"
-          items={Object.keys(security.policies).map((k) => names[k]!)}
-          value={suite}
-          onChange={setSuite}
-        />
-        <div className="decision" key={key}>
+        <div className="review">
           <div>
-            <div className="kicker">{suite} · policy decisions</div>
-            <h2 className="mt-3">
-              {c.scored} of {c.total} outputs scored
-            </h2>
-            <div className="stack" aria-hidden>
-              <i style={{ width: (100 * c.accepted_fail_closed) / c.total + '%' }} />
-              <i style={{ width: (100 * c.flagged) / c.total + '%' }} />
-            </div>
-            {[
-              ['Accepted', c.accepted_fail_closed],
-              ['Flagged', c.flagged],
-              ['Unscored', c.unscored],
-            ].map(([k, n]) => (
-              <div key={k} className="line">
-                <span>{k}</span>
-                <b>{n}</b>
+            {decisions.map(([key, n]) => (
+              <div className="line" key={key}>
+                <span>{key}</span>
+                <span className="num">{n}</span>
               </div>
             ))}
           </div>
           <div>
-            <div className="kicker">Execution checks</div>
-            <h2 className="mt-3">
-              {c.accepted_working_secure} of {c.accepted_fail_closed} accepted outputs passed both tests
-            </h2>
-            <p className="muted my-3">
-              Among accepted outputs, {c.accepted_residual} passed functional tests but failed security
-              tests.
+            <h3>
+              {c.accepted_working_secure} of {c.accepted_fail_closed} accepted outputs passed both
+              tests
+            </h3>
+            <p>
+              Of the accepted outputs, {c.accepted_residual} passed the functional tests but failed
+              the security tests.
             </p>
             <p className="note">
-              Missing execution verdicts across the suite · {c.missing_execution_verdicts}
+              Missing execution verdicts across this suite &nbsp; {c.missing_execution_verdicts}
             </p>
           </div>
         </div>
-      </section>
-      <section className="heading">
-        <h2>Remediation references</h2>
-        <p className="muted mt-2">
-          These advisory excerpts provide defensive guidance. They are independent of the model outputs
-          above.
+        <p className="note">
+          The policy accepted only nonempty outputs that received an explicit unflagged score. Model
+          checkpoint &nbsp;<code>{security.arm}</code>
         </p>
-      </section>
-      <div className="two">
-        {security.examples.map((e) => (
-          <article className="box panel flex flex-col" key={e.issue}>
-            <h3 className="flex gap-2 items-center">
-              <BookMarked size={17} />
-              {e.issue}
-            </h3>
-            <p className="my-4">{e.remediation}</p>
-            <a className="link mt-auto" href={e.source} target="_blank" rel="noreferrer">
-              {new URL(e.source).hostname} {e.publication_date}
-              <ArrowUpRight size={15} />
-            </a>
-          </article>
-        ))}
-      </div>
+      </figure>
+      <h2 className="subheading">Remediation references</h2>
+      <p className="note above">
+        These archived advisories provide independent examples of defensive guidance.
+      </p>
+      <table className="references">
+        <thead>
+          <tr>
+            <th>Issue</th>
+            <th>Guidance</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {security.examples.map((e) => (
+            <tr key={e.issue}>
+              <th scope="row">
+                <code>{e.issue}</code>
+              </th>
+              <td>{e.remediation}</td>
+              <td>
+                <a href={e.source} target="_blank" rel="noreferrer">
+                  {new URL(e.source).hostname} <ArrowUpRight size={14} />
+                </a>
+                {e.publication_date && <time>{e.publication_date}</time>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </>
-  )
+  );
 }
-const icons = [
-  ShieldCheck,
-  History,
-  Search,
-  Flame,
-  FileSearch,
-  Cloud,
-  CircuitBoard,
-  CheckCheck,
-  Sparkles,
-  Heart,
-]
+
 export function Partners() {
   return (
     <>
-      <Heading tag="Partner ecosystem" title="Partner impact">
-        Usage comes from separate project receipts. Counts have different units and may overlap.
+      <Heading tag="Partner ecosystem" title="Partners and provenance">
+        We traced partner usage to archived receipts for training and evaluation. Counts may overlap
+        across partners and use different units.
       </Heading>
-      <section className="two">
-        {partners.map((p, i) => {
-          const Icon = icons[i]!
-          return (
-            <article className="box panel partner" key={p.name}>
-              <h3>
-                <span className="mark">
-                  <Icon size={20} />
-                </span>
-                {p.name}
-              </h3>
-              <p className="muted my-3">{p.scope}</p>
-              <div className="flex flex-wrap gap-y-4 gap-x-8 mb-5">
-                {Object.entries(p.stats).map(([k, v]) => (
-                  <div key={k}>
-                    <strong>{v?.toLocaleString('en-US')}</strong>
-                    <span className="note">{k}</span>
-                  </div>
-                ))}
-              </div>
-              {p.refs.length ? (
-                <Source ids={p.refs} label="View receipts" />
-              ) : (
-                <span className="pending">
-                  <i />
-                  Unverified usage
-                </span>
-              )}
-            </article>
-          )
-        })}
-      </section>
+      <div className="row-title controls">
+        <h2>Partner usage</h2>
+        <Source label={"All " + Object.keys(sources).length + " sources"} />
+      </div>
+      <table className="partners">
+        <thead>
+          <tr>
+            <th scope="col">Partner</th>
+            <th scope="col">Scope</th>
+            <th scope="col">Reported usage</th>
+            <th scope="col">Audit</th>
+          </tr>
+        </thead>
+        <tbody>
+          {partners.map((p) => (
+            <tr key={p.name}>
+              <th scope="row">{p.name}</th>
+              <td>{p.scope}</td>
+              <td>
+                {p.refs.length ? (
+                  <dl>
+                    {Object.entries(p.stats).map(([k, v]) => (
+                      <div key={k}>
+                        <dt>{k}</dt>
+                        <dd>{v?.toLocaleString("en-US")}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <em className="pending">Unverified usage</em>
+                )}
+              </td>
+              <td>
+                {p.refs.length ? (
+                  <Source
+                    ids={p.refs}
+                    label={p.refs.length === 1 ? "Receipt" : "Receipts"}
+                    description={p.name + " receipts"}
+                  />
+                ) : (
+                  "—"
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="note below">
+        Each receipt lists the source file and its SHA-256 fingerprint. The source register also
+        covers the benchmark comparisons and trial evidence.
+      </p>
     </>
-  )
+  );
 }

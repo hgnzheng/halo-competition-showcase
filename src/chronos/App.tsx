@@ -1,74 +1,113 @@
-import { useEffect, useState } from 'react'
-import { ArrowUp, ChartNoAxesColumn, FlaskConical, Gauge, Network, ShieldCheck } from 'lucide-react'
-import { keys } from './model'
-import { Receipts, Source, SourceContext } from './ui'
-import Optimization from './Optimization'
-import Forecasts from './Forecasts'
-import Trials from './Trials'
-import { Code, Partners } from './Partners'
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUp, Menu, X } from "lucide-react";
+import { keys } from "./model";
+import { Source, SourceProvider } from "./ui";
+import Optimization from "./Optimization";
+import Forecasts from "./Forecasts";
+import Trials from "./Trials";
+import { Code, Partners } from "./Partners";
 
 const nav = [
-  ['Optimization', Gauge, Optimization],
-  ['Forecasts', ChartNoAxesColumn, Forecasts],
-  ['Trial explorer', FlaskConical, Trials],
-  ['Secure code', ShieldCheck, Code],
-  ['Partners', Network, Partners],
-] as const
-function route() {
-  return Math.max(0, keys.indexOf(window.location.hash.slice(1)))
-}
+  ["Optimization", Optimization],
+  ["Forecasts", Forecasts],
+  ["Trial explorer", Trials],
+  ["Secure code", Code],
+  ["Partners", Partners],
+] as const;
+
 export default function App() {
-  const [page, go] = useState(0),
-    [ids, setIds] = useState<string[] | null>(null)
+  const [page, go] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
-    go(route())
-    const handle = () => {
-      go(route())
-      setIds(null)
-      window.scrollTo(0, 0)
-    }
-    window.addEventListener('hashchange', handle)
-    return () => window.removeEventListener('hashchange', handle)
-  }, [])
+    const route = () => {
+      go(Math.max(0, keys.indexOf(window.location.hash.slice(1))));
+      setExpanded(false);
+      window.scrollTo(0, 0);
+    };
+    route();
+    window.addEventListener("hashchange", route);
+    return () => window.removeEventListener("hashchange", route);
+  }, []);
+
+  const [name, Page] = nav[page]!;
   useEffect(() => {
-    document.title = 'CHRONOS · ' + nav[page]![0]
-    document.querySelector('nav [aria-current]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' })
-  }, [page])
-  const Page = nav[page]![2]
+    document.title = name + " · CHRONOS Research";
+  }, [name]);
+
   return (
-    <SourceContext.Provider value={setIds}>
-      <header>
+    <SourceProvider key={name}>
+      <a
+        href="#content"
+        className="skip"
+        onClick={(e) => {
+          e.preventDefault();
+          document.querySelector("main")?.focus();
+        }}
+      >
+        Skip to content
+      </a>
+      <header
+        className="masthead"
+        onKeyDown={(e) => {
+          if (expanded && e.key === "Escape") {
+            setExpanded(false);
+            toggle.current?.focus();
+          }
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setExpanded(false);
+        }}
+      >
         <div className="shell top">
-          <a className="brand" href="#optimization">
-            <img src="./mark.svg" alt="" width="33" height="33" />
-            CHRONOS
+          <a className="brand" href="#optimization" onClick={() => setExpanded(false)}>
+            <img src="./mark.svg" alt="" width="30" height="30" /> CHRONOS
           </a>
-          <nav aria-label="Showcase sections">
-            {nav.map(([name, Icon], i) => (
-              <a key={name} href={'#' + keys[i]} aria-current={page === i ? 'page' : undefined}>
-                <Icon size={17} strokeWidth={2} />
-                <span className="full">{name}</span>
-                <span className="short">
-                  {['Optimize', 'Forecasts', 'Trials', 'Code', 'Partners'][i]}
-                </span>
+          <button
+            ref={toggle}
+            className="menu"
+            aria-expanded={expanded}
+            aria-controls="sections"
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded ? <X size={18} /> : <Menu size={18} />} Menu
+          </button>
+          <nav id="sections" aria-label="Research sections" className={expanded ? "expanded" : ""}>
+            {nav.map(([label], i) => (
+              <a
+                key={label}
+                href={"#" + keys[i]}
+                aria-current={page === i ? "page" : undefined}
+                onClick={() => setExpanded(false)}
+              >
+                {label}
               </a>
             ))}
           </nav>
-          <Source label="Sources" />
+          <Source />
         </div>
       </header>
-      <main className="shell">
+      <main className="shell" tabIndex={-1} id="content">
         <Page />
+        {page < nav.length - 1 && (
+          <a className="next-section" href={"#" + keys[page + 1]}>
+            <span>Next section</span>
+            {nav[page + 1]![0]} <ArrowRight size={22} />
+          </a>
+        )}
       </main>
       <footer className="shell">
-        <span>
-          CHRONOS <b>/</b> Berkeley
-        </span>
-        <button onClick={() => window.scrollTo({ top: 0 })}>
-          Back to top <ArrowUp size={14} />
+        <span>CHRONOS &nbsp; / &nbsp; Berkeley</span>
+        <button
+          onClick={() => {
+            document.querySelector<HTMLAnchorElement>(".brand")?.focus();
+            window.scrollTo(0, 0);
+          }}
+        >
+          Back to top <ArrowUp size={15} />
         </button>
       </footer>
-      {ids && <Receipts ids={ids} close={() => setIds(null)} />}
-    </SourceContext.Provider>
-  )
+    </SourceProvider>
+  );
 }

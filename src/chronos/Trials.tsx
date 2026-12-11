@@ -1,206 +1,237 @@
-import { useState } from 'react'
-import {
-  ArrowUpRight,
-  CalendarClock,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  EyeOff,
-  ShieldCheck,
-  BookOpen,
-} from 'lucide-react'
-import { trials, rules, outcomesHash, type Trial } from './model'
-import { Heading, Source } from './ui'
+import { useRef, useState } from "react";
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react";
+import { trials, rules, outcomesHash, type Trial } from "./model";
+import { Heading, Source } from "./ui";
 
 const checks = [
-  'The cutoff precedes the earlier of first posting and trial start by one day. A dateline or dated URL confirms the Rewind date. All displayed source dates meet the cutoff.',
-  'All excerpts match the saved dossiers verbatim. The Tavily excerpt also matches the saved search response.',
-  'The target endpoint comes from the certified protocol question.',
-  'Both comparison options match the certified question exactly.',
-  'Would evidence from these earlier study populations transfer to this trial?',
-  'Do the reported statistics address the specified comparison?',
-  'How uncertain is a forecast based on these excerpts?',
-  'Do the earlier studies disagree in a way that affects this endpoint?',
-]
-type Key = { choice: number; observedBy: string; endpointId: string }
-function TrialView({ item: t }: { item: Trial }) {
-  const [answer, setAnswer] = useState<Key | null>(null),
-    [pick, setPick] = useState<number>(),
-    [loading, busy] = useState(false),
-    [error, setError] = useState(false)
-  const [badge, setBadge] = useState(0)
+  "The cutoff falls one day before the earlier of first posting and trial start. All excerpt dates meet this cutoff.",
+  "The excerpts match the archived text verbatim. The Tavily excerpt also matches the saved search response.",
+  "The target endpoint matches the certified protocol question.",
+  "Both options reproduce the trial comparison exactly.",
+  "How closely do the earlier studies resemble this trial’s population and treatment?",
+  "Do the reported statistics address the specified comparison?",
+  "How uncertain is a forecast based on these excerpts?",
+  "Do the earlier studies disagree in a way that affects this endpoint?",
+];
+
+type Outcome = { choice: number; observedBy: string; endpointId: string };
+
+async function verifiedOutcome(id: string): Promise<Outcome> {
+  const response = await fetch(new URL("./outcomes.json", document.baseURI), {
+    cache: "no-store",
+    mode: "same-origin",
+  });
+  if (!response.ok) throw Error();
+  const bytes = await response.arrayBuffer();
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  if (
+    Array.from(new Uint8Array(hash), (v) => v.toString(16).padStart(2, "0")).join("") !==
+    outcomesHash
+  )
+    throw Error();
+  const outcome: Outcome = JSON.parse(new TextDecoder().decode(bytes))[id];
+  if (!outcome.endpointId.split("_").includes(id) || ![0, 1].includes(outcome.choice))
+    throw Error();
+  return outcome;
+}
+
+function Forecast({ trial }: { trial: Trial }) {
+  const [answer, setAnswer] = useState<Outcome | null>(null);
+  const [pick, setPick] = useState<number>();
+  const [loading, busy] = useState(false);
+  const [error, setError] = useState(false);
+
   async function reveal() {
     if (answer) {
-      setAnswer(null)
-      return
+      setAnswer(null);
+      return;
     }
-    busy(true)
-    setError(false)
+    busy(true);
+    setError(false);
     try {
-      const res = await fetch(new URL('./outcomes.json', document.baseURI), { cache: 'no-store' })
-      if (!res.ok) throw Error()
-      const buf = await res.arrayBuffer()
-      const hash = await crypto.subtle.digest('SHA-256', buf)
-      if (
-        Array.from(new Uint8Array(hash), (v) => v.toString(16).padStart(2, '0')).join('') !==
-        outcomesHash
-      )
-        throw Error()
-      const key = JSON.parse(new TextDecoder().decode(buf))[t.id] as Key
-      if (!key.endpointId.includes(t.id) || ![0, 1].includes(key.choice)) throw Error()
-      setAnswer(key)
+      setAnswer(await verifiedOutcome(trial.id));
     } catch {
-      setError(true)
+      setError(true);
     } finally {
-      busy(false)
+      busy(false);
     }
   }
   return (
-    <>
-      <section className="box panel mt-5">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="kicker">
-            {t.id} · {t.panel} 2026
-          </div>
-          <span className="locked">
-            <CalendarClock size={14} />
-            As of {t.as_of}
-          </span>
-        </div>
-        <h2 className="my-3 max-w-4xl">{t.title}</h2>
-        <p className="muted">Target endpoint · {t.endpoint}</p>
-        <div className="dates">
-          First posted {t.posted} <span>·</span> Trial start {t.start} <span>·</span> Evidence cutoff{' '}
-          {t.as_of}
-        </div>
-      </section>
-      <div className="twotrial mt-5">
-        <section className="box panel">
-          <h3 className="flex items-center gap-2">
-            <BookOpen size={18} />
-            Earlier evidence
-          </h3>
-          <p className="note my-2">
-            These verbatim excerpts may describe different patients or treatments. Dates indicate archive
-            availability or a publication bound. Current links can contain later revisions.
+    <section className="forecast">
+      <h3>Forecast the outcome</h3>
+      <p className="note">
+        Choose the more likely outcome for this endpoint or reveal the result directly.
+      </p>
+      {trial.options.map((option, i) => (
+        <button
+          key={option}
+          aria-pressed={pick === i}
+          disabled={!!answer || loading}
+          onClick={() => setPick(i)}
+          className={"choice" + (answer?.choice === i ? " correct" : "")}
+        >
+          <span>{i ? "B" : "A"}</span>
+          {option}
+        </button>
+      ))}
+      {answer && (
+        <div className="result" role="status">
+          <strong>
+            Observed outcome {answer.choice ? "B" : "A"}
+            {pick !== undefined &&
+              (pick === answer.choice ? " · Forecast matched" : " · Forecast differed")}
+          </strong>
+          <p>
+            {trial.panel === "Summer" ? "Earliest outcome evidence" : "First results posting"} ·{" "}
+            <time>{answer.observedBy}</time>
           </p>
-          {t.evidence.map((e) => (
-            <article className="passage" key={e.partner}>
-              <div className="flex items-center justify-between gap-2">
-                <b>{e.partner}</b>
-                <code>{e.date}</code>
-              </div>
-              <blockquote>{e.quote}</blockquote>
-              <a href={e.url} target="_blank" rel="noopener noreferrer">
-                {new URL(e.url).hostname}
-                <ArrowUpRight size={14} />
-              </a>
-            </article>
-          ))}
-          <Source ids={t.refs} label="Case receipts" />
-        </section>
-        <div className="flex flex-col gap-5">
-          <section className="box panel">
-            <h3>Make your forecast</h3>
-            <p className="note mt-2 mb-4">
-              Choose the more likely outcome or reveal the answer directly.
-            </p>
-            {t.options.map((o, i) => (
-              <button
-                key={o}
-                aria-pressed={pick === i}
-                disabled={!!answer}
-                onClick={() => setPick(i)}
-                className={'choice ' + (answer?.choice === i ? 'correct' : '')}
-              >
-                <b>{i ? 'B' : 'A'}</b>
-                {o}
-              </button>
-            ))}
-            {answer && (
-              <div className="result" role="status">
-                <b>
-                  Ground truth · {answer.choice ? 'B' : 'A'}
-                  {pick !== undefined && (pick === answer.choice ? ' · Match' : ' · Different choice')}
-                </b>
-                <p>
-                  {t.panel === 'Summer' ? 'Earliest outcome evidence' : 'First results posting'} ·{' '}
-                  {answer.observedBy}
-                </p>
-              </div>
-            )}
-            {error && (
-              <p role="alert" className="my-2">
-                Could not verify the outcome key. Use the matching build on HTTPS or localhost.
-              </p>
-            )}
-            <button className="cta wide mt-3" onClick={reveal} disabled={loading}>
-              {answer ? <EyeOff size={16} /> : <Eye size={16} />}
-              {answer ? 'Hide ground truth' : loading ? 'Checking…' : 'Reveal ground truth'}
-            </button>
-          </section>
-          <section className="box panel">
-            <h3 className="flex items-center gap-2">
-              <ShieldCheck size={19} />
-              Integrity checks
-            </h3>
-            <p className="note mt-2">
-              Checks with a tick cover exported inputs. The remaining policies require review of a
-              forecast. No per-case service score is claimed.
-            </p>
-            <div className="badges">
-              {rules.map((r, i) => (
-                <button key={r} aria-label={r} aria-pressed={badge === i} onClick={() => setBadge(i)}>
-                  {i < 4 && <Check size={12} />}
-                  {r.split(' ')[0]}
-                </button>
-              ))}
-            </div>
-            <b className="text-sm">{rules[badge]}</b>
-            <p className="note mt-1">{checks[badge]}</p>
-          </section>
+          <p className="note">SHA-256 verified</p>
         </div>
-      </div>
-    </>
-  )
+      )}
+      {error && (
+        <p role="alert">
+          Could not verify the outcome file. Use the matching release on HTTPS or localhost and try
+          again.
+        </p>
+      )}
+      <button className="reveal" onClick={reveal} disabled={loading}>
+        {answer ? <EyeOff size={17} /> : <Eye size={17} />}
+        {answer ? "Hide observed outcome" : loading ? "Verifying…" : "Reveal observed outcome"}
+      </button>
+    </section>
+  );
 }
+
+function TrialView({ item: t }: { item: Trial }) {
+  return (
+    <article className="paper trial">
+      <div className="row-title">
+        <span className="num">{t.id}</span>
+        <span className="note">{t.panel} 2026</span>
+      </div>
+      <h2>{t.title}</h2>
+      <h3>Pre-registration protocol</h3>
+      <p>{t.condition}</p>
+      <p>
+        <strong>Target endpoint</strong> &nbsp;{t.endpoint}
+      </p>
+      <dl className="dates">
+        <div>
+          <dt>Evidence cutoff (as of)</dt>
+          <dd>{t.as_of}</dd>
+        </div>
+        <div>
+          <dt>First posted</dt>
+          <dd>{t.posted}</dd>
+        </div>
+        <div>
+          <dt>Trial start</dt>
+          <dd>{t.start}</dd>
+        </div>
+      </dl>
+      <section>
+        <h3>Evidence before the cutoff</h3>
+        <p className="note">
+          Dates show when the text was available in an archive or the latest possible publication
+          date. Linked pages may have changed.
+        </p>
+        {t.evidence.map((e) => (
+          <figure key={e.ref} className="excerpt">
+            <figcaption>
+              <strong>{e.partner}</strong> <time>{e.date}</time>
+            </figcaption>
+            <blockquote>{e.quote}</blockquote>
+            <a href={e.url} rel="noopener noreferrer" target="_blank">
+              {new URL(e.url).hostname} <ArrowUpRight size={14} />
+            </a>
+          </figure>
+        ))}
+        <Source ids={t.refs} label="Trial receipts" />
+      </section>
+      <Forecast trial={t} />
+      <section>
+        <h3>Integrity checks</h3>
+        <p className="note">
+          The first four checks cover the archived inputs. The others require a reviewer to assess
+          the forecast.
+        </p>
+        {rules.map((rule, i) => (
+          <details key={rule}>
+            <summary>
+              <code>{rule.split(" ")[0]}</code> {rule.substring(rule.indexOf(" ") + 1)}{" "}
+              {i < 4 && <Check size={15} aria-label="Verified" />}
+            </summary>
+            <p>{checks[i]}</p>
+          </details>
+        ))}
+      </section>
+    </article>
+  );
+}
+
 export default function Trials() {
-  const [idx, choose] = useState(0)
+  const [idx, setIdx] = useState(0);
+  const explorer = useRef<HTMLDivElement>(null);
+  const trial = trials[idx]!;
+  function choose(i: number) {
+    setIdx(i);
+    explorer.current?.scrollIntoView({ block: "start" });
+  }
   return (
     <>
-      <Heading tag="Clinical trials · 2026" title="Trial explorer">
-        Review earlier evidence and predict one endpoint before revealing its recorded outcome.
+      <Heading tag="Clinical trials" title="Time-locked trial explorer">
+        Read the evidence available before each trial’s start date or first registry posting,
+        whichever came first. Make a forecast, then reveal the outcome reported in 2026.
       </Heading>
-      <section className="casechooser">
-        <span className="kicker">
-          Case {idx + 1} / {trials.length}
-        </span>
-        <select aria-label="Choose trial" value={idx} onChange={(e) => choose(Number(e.target.value))}>
-          {trials.map((t, i) => (
-            <option key={t.id} value={i}>
-              {t.condition} · {t.id}
-            </option>
-          ))}
-        </select>
-        <button
-          className="iconBtn"
-          aria-label="Previous trial"
-          disabled={!idx}
-          onClick={() => choose(idx - 1)}
-        >
-          <ChevronLeft size={18} />
-        </button>
-        <button
-          className="iconBtn"
-          aria-label="Next trial"
-          disabled={idx === trials.length - 1}
-          onClick={() => choose(idx + 1)}
-        >
-          <ChevronRight size={18} />
-        </button>
-      </section>
-      <TrialView key={idx} item={trials[idx]!} />
+      <div className="explorer" ref={explorer}>
+        <aside aria-label="Trial index">
+          <div className="row-title">
+            <strong>
+              Trial {idx + 1} of {trials.length}
+            </strong>
+            <div className="pager">
+              <button
+                className="icon-button"
+                aria-label="Previous trial"
+                disabled={!idx}
+                onClick={() => choose(idx - 1)}
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                className="icon-button"
+                aria-label="Next trial"
+                disabled={idx === trials.length - 1}
+                onClick={() => choose(idx + 1)}
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
+          <select
+            aria-label="Choose trial"
+            value={idx}
+            onChange={(e) => choose(Number(e.target.value))}
+          >
+            {trials.map((t, i) => (
+              <option key={t.id} value={i}>
+                {t.id} · {t.condition}
+              </option>
+            ))}
+          </select>
+          <ol>
+            {trials.map((t, i) => (
+              <li key={t.id}>
+                <button aria-current={i === idx ? "true" : undefined} onClick={() => choose(i)}>
+                  <code>{t.id}</code>
+                  {t.condition}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </aside>
+        <TrialView key={trial.id} item={trial} />
+      </div>
     </>
-  )
+  );
 }

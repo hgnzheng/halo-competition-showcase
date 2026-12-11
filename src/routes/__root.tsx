@@ -78,11 +78,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CHRONOS · Post-training showcase" },
-      { name: "description", content: "Explore training performance, trial forecasts and code evaluation receipts from Berkeley’s post-training showcase." },
-      { name: "theme-color", content: "#08252d" },
-      { property: "og:title", content: "CHRONOS · Post-training showcase" },
-      { property: "og:description", content: "Explore training performance, trial forecasts and code evaluation receipts from Berkeley’s post-training showcase." },
+      { title: "CHRONOS · Post-training research" },
+      {
+        name: "description",
+        content:
+          "Berkeley’s December 2026 research release on training speed, clinical trial forecasts and secure code evaluation.",
+      },
+      { name: "theme-color", content: "#FAF9F5" },
+      { property: "og:title", content: "CHRONOS · Post-training research" },
+      {
+        property: "og:description",
+        content:
+          "Berkeley’s December 2026 research release on training speed, clinical trial forecasts and secure code evaluation.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

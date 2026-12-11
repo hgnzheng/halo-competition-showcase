@@ -9,10 +9,45 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-export default defineConfig({
+import type { ConfigEnv } from "vite";
+
+const lovable = defineConfig({
+  vite: { resolve: { tsconfigPaths: true } },
+  plugins: [
+    {
+      name: "nitro-rolldown-output",
+      enforce: "post",
+      config(config) {
+        // Nitro sets both the old Rollup flag and Vite 8's equivalent split configuration.
+        const output = config.environments?.["nitro"]?.build?.rolldownOptions?.output;
+        if (
+          output &&
+          !Array.isArray(output) &&
+          output.codeSplitting &&
+          output.inlineDynamicImports === false
+        ) {
+          delete output.inlineDynamicImports;
+        }
+      },
+    },
+  ],
   tanstackStart: {
+    prerender: { enabled: true, crawlLinks: false },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
   },
 });
+
+export default async (env: ConfigEnv) => {
+  // Preview the static release locally. TanStack still needs its server during prerender.
+  if (env.isPreview && process.env["TSS_PRERENDERING"] !== "true") {
+    return { build: { outDir: ".output/public" } };
+  }
+  const config = await lovable(env);
+  // Vite 8 resolves the tsconfig aliases natively.
+  config.plugins = (config.plugins ?? []).filter(
+    (plugin) => !(plugin && "name" in plugin && plugin.name === "vite-tsconfig-paths"),
+  );
+  return config;
+};
