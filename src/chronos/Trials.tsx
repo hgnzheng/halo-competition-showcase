@@ -38,7 +38,7 @@ function TrialView({ item: t }: { item: Trial }) {
     busy(true)
     setError(false)
     try {
-      const res = await fetch('/outcomes.json', { cache: 'no-store' })
+      const res = await fetch(new URL('./outcomes.json', document.baseURI), { cache: 'no-store' })
       if (!res.ok) throw Error()
       const buf = await res.arrayBuffer()
       const hash = await crypto.subtle.digest('SHA-256', buf)

@@ -16,8 +16,7 @@ import {
   Triangle,
   Workflow,
 } from 'lucide-react'
-import { Link } from '@tanstack/react-router'
-import { tracks, fmt, idLabel, pathOf, type Track, type Point } from './model'
+import { tracks, fmt, idLabel, type Track, type Point } from './model'
 import { Dialog, Locked, Pending, Source, Segments } from './ui'
 import { Wave } from './Wave'
 
@@ -406,11 +405,11 @@ export default function Optimization() {
           [Boxes, 'forecasts', 'Compare forecasts'],
           [Database, 'trials', 'Explore trial evidence'],
         ] as const).map(([Icon, link, text]) => (
-          <Link to={pathOf(String(link))} key={String(link)}>
+          <a href={'#' + link} key={link}>
             <Icon size={18} />
             {String(text)}
             <ArrowUpRight size={16} />
-          </Link>
+          </a>
         ))}
       </section>
       {show && <Workloads t={t} close={() => setShow(false)} />}

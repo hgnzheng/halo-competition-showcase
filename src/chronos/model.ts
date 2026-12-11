@@ -41,6 +41,3 @@ export const fmt = (n: number | null | undefined, dp = 3) =>
   n == null ? '—' : n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp })
 export const idLabel = (s: string) => s.replace('x', ' × ')
 export const keys = ['optimization', 'forecasts', 'trials', 'code', 'partners']
-export type AppPath = '/' | '/forecasts' | '/trials' | '/code' | '/partners'
-export const pathOf = (key: string): AppPath =>
-  key === 'forecasts' || key === 'trials' || key === 'code' || key === 'partners' ? `/${key}` : '/'

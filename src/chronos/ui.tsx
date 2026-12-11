@@ -1,7 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, ChevronRight, Database, LockKeyhole, X, Search, Files } from 'lucide-react'
-import { Link } from '@tanstack/react-router'
-import { sources, pathOf } from './model'
+import { sources } from './model'
 
 export const SourceContext = createContext<(ids: string[]) => void>(() => {})
 export function Source({ ids = [], label = 'Sources' }: { ids?: string[]; label?: string }) {
@@ -151,8 +150,8 @@ export function Locked() {
 }
 export function Next({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link className="cta" to={pathOf(href)}>
+    <a className="cta" href={'#' + href}>
       {children} <ChevronRight size={16} />
-    </Link>
+    </a>
   )
 }
