@@ -1,0 +1,57 @@
+{
+  "inkling": {
+    "name": "Inkling-2-Mini-Base",
+    "split": "dev_s25",
+    "seeds": 3,
+    "auroc_trial": 0.500114,
+    "brier_endpoint": 0.39678566666666665
+  },
+  "sensitivity": [
+    {
+      "name": "Glimmer",
+      "full": {
+        "n": 436,
+        "trials": 141,
+        "auroc": 0.792769
+      },
+      "reduced": {
+        "n": 431,
+        "trials": 140,
+        "auroc": 0.794116
+      }
+    },
+    {
+      "name": "Gemma 4",
+      "full": {
+        "n": 436,
+        "trials": 141,
+        "auroc": 0.789917
+      },
+      "reduced": {
+        "n": 431,
+        "trials": 140,
+        "auroc": 0.793342
+      }
+    }
+  ],
+  "related": 2,
+  "date": "2026-12-03",
+  "dates": [
+    "2026-12-04",
+    "2026-12-11"
+  ],
+  "postings": 112,
+  "candidates": 17,
+  "exposed": 16,
+  "eligible": 0,
+  "channels": {
+    "rewind_readout": 13,
+    "pubmed_readout": 6,
+    "registry_early": 10
+  },
+  "searches": 206,
+  "capped": 182,
+  "unresolved": "NCT07648628",
+  "primary": "google/gemma-4-26B-A4B-it",
+  "pretraining": "January 2025"
+}

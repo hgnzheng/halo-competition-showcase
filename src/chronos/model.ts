@@ -1,5 +1,8 @@
 import snapshot from "./data/verified_metrics.json";
 
+import register from "./data_v4/sources.json";
+import measurements from "./data_v4/optimization.json";
+
 export type Point = {
   key: string;
   base: number | null;
@@ -37,15 +40,32 @@ export type Track = {
     ref: string;
   } | null;
 };
-export const tracks: Track[] = snapshot.tracks;
+export const tracks: Track[] = snapshot.tracks.map((track) => {
+  const lock = measurements.gpu.find((r) => r.id === track.id) ?? null;
+  const sameRevision = lock && track.lock?.commit === lock.commit;
+  return {
+    ...track,
+    lock,
+    profile: sameRevision ? track.profile : null,
+    diagnostic: lock ? null : track.diagnostic,
+  };
+});
 export const { panels, trials, security, partners, rules, outcomesHash } = snapshot;
-export const sources: Record<string, { label: string; hash: string }> = snapshot.sources;
+export const sources: Record<string, { label: string; hash: string }> = {
+  ...snapshot.sources,
+  ...register,
+};
 export type Trial = (typeof trials)[number];
-export type Row = (typeof panels)[number]["scores"][number];
 export const fmt = (n: number | null | undefined, dp = 3) =>
   n == null
     ? "—"
     : n.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+export const qLabel = (q: number) =>
+  q < 0.001 ? "<0.001" : q >= 0.0495 && q < 0.05 ? "<0.050" : fmt(q);
+export const signed = (x: number, digits = 4) =>
+  (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x), digits);
+export const range = (v: number[], digits = 3) =>
+  "[" + v.map((x) => fmt(x, digits)).join(", ") + "]";
 export const idLabel = (s: string) => s.replace("x", " × ");
 export const keys = ["optimization", "forecasts", "trials", "code", "partners"];
 

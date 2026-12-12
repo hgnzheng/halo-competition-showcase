@@ -1,0 +1,703 @@
+{
+  "cpu": [
+    {
+      "id": "opt-hf",
+      "name": "Qwen3-4B",
+      "phase": "tokenization",
+      "best": true,
+      "selected": false,
+      "base": 2330300.313528794,
+      "head": 19366955.808968674,
+      "gain": 8.310927006502922,
+      "commit": "cd548e0a4511c07ba27d615f4b845681aa37ee4e",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-hf · tokenization · cd548e0a",
+      "repeats": 3
+    },
+    {
+      "id": "opt-hf",
+      "name": "Qwen3-4B",
+      "phase": "tokenization",
+      "best": false,
+      "selected": true,
+      "base": 3581550.3919082033,
+      "head": 22667949.904784642,
+      "gain": 6.329088641611281,
+      "commit": "483f3abdd47b66a127b5475722ae7c4f796b8cbd",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-hf · tokenization · 483f3abd",
+      "repeats": 3
+    },
+    {
+      "id": "opt-hf",
+      "name": "Qwen3-4B",
+      "phase": "data-processing",
+      "best": true,
+      "selected": false,
+      "base": 2595.9192149940295,
+      "head": 15845.349389954048,
+      "gain": 6.103945491998097,
+      "commit": "cd548e0a4511c07ba27d615f4b845681aa37ee4e",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-hf · data-processing · cd548e0a",
+      "repeats": 3
+    },
+    {
+      "id": "opt-hf",
+      "name": "Qwen3-4B",
+      "phase": "data-processing",
+      "best": false,
+      "selected": true,
+      "base": 3231.3309852328175,
+      "head": 18021.265092809514,
+      "gain": 5.57704090827176,
+      "commit": "483f3abdd47b66a127b5475722ae7c4f796b8cbd",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-hf · data-processing · 483f3abd",
+      "repeats": 3
+    },
+    {
+      "id": "opt-meta",
+      "name": "Muse-Glimmer-30B",
+      "phase": "tokenization",
+      "best": true,
+      "selected": false,
+      "base": 3151061.6518867486,
+      "head": 18611024.60712009,
+      "gain": 5.906271175613603,
+      "commit": "23b1a979c59d4705b63e65aa196e0ab4c82150c6",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-meta · tokenization · 23b1a979",
+      "repeats": 3
+    },
+    {
+      "id": "opt-meta",
+      "name": "Muse-Glimmer-30B",
+      "phase": "tokenization",
+      "best": false,
+      "selected": true,
+      "base": 2790084.7392247384,
+      "head": 13571099.848576255,
+      "gain": 4.864045760971103,
+      "commit": "bdd117e6d44bdd4ec9b42a4b203b5238737694dc",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-meta · tokenization · bdd117e6",
+      "repeats": 3
+    },
+    {
+      "id": "opt-meta",
+      "name": "Muse-Glimmer-30B",
+      "phase": "data-processing",
+      "best": true,
+      "selected": true,
+      "base": 2195.1487213258697,
+      "head": 13344.008540165467,
+      "gain": 6.078863090472379,
+      "commit": "bdd117e6d44bdd4ec9b42a4b203b5238737694dc",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-meta · data-processing · bdd117e6",
+      "repeats": 3
+    },
+    {
+      "id": "opt-gemma",
+      "name": "Gemma-4-26B-A4B",
+      "phase": "tokenization",
+      "best": true,
+      "selected": true,
+      "base": 2924244.2877541366,
+      "head": 24945250.86696351,
+      "gain": 8.530494860305204,
+      "commit": "15b5dbbadb61e3c488d420b5013ab231185261d5",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-gemma · tokenization · 15b5dbba",
+      "repeats": 3
+    },
+    {
+      "id": "opt-gemma",
+      "name": "Gemma-4-26B-A4B",
+      "phase": "data-processing",
+      "best": true,
+      "selected": true,
+      "base": 2053.598932128555,
+      "head": 13457.139012245996,
+      "gain": 6.5529538420131885,
+      "commit": "15b5dbbadb61e3c488d420b5013ab231185261d5",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-gemma · data-processing · 15b5dbba",
+      "repeats": 3
+    },
+    {
+      "id": "opt-nemotron",
+      "name": "Nemotron-3.5 Lightning",
+      "phase": "tokenization",
+      "best": true,
+      "selected": true,
+      "base": 4008882.0248092175,
+      "head": 22792628.908404537,
+      "gain": 5.685532466994769,
+      "commit": "facab4ba114631472c188d32aa8678f88bb418ac",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-nemotron · tokenization · facab4ba",
+      "repeats": 3
+    },
+    {
+      "id": "opt-nemotron",
+      "name": "Nemotron-3.5 Lightning",
+      "phase": "data-processing",
+      "best": true,
+      "selected": true,
+      "base": 3561.6340777148553,
+      "head": 19201.22887864823,
+      "gain": 5.391129032258064,
+      "commit": "facab4ba114631472c188d32aa8678f88bb418ac",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-nemotron · data-processing · facab4ba",
+      "repeats": 3
+    },
+    {
+      "id": "opt-gpt-oss",
+      "name": "GPT-OSS-20B",
+      "phase": "tokenization",
+      "best": true,
+      "selected": true,
+      "base": 3752488.8852120186,
+      "head": 19631050.307378676,
+      "gain": 5.231474604692801,
+      "commit": "77f9185960eb8ed0e3cb0da4c2438dd7cc761020",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-gpt-oss · tokenization · 77f91859",
+      "repeats": 3
+    },
+    {
+      "id": "opt-gpt-oss",
+      "name": "GPT-OSS-20B",
+      "phase": "data-processing",
+      "best": true,
+      "selected": true,
+      "base": 3447.206039504981,
+      "head": 17494.75157452764,
+      "gain": 5.075052484254722,
+      "commit": "77f9185960eb8ed0e3cb0da4c2438dd7cc761020",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-gpt-oss · data-processing · 77f91859",
+      "repeats": 3
+    },
+    {
+      "id": "opt-inkling",
+      "name": "Inkling-2-Small",
+      "phase": "tokenization",
+      "best": true,
+      "selected": true,
+      "base": 3755635.876529994,
+      "head": 20461593.674602255,
+      "gain": 5.448236822550451,
+      "commit": "bf9d8be9ba1b71dbb3cfa73db60e8dc5cfd2d132",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-inkling · tokenization · bf9d8be9",
+      "repeats": 3
+    },
+    {
+      "id": "opt-inkling",
+      "name": "Inkling-2-Small",
+      "phase": "data-processing",
+      "best": true,
+      "selected": true,
+      "base": 2592.6213994970317,
+      "head": 16542.597187758478,
+      "gain": 6.380645161290321,
+      "commit": "bf9d8be9ba1b71dbb3cfa73db60e8dc5cfd2d132",
+      "checks": {
+        "batch_digests": true,
+        "cold_launches": true,
+        "inputs": true,
+        "whole_launch": true
+      },
+      "ref": "opt-inkling · data-processing · bf9d8be9",
+      "repeats": 3
+    }
+  ],
+  "gpu": [
+    {
+      "id": "opt-hf",
+      "ref": "opt-hf · training · 8bd45bb8",
+      "commit": "8bd45bb883ee95b70f65c120d12b43fc18ab04a3",
+      "gpu": "H100",
+      "devices": 8,
+      "repeats": 3,
+      "points": [
+        {
+          "key": "1024x1",
+          "base": 378.39952886910044,
+          "head": 2214.711842486098,
+          "before": 71.55600643157959,
+          "after": 61.977588176727295,
+          "speedup": 5.852839851849372
+        },
+        {
+          "key": "1024x7",
+          "base": 1279.5097057133182,
+          "head": 9029.332928827564,
+          "before": 73.4379620552063,
+          "after": 66.6945915222168,
+          "speedup": 7.056869430930788
+        },
+        {
+          "key": "2048x1",
+          "base": 402.52334273643345,
+          "head": 4250.783349366037,
+          "before": 71.55628108978271,
+          "after": 63.71532583236694,
+          "speedup": 10.56033998045522
+        },
+        {
+          "key": "2048x3",
+          "base": 1119.831743008796,
+          "head": 8384.801443045317,
+          "before": 71.55734920501709,
+          "after": 67.22781085968018,
+          "speedup": 7.48755471113615
+        },
+        {
+          "key": "4096x1",
+          "base": 555.3433108983629,
+          "head": 6170.247838043422,
+          "before": 71.55683040618896,
+          "after": 65.09887552261353,
+          "speedup": 11.110690841061881
+        },
+        {
+          "key": "8192x1",
+          "base": null,
+          "head": 8595.116045232717,
+          "before": null,
+          "after": 68.27411985397339,
+          "speedup": null
+        },
+        {
+          "key": "16384x1",
+          "base": null,
+          "head": null,
+          "before": null,
+          "after": null,
+          "speedup": null
+        },
+        {
+          "key": "32768x1",
+          "base": null,
+          "head": null,
+          "before": null,
+          "after": null,
+          "speedup": null
+        }
+      ],
+      "gain": 8.16483737573369,
+      "locked": false,
+      "peak": 11.110690841061881,
+      "vram": 68.27411985397339,
+      "rate": 9029.332928827564
+    },
+    {
+      "id": "opt-meta",
+      "ref": "opt-meta · training · d05c8d41",
+      "commit": "d05c8d41f8e8aaaf1e7b0351420a8020ad0da38a",
+      "gpu": "H100",
+      "devices": 8,
+      "repeats": 3,
+      "points": [
+        {
+          "key": "1024x1",
+          "base": 649.1160373539477,
+          "head": 845.2837895307968,
+          "before": 54.75409936904907,
+          "after": 59.2931342124939,
+          "speedup": 1.3022075266796764
+        },
+        {
+          "key": "1024x7",
+          "base": 376.3943866391031,
+          "head": 2037.4149747157107,
+          "before": 74.91820859909058,
+          "after": 59.843602657318115,
+          "speedup": 5.412979170354201
+        },
+        {
+          "key": "2048x1",
+          "base": 984.6956254072343,
+          "head": 1479.5119050812316,
+          "before": 57.81592798233032,
+          "after": 59.27437210083008,
+          "speedup": 1.5025068324735975
+        },
+        {
+          "key": "2048x3",
+          "base": 379.97272693347634,
+          "head": 1994.4107270544212,
+          "before": 71.47200345993042,
+          "after": 59.3804988861084,
+          "speedup": 5.2488259964078745
+        },
+        {
+          "key": "4096x1",
+          "base": 209.9884534974503,
+          "head": 1776.2902911995425,
+          "before": 64.57959413528442,
+          "after": 59.368635177612305,
+          "speedup": 8.458990299774317
+        },
+        {
+          "key": "8192x1",
+          "base": null,
+          "head": 1942.504954662206,
+          "before": null,
+          "after": 60.25607204437256,
+          "speedup": null
+        },
+        {
+          "key": "16384x1",
+          "base": null,
+          "head": 768.1259088139129,
+          "before": null,
+          "after": 66.37051582336426,
+          "speedup": null
+        },
+        {
+          "key": "32768x1",
+          "base": null,
+          "head": null,
+          "before": null,
+          "after": null,
+          "speedup": null
+        }
+      ],
+      "gain": 3.4234401761494135,
+      "locked": false,
+      "peak": 8.458990299774317,
+      "vram": 66.37051582336426,
+      "rate": 2037.4149747157107
+    },
+    {
+      "id": "opt-gemma",
+      "ref": "opt-gemma · training · aaf9a822",
+      "commit": "aaf9a822d9411370bdbd17c9993520b842337305",
+      "gpu": "H100",
+      "devices": 8,
+      "repeats": 3,
+      "points": [
+        {
+          "key": "1024x1",
+          "base": 2366.0633862772024,
+          "head": 3216.8843289296683,
+          "before": 34.03421115875244,
+          "after": 33.100674629211426,
+          "speedup": 1.359593469721519
+        },
+        {
+          "key": "1024x4",
+          "base": 5743.678442747042,
+          "head": 9256.354897266076,
+          "before": 63.26563835144043,
+          "after": 53.5353569984436,
+          "speedup": 1.6115726166660225
+        },
+        {
+          "key": "2048x1",
+          "base": 4250.354298852367,
+          "head": 6487.3384078540075,
+          "before": 44.69923639297485,
+          "after": 40.16265821456909,
+          "speedup": 1.5263053269713647
+        },
+        {
+          "key": "2048x2",
+          "base": 6070.851904259155,
+          "head": 9030.512841431377,
+          "before": 64.95889520645142,
+          "after": 54.542054653167725,
+          "speedup": 1.4875198709913842
+        },
+        {
+          "key": "4096x1",
+          "base": 5610.890840757245,
+          "head": 8902.676524806177,
+          "before": 68.72999572753906,
+          "after": 55.60498809814453,
+          "speedup": 1.5866779050730333
+        },
+        {
+          "key": "8192x1",
+          "base": null,
+          "head": 4423.679225426924,
+          "before": null,
+          "after": 71.05856466293335,
+          "speedup": null
+        },
+        {
+          "key": "16384x1",
+          "base": null,
+          "head": null,
+          "before": null,
+          "after": null,
+          "speedup": null
+        },
+        {
+          "key": "32768x1",
+          "base": null,
+          "head": null,
+          "before": null,
+          "after": null,
+          "speedup": null
+        }
+      ],
+      "gain": 1.5116469908419128,
+      "locked": false,
+      "peak": 1.6115726166660225,
+      "vram": 71.05856466293335,
+      "rate": 9256.354897266076
+    },
+    {
+      "id": "opt-nemotron",
+      "ref": "opt-nemotron · training · f0ca9b26",
+      "commit": "f0ca9b261a3cc7798a5ce08b7cdfd2732a0fc97e",
+      "gpu": "H100",
+      "devices": 8,
+      "repeats": 3,
+      "points": [
+        {
+          "key": "1024x1",
+          "base": 2169.9016335886445,
+          "head": 2447.1824082231506,
+          "before": 35.98045206069946,
+          "after": 38.03225088119507,
+          "speedup": 1.1277849513279232
+        },
+        {
+          "key": "1024x16",
+          "base": 7115.110794665784,
+          "head": 8079.806604514535,
+          "before": 50.31454420089722,
+          "after": 49.39735746383667,
+          "speedup": 1.1355840882438522
+        },
+        {
+          "key": "2048x1",
+          "base": 3946.7098670814653,
+          "head": 4386.2708763181745,
+          "before": 35.95597219467163,
+          "after": 38.179277420043945,
+          "speedup": 1.1113740366128706
+        },
+        {
+          "key": "2048x12",
+          "base": 7246.877341800473,
+          "head": 8302.958381887178,
+          "before": 61.10183095932007,
+          "after": 59.68113088607788,
+          "speedup": 1.1457291175600777
+        },
+        {
+          "key": "4096x1",
+          "base": 5668.589831477817,
+          "head": 6279.220342192492,
+          "before": 36.35817193984985,
+          "after": 37.70772314071655,
+          "speedup": 1.1077217665889019
+        },
+        {
+          "key": "4096x7",
+          "base": 7204.452950640988,
+          "head": 8186.1793953977785,
+          "before": 66.51391172409058,
+          "after": 64.85544157028198,
+          "speedup": 1.1362666189206558
+        },
+        {
+          "key": "8192x1",
+          "base": 6440.162918342412,
+          "head": 7238.628913004802,
+          "before": 39.631396770477295,
+          "after": 42.073129653930664,
+          "speedup": 1.123982266409481
+        },
+        {
+          "key": "8192x3",
+          "base": 6959.128979681225,
+          "head": 7922.4246774862,
+          "before": 61.089928150177,
+          "after": 59.683170318603516,
+          "speedup": 1.1384218773092922
+        },
+        {
+          "key": "16384x1",
+          "base": 6602.508786605604,
+          "head": 7412.4323039336105,
+          "before": 50.3086462020874,
+          "after": 49.389732837677,
+          "speedup": 1.1226690555824907
+        },
+        {
+          "key": "32768x1",
+          "base": null,
+          "head": null,
+          "before": null,
+          "after": null,
+          "speedup": null
+        }
+      ],
+      "gain": 1.1276627677549107,
+      "locked": false,
+      "peak": 1.1457291175600777,
+      "vram": 64.85544157028198,
+      "rate": 8302.958381887178
+    },
+    {
+      "id": "opt-inkling",
+      "ref": "opt-inkling · training · 435b4615",
+      "commit": "435b46153719878a4284cd127d0154852dba0b7c",
+      "gpu": "H100",
+      "devices": 1,
+      "repeats": 3,
+      "points": [
+        {
+          "key": "1024x1",
+          "base": 1470.6517588624442,
+          "head": 3871.63712024197,
+          "before": 53.628260135650635,
+          "after": 52.85465478897095,
+          "speedup": 2.63259952392584
+        },
+        {
+          "key": "1024x6",
+          "base": 2363.088791620454,
+          "head": 6998.646663034636,
+          "before": 75.47375345230103,
+          "after": 70.83201169967651,
+          "speedup": 2.961652007259285
+        },
+        {
+          "key": "2048x1",
+          "base": 2051.0110073203746,
+          "head": 4994.287224209575,
+          "before": 57.99736261367798,
+          "after": 56.4501519203186,
+          "speedup": 2.435036772783858
+        },
+        {
+          "key": "2048x3",
+          "base": 2419.426353209652,
+          "head": 6776.8151931764305,
+          "before": 75.47374963760376,
+          "after": 70.83203744888306,
+          "speedup": 2.801000817481463
+        },
+        {
+          "key": "4096x1",
+          "base": 2335.555728016691,
+          "head": 6146.643400795018,
+          "before": 66.73558282852173,
+          "after": 63.64116144180298,
+          "speedup": 2.631769101915042
+        },
+        {
+          "key": "8192x1",
+          "base": null,
+          "head": null,
+          "before": null,
+          "after": null,
+          "speedup": null
+        },
+        {
+          "key": "16384x1",
+          "base": null,
+          "head": null,
+          "before": null,
+          "after": null,
+          "speedup": null
+        },
+        {
+          "key": "32768x1",
+          "base": null,
+          "head": null,
+          "before": null,
+          "after": null,
+          "speedup": null
+        }
+      ],
+      "gain": 2.686563276491267,
+      "locked": false,
+      "peak": 2.961652007259285,
+      "vram": 70.83203744888306,
+      "rate": 6998.646663034636
+    }
+  ],
+  "baseline": "12fac07e14228bdd873c2dd06283f4f0325bb36f"
+}

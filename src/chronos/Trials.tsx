@@ -1,4 +1,4 @@
-import { ClinicalReplay } from "./Investigation";
+import { ClinicalReplay } from "./ClinicalReplay";
 import { useRef, useState } from "react";
 import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react";
 import { trials, rules, outcomesHash, type Trial } from "./model";

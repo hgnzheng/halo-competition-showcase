@@ -1,3 +1,4 @@
+import { CodeRuns } from "./FinalRuns";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { security, partners, sources } from "./model";
@@ -82,6 +83,7 @@ export function Code() {
             {sources[id]!.label} <Source ids={[id]} label="Comparison receipt" />
           </p>
         ))}
+      <CodeRuns />
       <h2 className="subheading">Remediation references</h2>
       <p className="note above">
         These archived advisories provide independent examples of defensive guidance.

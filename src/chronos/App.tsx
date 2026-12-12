@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import "./edition.css";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUp, Menu, X } from "lucide-react";
 import { keys } from "./model";
 import { Source, SourceProvider } from "./ui";
 import Optimization from "./Optimization";
-import Forecasts from "./Forecasts";
-import Trials from "./Trials";
 import { Code, Partners } from "./Partners";
+
+const Forecasts = lazy(() => import("./Forecasts"));
+const Trials = lazy(() => import("./Trials"));
 
 const nav = [
   ["Optimization", Optimization],
@@ -89,7 +91,15 @@ export default function App() {
         </div>
       </header>
       <main className="shell" tabIndex={-1} id="content">
-        <Page />
+        <Suspense
+          fallback={
+            <p className="section" role="status">
+              Loading {name}…
+            </p>
+          }
+        >
+          <Page />
+        </Suspense>
         {page < nav.length - 1 && (
           <a className="next-section" href={"#" + keys[page + 1]}>
             <span>Next section</span>
