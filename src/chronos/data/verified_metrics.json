@@ -95,18 +95,28 @@
       },
       "status": "Locked",
       "screen": {
-        "tokenization/d218ca7aa52f/base": 2330300.313528794,
-        "tokenization/d218ca7aa52f/head": 19366955.808968674,
-        "tokenization/d218ca7aa52f/gain": 8.310927006502922,
-        "tokenization/d218ca7aa52f/repeats": 3,
-        "tokenization/d218ca7aa52f/cpus": 16,
+        "data-processing/810a4cc67c46/base": 3231.3309852328175,
+        "data-processing/810a4cc67c46/head": 18021.265092809514,
+        "data-processing/810a4cc67c46/gain": 5.57704090827176,
+        "data-processing/810a4cc67c46/repeats": 3,
+        "data-processing/810a4cc67c46/cpus": 16,
+        "tokenization/9464a9a2367d/base": 3581550.3919082033,
+        "tokenization/9464a9a2367d/head": 22667949.904784642,
+        "tokenization/9464a9a2367d/gain": 6.329088641611281,
+        "tokenization/9464a9a2367d/repeats": 3,
+        "tokenization/9464a9a2367d/cpus": 16,
         "data-processing/f0c9331fdf49/base": 2595.9192149940295,
         "data-processing/f0c9331fdf49/head": 15845.349389954048,
         "data-processing/f0c9331fdf49/gain": 6.103945491998097,
         "data-processing/f0c9331fdf49/repeats": 3,
-        "data-processing/f0c9331fdf49/cpus": 16
+        "data-processing/f0c9331fdf49/cpus": 16,
+        "tokenization/d218ca7aa52f/base": 2330300.313528794,
+        "tokenization/d218ca7aa52f/head": 19366955.808968674,
+        "tokenization/d218ca7aa52f/gain": 8.310927006502922,
+        "tokenization/d218ca7aa52f/repeats": 3,
+        "tokenization/d218ca7aa52f/cpus": 16
       },
-      "screenRef": "d218ca7aa52f",
+      "screenRef": "810a4cc67c46",
       "diagnostic": null,
       "diagnosticRefs": []
     },
@@ -208,8 +218,19 @@
         "ref": "6d5bf38d533b"
       },
       "status": "Locked",
-      "screen": null,
-      "screenRef": null,
+      "screen": {
+        "data-processing/6c7c549e14b2/base": 2592.6213994970317,
+        "data-processing/6c7c549e14b2/head": 16542.597187758478,
+        "data-processing/6c7c549e14b2/gain": 6.380645161290321,
+        "data-processing/6c7c549e14b2/repeats": 3,
+        "data-processing/6c7c549e14b2/cpus": 16,
+        "tokenization/ac994a146d6d/base": 3755635.876529994,
+        "tokenization/ac994a146d6d/head": 20461593.674602255,
+        "tokenization/ac994a146d6d/gain": 5.448236822550451,
+        "tokenization/ac994a146d6d/repeats": 3,
+        "tokenization/ac994a146d6d/cpus": 16
+      },
+      "screenRef": "6c7c549e14b2",
       "diagnostic": null,
       "diagnosticRefs": []
     },
@@ -310,18 +331,28 @@
       },
       "status": "Locked",
       "screen": {
-        "tokenization/035b1483c265/base": 3389607.5324131534,
-        "tokenization/035b1483c265/head": 10328908.892847825,
-        "tokenization/035b1483c265/gain": 3.0472285638020153,
-        "tokenization/035b1483c265/repeats": 3,
-        "tokenization/035b1483c265/cpus": 16,
-        "data-processing/d2f57e9b8e32/base": 3147.2272927550825,
-        "data-processing/d2f57e9b8e32/head": 8954.154727793697,
-        "data-processing/d2f57e9b8e32/gain": 2.8450931232091694,
-        "data-processing/d2f57e9b8e32/repeats": 3,
-        "data-processing/d2f57e9b8e32/cpus": 16
+        "data-processing/54e58c703773/base": 2053.598932128555,
+        "data-processing/54e58c703773/head": 13457.139012245996,
+        "data-processing/54e58c703773/gain": 6.5529538420131885,
+        "data-processing/54e58c703773/repeats": 3,
+        "data-processing/54e58c703773/cpus": 16,
+        "tokenization/926633592c2e/base": 2924244.2877541366,
+        "tokenization/926633592c2e/head": 24945250.86696351,
+        "tokenization/926633592c2e/gain": 8.530494860305204,
+        "tokenization/926633592c2e/repeats": 3,
+        "tokenization/926633592c2e/cpus": 16,
+        "data-processing/9401c8e6a19d/base": 2602.5400791172183,
+        "data-processing/9401c8e6a19d/head": 3502.381619501261,
+        "data-processing/9401c8e6a19d/gain": 1.3457551134771646,
+        "data-processing/9401c8e6a19d/repeats": 3,
+        "data-processing/9401c8e6a19d/cpus": 16,
+        "tokenization/fe2a0db0e4da/base": 2939032.35230929,
+        "tokenization/fe2a0db0e4da/head": 24423720.567723583,
+        "tokenization/fe2a0db0e4da/gain": 8.310123074532711,
+        "tokenization/fe2a0db0e4da/repeats": 3,
+        "tokenization/fe2a0db0e4da/cpus": 16
       },
-      "screenRef": "035b1483c265",
+      "screenRef": "54e58c703773",
       "diagnostic": null,
       "diagnosticRefs": []
     },
@@ -425,18 +456,28 @@
       "profile": null,
       "status": "Locked",
       "screen": {
+        "data-processing/e12e4805c2ea/base": 3561.6340777148553,
+        "data-processing/e12e4805c2ea/head": 19201.22887864823,
+        "data-processing/e12e4805c2ea/gain": 5.391129032258064,
+        "data-processing/e12e4805c2ea/repeats": 3,
+        "data-processing/e12e4805c2ea/cpus": 16,
+        "tokenization/4c7a0c2ecb44/base": 4008882.0248092175,
+        "tokenization/4c7a0c2ecb44/head": 22792628.908404537,
+        "tokenization/4c7a0c2ecb44/gain": 5.685532466994769,
+        "tokenization/4c7a0c2ecb44/repeats": 3,
+        "tokenization/4c7a0c2ecb44/cpus": 16,
+        "data-processing/acd2dfb65398/base": 3547.105561861521,
+        "data-processing/acd2dfb65398/head": 4037.6307182945047,
+        "data-processing/acd2dfb65398/gain": 1.0,
+        "data-processing/acd2dfb65398/repeats": 3,
+        "data-processing/acd2dfb65398/cpus": 16,
         "tokenization/6ed073040a0e/base": 3139585.6683003483,
         "tokenization/6ed073040a0e/head": 15234189.15811485,
         "tokenization/6ed073040a0e/gain": 4.852292871613871,
         "tokenization/6ed073040a0e/repeats": 3,
-        "tokenization/6ed073040a0e/cpus": 16,
-        "data-processing/59cc19941af1/base": 4045.962129794465,
-        "data-processing/59cc19941af1/head": 7190.106413574921,
-        "data-processing/59cc19941af1/gain": 1.7771067011791775,
-        "data-processing/59cc19941af1/repeats": 3,
-        "data-processing/59cc19941af1/cpus": 16
+        "tokenization/6ed073040a0e/cpus": 16
       },
-      "screenRef": "6ed073040a0e",
+      "screenRef": "e12e4805c2ea",
       "diagnostic": null,
       "diagnosticRefs": []
     },
@@ -524,18 +565,18 @@
       "profile": null,
       "status": "Locked",
       "screen": {
-        "tokenization/00dfb116b101/base": 3846696.0270965397,
-        "tokenization/00dfb116b101/head": 8510729.478131376,
-        "tokenization/00dfb116b101/gain": 2.212477777859463,
-        "tokenization/00dfb116b101/repeats": 3,
-        "tokenization/00dfb116b101/cpus": 16,
-        "data-processing/1555cfafb9ad/base": 3521.9948578875074,
-        "data-processing/1555cfafb9ad/head": 7454.89786789921,
-        "data-processing/1555cfafb9ad/gain": 2.116669151632623,
-        "data-processing/1555cfafb9ad/repeats": 3,
-        "data-processing/1555cfafb9ad/cpus": 16
+        "data-processing/8cf68749f7f4/base": 3323.363243602526,
+        "data-processing/8cf68749f7f4/head": 12578.616352201258,
+        "data-processing/8cf68749f7f4/gain": 3.784905660377358,
+        "data-processing/8cf68749f7f4/repeats": 3,
+        "data-processing/8cf68749f7f4/cpus": 16,
+        "tokenization/b8660de27cc7/base": 3151061.6518867486,
+        "tokenization/b8660de27cc7/head": 18611024.60712009,
+        "tokenization/b8660de27cc7/gain": 5.906271175613603,
+        "tokenization/b8660de27cc7/repeats": 3,
+        "tokenization/b8660de27cc7/cpus": 16
       },
-      "screenRef": "00dfb116b101",
+      "screenRef": "8cf68749f7f4",
       "diagnostic": null,
       "diagnosticRefs": []
     },
@@ -547,18 +588,28 @@
       "profile": null,
       "status": "Pending final lock",
       "screen": {
+        "data-processing/aed590dc652c/base": 3447.206039504981,
+        "data-processing/aed590dc652c/head": 17494.75157452764,
+        "data-processing/aed590dc652c/gain": 5.075052484254722,
+        "data-processing/aed590dc652c/repeats": 3,
+        "data-processing/aed590dc652c/cpus": 16,
+        "tokenization/5636b5190dac/base": 3752488.8852120186,
+        "tokenization/5636b5190dac/head": 19631050.307378676,
+        "tokenization/5636b5190dac/gain": 5.231474604692801,
+        "tokenization/5636b5190dac/repeats": 3,
+        "tokenization/5636b5190dac/cpus": 16,
+        "data-processing/c3c1f1ab9029/base": 3446.255643243616,
+        "data-processing/c3c1f1ab9029/head": 3675.524681148234,
+        "data-processing/c3c1f1ab9029/gain": 1.0,
+        "data-processing/c3c1f1ab9029/repeats": 3,
+        "data-processing/c3c1f1ab9029/cpus": 16,
         "tokenization/7090feb1d914/base": 3498471.4724406563,
         "tokenization/7090feb1d914/head": 15084470.69375025,
         "tokenization/7090feb1d914/gain": 4.311731798466488,
         "tokenization/7090feb1d914/repeats": 3,
-        "tokenization/7090feb1d914/cpus": 16,
-        "data-processing/fbca8f0be046/base": 3828.337353087554,
-        "data-processing/fbca8f0be046/head": 7920.16473942658,
-        "data-processing/fbca8f0be046/gain": 2.068826231585617,
-        "data-processing/fbca8f0be046/repeats": 3,
-        "data-processing/fbca8f0be046/cpus": 16
+        "tokenization/7090feb1d914/cpus": 16
       },
-      "screenRef": "7090feb1d914",
+      "screenRef": "aed590dc652c",
       "diagnostic": {
         "key": "1024x1",
         "base": 3368.005553649788,
@@ -971,6 +1022,414 @@
             0.730144
           ],
           "ref": "33a2ac1d6d5a",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Token",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.8028,
+          "balanced": 0.812758,
+          "auc": 0.863026,
+          "brier": 0.172764,
+          "interval": [
+            0.704792,
+            0.880951
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Token · calibrated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.714417,
+          "balanced": 0.714063,
+          "auc": 0.863026,
+          "brier": 0.163111,
+          "interval": [
+            0.586922,
+            0.824284
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Stated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.784241,
+          "balanced": 0.79366,
+          "auc": 0.842785,
+          "brier": 0.177466,
+          "interval": [
+            0.683149,
+            0.864134
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Stated · calibrated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.717229,
+          "balanced": 0.716154,
+          "auc": 0.842785,
+          "brier": 0.175572,
+          "interval": [
+            0.589039,
+            0.822159
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Four prompts",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.79912,
+          "balanced": 0.80866,
+          "auc": 0.859513,
+          "brier": 0.1847,
+          "interval": [
+            0.695164,
+            0.882907
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Four prompts · calibrated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.716331,
+          "balanced": 0.715457,
+          "auc": 0.859568,
+          "brier": 0.167651,
+          "interval": [
+            0.58241,
+            0.824826
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Four with evidence",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.713691,
+          "balanced": 0.718579,
+          "auc": 0.80629,
+          "brier": 0.199023,
+          "interval": [
+            0.599085,
+            0.816017
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Four with evidence · calibrated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.689843,
+          "balanced": 0.690867,
+          "auc": 0.805983,
+          "brier": 0.189213,
+          "interval": [
+            0.557669,
+            0.80153
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Token",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.688974,
+          "balanced": 0.68911,
+          "auc": 0.782815,
+          "brier": 0.191093,
+          "interval": [
+            0.572837,
+            0.790069
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Token · calibrated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.685568,
+          "balanced": 0.684844,
+          "auc": 0.782815,
+          "brier": 0.200527,
+          "interval": [
+            0.565788,
+            0.786093
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Stated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.709712,
+          "balanced": 0.71936,
+          "auc": 0.778549,
+          "brier": 0.197146,
+          "interval": [
+            0.599284,
+            0.804218
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Stated · calibrated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.685343,
+          "balanced": 0.686768,
+          "auc": 0.778549,
+          "brier": 0.197214,
+          "interval": [
+            0.566208,
+            0.78429
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Four prompts",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.695129,
+          "balanced": 0.702269,
+          "auc": 0.780919,
+          "brier": 0.241893,
+          "interval": [
+            0.572295,
+            0.796186
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Four prompts · calibrated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.649699,
+          "balanced": 0.651361,
+          "auc": 0.780278,
+          "brier": 0.202662,
+          "interval": [
+            0.532872,
+            0.754688
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Four with evidence",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.693639,
+          "balanced": 0.707845,
+          "auc": 0.790844,
+          "brier": 0.23962,
+          "interval": [
+            0.585473,
+            0.785325
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Four with evidence · calibrated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.670804,
+          "balanced": 0.672466,
+          "auc": 0.792043,
+          "brier": 0.199566,
+          "interval": [
+            0.56036,
+            0.763627
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Token",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.730685,
+          "balanced": 0.755715,
+          "auc": 0.811726,
+          "brier": 0.197356,
+          "interval": [
+            0.625542,
+            0.817534
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Token · calibrated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.686241,
+          "balanced": 0.686155,
+          "auc": 0.811726,
+          "brier": 0.186531,
+          "interval": [
+            0.569781,
+            0.78247
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Stated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.734282,
+          "balanced": 0.750139,
+          "auc": 0.825834,
+          "brier": 0.190304,
+          "interval": [
+            0.631367,
+            0.822838
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Stated · calibrated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.617753,
+          "balanced": 0.638118,
+          "auc": 0.825834,
+          "brier": 0.192937,
+          "interval": [
+            0.509399,
+            0.717812
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Four prompts",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.760623,
+          "balanced": 0.77604,
+          "auc": 0.83074,
+          "brier": 0.182543,
+          "interval": [
+            0.663709,
+            0.842958
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Four prompts · calibrated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.709338,
+          "balanced": 0.708041,
+          "auc": 0.830768,
+          "brier": 0.176447,
+          "interval": [
+            0.596418,
+            0.800966
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Four with evidence",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.749545,
+          "balanced": 0.764442,
+          "auc": 0.835396,
+          "brier": 0.183428,
+          "interval": [
+            0.651242,
+            0.83354
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Four with evidence · calibrated",
+          "family": "Post-trained",
+          "n": 269,
+          "trials": 103,
+          "f1": 0.736183,
+          "balanced": 0.734554,
+          "auc": 0.83548,
+          "brier": 0.176954,
+          "interval": [
+            0.632595,
+            0.819883
+          ],
+          "ref": "341603f4c600",
           "errors": null,
           "failed": null
         }
@@ -1386,6 +1845,414 @@
           "ref": "33a2ac1d6d5a",
           "errors": null,
           "failed": null
+        },
+        {
+          "name": "ft-meta · Token",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.730569,
+          "balanced": 0.739638,
+          "auc": 0.792769,
+          "brier": 0.169208,
+          "interval": [
+            0.655096,
+            0.79375
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Token · calibrated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.518512,
+          "balanced": 0.639495,
+          "auc": 0.792769,
+          "brier": 0.257501,
+          "interval": [
+            0.450657,
+            0.583767
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Stated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.726216,
+          "balanced": 0.736552,
+          "auc": 0.786927,
+          "brier": 0.166998,
+          "interval": [
+            0.651139,
+            0.79129
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Stated · calibrated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.603853,
+          "balanced": 0.685406,
+          "auc": 0.786927,
+          "brier": 0.247036,
+          "interval": [
+            0.529336,
+            0.670401
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Four prompts",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.732047,
+          "balanced": 0.736883,
+          "auc": 0.800044,
+          "brier": 0.194454,
+          "interval": [
+            0.653161,
+            0.796405
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Four prompts · calibrated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.529247,
+          "balanced": 0.647211,
+          "auc": 0.800223,
+          "brier": 0.265114,
+          "interval": [
+            0.454844,
+            0.601722
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Four with evidence",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.67866,
+          "balanced": 0.711034,
+          "auc": 0.775201,
+          "brier": 0.207261,
+          "interval": [
+            0.60049,
+            0.744306
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Four with evidence · calibrated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.556776,
+          "balanced": 0.667273,
+          "auc": 0.776744,
+          "brier": 0.269074,
+          "interval": [
+            0.483418,
+            0.626742
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Token",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.661806,
+          "balanced": 0.700066,
+          "auc": 0.789917,
+          "brier": 0.202706,
+          "interval": [
+            0.591968,
+            0.723672
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Token · calibrated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.551269,
+          "balanced": 0.668485,
+          "auc": 0.789917,
+          "brier": 0.256685,
+          "interval": [
+            0.479487,
+            0.614154
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Stated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.709001,
+          "balanced": 0.711475,
+          "auc": 0.773286,
+          "brier": 0.165981,
+          "interval": [
+            0.631707,
+            0.776303
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Stated · calibrated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.569835,
+          "balanced": 0.669312,
+          "auc": 0.773286,
+          "brier": 0.242599,
+          "interval": [
+            0.501649,
+            0.634665
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Four prompts",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.694626,
+          "balanced": 0.688106,
+          "auc": 0.762001,
+          "brier": 0.165511,
+          "interval": [
+            0.610965,
+            0.764324
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Four prompts · calibrated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.528139,
+          "balanced": 0.638448,
+          "auc": 0.762428,
+          "brier": 0.255771,
+          "interval": [
+            0.458953,
+            0.59032
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Four with evidence",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.68841,
+          "balanced": 0.673832,
+          "auc": 0.745729,
+          "brier": 0.16745,
+          "interval": [
+            0.603966,
+            0.76238
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Four with evidence · calibrated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.441365,
+          "balanced": 0.610395,
+          "auc": 0.744681,
+          "brier": 0.291613,
+          "interval": [
+            0.369324,
+            0.508651
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Token",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.690028,
+          "balanced": 0.671241,
+          "auc": 0.744089,
+          "brier": 0.164328,
+          "interval": [
+            0.59979,
+            0.762519
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Token · calibrated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.451185,
+          "balanced": 0.613646,
+          "auc": 0.744089,
+          "brier": 0.269516,
+          "interval": [
+            0.380771,
+            0.514617
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Stated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.686359,
+          "balanced": 0.673666,
+          "auc": 0.729208,
+          "brier": 0.175235,
+          "interval": [
+            0.59971,
+            0.760036
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Stated · calibrated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.430222,
+          "balanced": 0.590994,
+          "auc": 0.729208,
+          "brier": 0.266366,
+          "interval": [
+            0.353228,
+            0.498983
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Four prompts",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.667559,
+          "balanced": 0.661155,
+          "auc": 0.737806,
+          "brier": 0.18157,
+          "interval": [
+            0.578642,
+            0.741451
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Four prompts · calibrated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.367833,
+          "balanced": 0.565642,
+          "auc": 0.737792,
+          "brier": 0.300819,
+          "interval": [
+            0.297444,
+            0.437343
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Four with evidence",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.62735,
+          "balanced": 0.64407,
+          "auc": 0.728988,
+          "brier": 0.199684,
+          "interval": [
+            0.54135,
+            0.706132
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Four with evidence · calibrated",
+          "family": "Post-trained",
+          "n": 436,
+          "trials": 141,
+          "f1": 0.402945,
+          "balanced": 0.57694,
+          "auc": 0.725336,
+          "brier": 0.30603,
+          "interval": [
+            0.324195,
+            0.474422
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
         }
       ],
       "phases": [
@@ -1731,6 +2598,414 @@
           "ref": "67db7439c544",
           "errors": 0,
           "failed": 0
+        },
+        {
+          "name": "ft-meta · Token",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.586806,
+          "balanced": 0.586806,
+          "auc": 0.65625,
+          "brier": 0.233512,
+          "interval": [
+            0.416441,
+            0.735065
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Token · calibrated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.564103,
+          "balanced": 0.604167,
+          "auc": 0.65625,
+          "brier": 0.264031,
+          "interval": [
+            0.379162,
+            0.723577
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Stated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.617316,
+          "balanced": 0.618056,
+          "auc": 0.630208,
+          "brier": 0.245403,
+          "interval": [
+            0.440693,
+            0.764706
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Stated · calibrated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.564103,
+          "balanced": 0.604167,
+          "auc": 0.630208,
+          "brier": 0.284763,
+          "interval": [
+            0.392857,
+            0.723577
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Four prompts",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.635714,
+          "balanced": 0.638889,
+          "auc": 0.684028,
+          "brier": 0.220711,
+          "interval": [
+            0.462451,
+            0.792502
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Four prompts · calibrated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.609195,
+          "balanced": 0.628472,
+          "auc": 0.684028,
+          "brier": 0.241351,
+          "interval": [
+            0.428824,
+            0.761404
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Four with evidence",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.614647,
+          "balanced": 0.614583,
+          "auc": 0.670139,
+          "brier": 0.228873,
+          "interval": [
+            0.436792,
+            0.763889
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-meta · Four with evidence · calibrated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.609195,
+          "balanced": 0.628472,
+          "auc": 0.666667,
+          "brier": 0.26019,
+          "interval": [
+            0.436792,
+            0.764706
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Token",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.617316,
+          "balanced": 0.621528,
+          "auc": 0.618056,
+          "brier": 0.270717,
+          "interval": [
+            0.440693,
+            0.763889
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Token · calibrated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.588837,
+          "balanced": 0.635417,
+          "auc": 0.618056,
+          "brier": 0.287927,
+          "interval": [
+            0.411765,
+            0.742424
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Stated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.588235,
+          "balanced": 0.590278,
+          "auc": 0.590278,
+          "brier": 0.271153,
+          "interval": [
+            0.409722,
+            0.735065
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Stated · calibrated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.484848,
+          "balanced": 0.548611,
+          "auc": 0.590278,
+          "brier": 0.300952,
+          "interval": [
+            0.315018,
+            0.645833
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Four prompts",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.558442,
+          "balanced": 0.559028,
+          "auc": 0.677083,
+          "brier": 0.322533,
+          "interval": [
+            0.377507,
+            0.705882
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Four prompts · calibrated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.564103,
+          "balanced": 0.604167,
+          "auc": 0.677083,
+          "brier": 0.278431,
+          "interval": [
+            0.392857,
+            0.723577
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Four with evidence",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.586806,
+          "balanced": 0.586806,
+          "auc": 0.659722,
+          "brier": 0.30023,
+          "interval": [
+            0.409722,
+            0.735065
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-gemma · Four with evidence · calibrated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.564103,
+          "balanced": 0.604167,
+          "auc": 0.659722,
+          "brier": 0.279065,
+          "interval": [
+            0.392857,
+            0.723577
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Token",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.614647,
+          "balanced": 0.614583,
+          "auc": 0.671875,
+          "brier": 0.228756,
+          "interval": [
+            0.436792,
+            0.763889
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Token · calibrated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.529644,
+          "balanced": 0.611111,
+          "auc": 0.671875,
+          "brier": 0.264706,
+          "interval": [
+            0.356061,
+            0.68997
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Stated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.617316,
+          "balanced": 0.618056,
+          "auc": 0.680556,
+          "brier": 0.223812,
+          "interval": [
+            0.440693,
+            0.764706
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Stated · calibrated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.572947,
+          "balanced": 0.638889,
+          "auc": 0.680556,
+          "brier": 0.259582,
+          "interval": [
+            0.39907,
+            0.744361
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Four prompts",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.645833,
+          "balanced": 0.645833,
+          "auc": 0.715278,
+          "brier": 0.212573,
+          "interval": [
+            0.46875,
+            0.793939
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Four prompts · calibrated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.588837,
+          "balanced": 0.635417,
+          "auc": 0.717014,
+          "brier": 0.246066,
+          "interval": [
+            0.414387,
+            0.750916
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Four with evidence",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.705882,
+          "balanced": 0.708333,
+          "auc": 0.652778,
+          "brier": 0.232373,
+          "interval": [
+            0.539295,
+            0.849691
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
+        },
+        {
+          "name": "ft-nemotron · Four with evidence · calibrated",
+          "family": "Post-trained",
+          "n": 34,
+          "trials": 34,
+          "f1": 0.588837,
+          "balanced": 0.635417,
+          "auc": 0.649306,
+          "brier": 0.267532,
+          "interval": [
+            0.414387,
+            0.750916
+          ],
+          "ref": "341603f4c600",
+          "errors": null,
+          "failed": null
         }
       ],
       "phases": [
@@ -2392,7 +3667,7 @@
   "partners": [
     {
       "name": "White Circle",
-      "scope": "Training reward review and saved policy decisions across code evaluation suites. In a separate live review, WC-01 checked whether evidence predated each trial’s cutoff.",
+      "scope": "Training reward review and saved policy decisions across code evaluation suites. In a separate live review, WC-01 checked whether evidence predated each trial’s cutoff. The teacher and multi-turn reviews cover training examples. Passing a policy check does not establish a training gain.",
       "stats": {
         "Training groups": 350,
         "Fully scored groups": 338,
@@ -2401,24 +3676,41 @@
         "Live sessions": 901,
         "Policy checks": 7208,
         "WC-01 violations in 901 sessions": 0,
-        "Verified Muse-816B traces": 492
+        "Verified Muse-816B traces": 492,
+        "Teacher reviews including pilots": 3976,
+        "Observed review cost (USD)": 0,
+        "Verified teacher responses": 2364,
+        "Teacher pairs": 163,
+        "Multi-turn reviews": 705,
+        "Multi-turn passes": 448
       },
       "refs": [
         "8578982433b7",
-        "740eba5f5879"
+        "740eba5f5879",
+        "61f5390c3d36",
+        "5bd273203959"
       ]
     },
     {
       "name": "Linkup Rewind",
-      "scope": "Archived search across training and evaluation. Attempts include rejected dates.",
+      "scope": "Archived search across training and evaluation. Attempts include rejected dates. In a separate training set, agents searched for evidence and read archived pages across several turns.",
       "stats": {
         "Attempts": 11617,
         "Unique trials": 7436,
         "Audited excerpts": 1667,
-        "Observed time violations": 0
+        "Observed time violations": 0,
+        "Multi-turn trajectories": 708,
+        "Turn limit": 10,
+        "Mean calls": 6.961864406779661,
+        "Fetched a page (%)": 99.43502824858757,
+        "Context limit in tokens": 12288,
+        "Truncated trajectories": 0,
+        "Supervised examples": 273,
+        "Multi-turn pairs": 49
       },
       "refs": [
-        "7c6cf2d13421"
+        "7c6cf2d13421",
+        "5bd273203959"
       ]
     },
     {
@@ -2486,18 +3778,31 @@
     },
     {
       "name": "Nebius Token Factory",
-      "scope": "Forecast prompts in multiple answer orders across the evaluation panels. Muse-816B also generated training examples for a separate White Circle review.",
+      "scope": "Forecast prompts in multiple answer orders across the evaluation panels. Muse-816B also generated training examples for a separate White Circle review. Separate teacher forecasts include repeated prompts. Brier scores use parseable forecasts. Pass rates use all reviewed forecasts.",
       "stats": {
         "Model and panel pairs": 6,
         "Prompt views": 3096,
         "Reported errors": 0,
         "Training traces": 1200,
-        "Reused training traces": 141
+        "Reused training traces": 141,
+        "Teacher forecasts excluding superseded pilots": 3967,
+        "DeepSeek-V4-Pro-0813 · forecasts": 2050,
+        "DeepSeek-V4-Pro-0813 · Brier": 0.20640808859520315,
+        "DeepSeek-V4-Pro-0813 · policy pass (%)": 88.2439024390244,
+        "Kimi-K3.1-Pro · forecasts": 424,
+        "Kimi-K3.1-Pro · Brier": 0.1809858419811321,
+        "Kimi-K3.1-Pro · policy pass (%)": 96.4622641509434,
+        "GLM-5.4 · forecasts": 1493,
+        "GLM-5.4 · Brier": 0.19921037037037037,
+        "GLM-5.4 · policy pass (%)": 91.62759544541193,
+        "Teacher examples for supervised training": 1876
       },
       "refs": [
         "f4cb16496f18",
         "8519002c1a71",
-        "740eba5f5879"
+        "740eba5f5879",
+        "61f5390c3d36",
+        "5bd273203959"
       ]
     },
     {
@@ -2777,53 +4082,105 @@
       "label": "Lovable · prior bundle audit",
       "hash": "4974207f9f0a024ba37ee3ca9132bc82510548f52a493ab7a262a233cdf5ddc6"
     },
-    "d218ca7aa52f": {
-      "label": "Qwen3-4B · CPU tokenization · cd548e0a4511",
-      "hash": "d218ca7aa52f0a36d4a6fd59e74c44b965d9a9341c4d1493b45c08466d2eb540"
-    },
-    "f0c9331fdf49": {
-      "label": "Qwen3-4B · CPU data-processing · cd548e0a4511",
-      "hash": "f0c9331fdf497dd9851703eb288c9e7c4ec623b1fdf22ba5bad7e7a1bce25e29"
-    },
-    "035b1483c265": {
-      "label": "Gemma-4-26B-A4B · CPU tokenization · 5d05e648a87f",
-      "hash": "035b1483c265c9f19452369e423b25e9d517ecfc8b3fe4a89ee54c99ec153b7b"
-    },
-    "d2f57e9b8e32": {
-      "label": "Gemma-4-26B-A4B · CPU data-processing · 5d05e648a87f",
-      "hash": "d2f57e9b8e32bc3728a09d8ba75a0896ae72888355ae5ba91f8d5306f3396640"
-    },
-    "6ed073040a0e": {
-      "label": "Nemotron-3.5-Lightning · CPU tokenization · ba5072681e90",
-      "hash": "6ed073040a0e49b8b1be947bdb025d240dbf658115488e26cf006077b7a3a113"
-    },
-    "59cc19941af1": {
-      "label": "Nemotron-3.5-Lightning · CPU data-processing · 4e85ec20fa29",
-      "hash": "59cc19941af132e01ddc1c2fac1300e119070aacde1eb8114c6f3cdfd324915a"
-    },
     "d8d1d2c8036b": {
       "label": "opt-meta · comparison",
       "hash": "d8d1d2c8036bf85cd381ab25a2f095f3062046d593a50da4764b0046e4d29c8a"
     },
-    "00dfb116b101": {
-      "label": "Muse-Glimmer-30B · CPU tokenization · 95b7d36a365b",
-      "hash": "00dfb116b1014270afe99d06b52b6e9535eb32ea55be18418bf4035635671b8f"
-    },
-    "1555cfafb9ad": {
-      "label": "Muse-Glimmer-30B · CPU data-processing · 95b7d36a365b",
-      "hash": "1555cfafb9ad56b322ff9adc32ae79ae8500db583dbd5605b40f4c4197ac39d0"
-    },
-    "7090feb1d914": {
-      "label": "GPT-OSS-20B · CPU tokenization · cb8fa8883535",
-      "hash": "7090feb1d91424eb807ade6bd65101303ef22b042372d096dc3bfb29f2961f0b"
-    },
-    "fbca8f0be046": {
-      "label": "GPT-OSS-20B · CPU data-processing · 07537c3f331a",
-      "hash": "fbca8f0be0462e895a3493d59238789089ff983524da1f97fa95e5cd55e2fa14"
-    },
     "740eba5f5879": {
       "label": "White Circle and Nebius · Muse-816B review",
       "hash": "740eba5f58796c2b210479691c0029050e2495dd6fe856571200faec11691667"
+    },
+    "810a4cc67c46": {
+      "label": "Qwen3-4B (483f3abd) · CPU data-processing · 483f3abdd47b",
+      "hash": "810a4cc67c460641a99ea9d156ac0cf49a9f4e3bac3050f9edbcb4e829909b91"
+    },
+    "9464a9a2367d": {
+      "label": "Qwen3-4B (483f3abd) · CPU tokenization · 483f3abdd47b",
+      "hash": "9464a9a2367d60401f305346ffb516187f60b96239a9f1c69fc604fb148cb516"
+    },
+    "f0c9331fdf49": {
+      "label": "Qwen3-4B (cd548e0a) · CPU data-processing · cd548e0a4511",
+      "hash": "f0c9331fdf497dd9851703eb288c9e7c4ec623b1fdf22ba5bad7e7a1bce25e29"
+    },
+    "d218ca7aa52f": {
+      "label": "Qwen3-4B (cd548e0a) · CPU tokenization · cd548e0a4511",
+      "hash": "d218ca7aa52f0a36d4a6fd59e74c44b965d9a9341c4d1493b45c08466d2eb540"
+    },
+    "6c7c549e14b2": {
+      "label": "Inkling-2-Small · CPU data-processing · bf9d8be9ba1b",
+      "hash": "6c7c549e14b24733a82e00d372c5480820e56fb8bde91db5816ec56944a12cc1"
+    },
+    "ac994a146d6d": {
+      "label": "Inkling-2-Small · CPU tokenization · bf9d8be9ba1b",
+      "hash": "ac994a146d6da494a580e6103aa747ec69d7f1de06fe6da27c52a9cee9564540"
+    },
+    "54e58c703773": {
+      "label": "Gemma-4-26B-A4B (15b5dbba) · CPU data-processing · 15b5dbbadb61",
+      "hash": "54e58c7037735acfd484ffafd9c4133977d55bc432dad19f19ee1bfe3ebde4b1"
+    },
+    "926633592c2e": {
+      "label": "Gemma-4-26B-A4B (15b5dbba) · CPU tokenization · 15b5dbbadb61",
+      "hash": "926633592c2e0109a64ccaddbbe19de731775c7fa5b645ab5eddf9e2d1cd8f4a"
+    },
+    "9401c8e6a19d": {
+      "label": "Gemma-4-26B-A4B (84708f7b) · CPU data-processing · 84708f7be008",
+      "hash": "9401c8e6a19dec830afb70875fd946feab12413f26b68950077671f380ce030e"
+    },
+    "fe2a0db0e4da": {
+      "label": "Gemma-4-26B-A4B (84708f7b) · CPU tokenization · 84708f7be008",
+      "hash": "fe2a0db0e4dad5bd3ac7ab0a22add8711af28816c06b31e77556d1673cddaacb"
+    },
+    "e12e4805c2ea": {
+      "label": "Nemotron-3.5 Lightning (facab4ba) · CPU data-processing · facab4ba1146",
+      "hash": "e12e4805c2ea277a07c1e407094cccd7ad3ed1c66c70745fd378e04c855fa0f1"
+    },
+    "4c7a0c2ecb44": {
+      "label": "Nemotron-3.5 Lightning (facab4ba) · CPU tokenization · facab4ba1146",
+      "hash": "4c7a0c2ecb4494a725d1e56db6df9377d6b6f4201fa9719f8138e555573f9d82"
+    },
+    "acd2dfb65398": {
+      "label": "Nemotron-3.5 Lightning (ba507268) · CPU data-processing · ba5072681e90",
+      "hash": "acd2dfb65398f77e58dd4edf0fca19aa8a69168808871ed3f64973ff6fec61f0"
+    },
+    "6ed073040a0e": {
+      "label": "Nemotron-3.5 Lightning (ba507268) · CPU tokenization · ba5072681e90",
+      "hash": "6ed073040a0e49b8b1be947bdb025d240dbf658115488e26cf006077b7a3a113"
+    },
+    "8cf68749f7f4": {
+      "label": "Muse-Glimmer-30B · CPU data-processing · 23b1a979c59d",
+      "hash": "8cf68749f7f4871109cd529c466d1813899d29836eea8e01296ea210f9780d69"
+    },
+    "b8660de27cc7": {
+      "label": "Muse-Glimmer-30B · CPU tokenization · 23b1a979c59d",
+      "hash": "b8660de27cc76212543188878a0a303d7938db6c3c6111b5a96431d8c7926e0f"
+    },
+    "aed590dc652c": {
+      "label": "gpt-oss-20b (77f91859) · CPU data-processing · 77f9185960eb",
+      "hash": "aed590dc652c6bd597e253046c084db209d44d40c1773ee6ee9b28ce5f4d0337"
+    },
+    "5636b5190dac": {
+      "label": "gpt-oss-20b (77f91859) · CPU tokenization · 77f9185960eb",
+      "hash": "5636b5190dac70fe9d04054c5d8151a4c3f2c91aa02834e189921207e9e910f4"
+    },
+    "c3c1f1ab9029": {
+      "label": "gpt-oss-20b (cb8fa888) · CPU data-processing · cb8fa8883535",
+      "hash": "c3c1f1ab9029d998ff8ebcc8a4fc0559c1678a480dc542460190d5136b63d395"
+    },
+    "7090feb1d914": {
+      "label": "gpt-oss-20b (cb8fa888) · CPU tokenization · cb8fa8883535",
+      "hash": "7090feb1d91424eb807ade6bd65101303ef22b042372d096dc3bfb29f2961f0b"
+    },
+    "341603f4c600": {
+      "label": "Saved checkpoints · measured forecasts",
+      "hash": "341603f4c600840c1284eff1c4e62759c8202cadf763496a8c5a17bf13517023"
+    },
+    "61f5390c3d36": {
+      "label": "Teacher forecasts · training trials",
+      "hash": "61f5390c3d366681beaf9535505585fc5c7dd3afdd209f620c80c46ff592e1bd"
+    },
+    "5bd273203959": {
+      "label": "Multi-turn search · training trials",
+      "hash": "5bd2732039595eb08098a0e95db0d94fc64abc09c377b0da1e37a5558c77e338"
     }
   },
   "outcomesHash": "39f33e0ad1a748e9daca66e4a067171dc66dcaff158cd52426c8d32a74f11ea3"
