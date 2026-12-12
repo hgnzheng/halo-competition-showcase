@@ -1,3 +1,4 @@
+import { ClinicalReplay } from "./Investigation";
 import { useRef, useState } from "react";
 import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react";
 import { trials, rules, outcomesHash, type Trial } from "./model";
@@ -232,6 +233,7 @@ export default function Trials() {
         </aside>
         <TrialView key={trial.id} item={trial} />
       </div>
+      <ClinicalReplay />
     </>
   );
 }

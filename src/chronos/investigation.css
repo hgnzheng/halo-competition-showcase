@@ -1,0 +1,92 @@
+.ix {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.ix article,
+.ix figure,
+.ix details,
+.ix p {
+  max-width: 76ch;
+}
+.ix h3 {
+  font: normal clamp(1.4rem, 3vw, 2rem)/1.18 var(--serif);
+  margin: 1.4rem 0 0.6rem;
+}
+.ix details {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule);
+}
+.ix summary {
+  cursor: pointer;
+  color: var(--accent-ink);
+}
+.ix pre {
+  font: 0.8rem/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ix label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  min-width: 0;
+}
+.ix select,
+.ix button {
+  font: inherit;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--slate);
+  padding: 0.54rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+.ix select {
+  width: 100%;
+  max-width: 34rem;
+}
+.ix button[aria-current],
+.ix button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.ix button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ixsteps,
+.ixfilters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 1.2rem 0;
+  list-style: none;
+}
+.ixsteps li button {
+  min-width: 44px;
+}
+.ixpolicies {
+  list-style: none;
+  padding: 0;
+  font: 0.8rem/2 var(--mono);
+}
+.ix figure {
+  margin: 1.6rem 0;
+}
+.ix svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font: 16px var(--mono);
+  fill: currentColor;
+}
+.ix figcaption {
+  font-size: 0.86rem;
+}
+.ix figcaption span {
+  color: var(--accent-ink);
+}

@@ -1,3 +1,4 @@
+import { Measurements } from "./Investigation";
 import { useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight } from "lucide-react";
 import { benchmarks, fmt, idLabel, sources, type Benchmark, type Track, type Point } from "./model";
@@ -448,6 +449,7 @@ export default function Optimization() {
         </p>
       </section>
       <Preparation />
+      <Measurements />
       {selected && <Workloads track={selected} close={() => setSelected(null)} />}
     </>
   );
