@@ -265,12 +265,12 @@ function Lead() {
           clinical trial forecasts
         </h1>
         <p className="dek">
-          Chronos pairs five faster Halo 1.3.0 training builds with four open models fine-tuned to
-          forecast clinical trial outcomes. Training speed reaches 4.55× for Qwen3.5-35B-A3B, 4.02×
-          with 53.8% less launch-to-exit time for Muse-Glimmer-30B on 8× H100, and{" "}
-          {multiplier(rows[0]!.gain, 0)} for Inkling 2 Mini on one H200. Fine-tuned Muse Glimmer
-          reached 78.18% pooled accuracy across 773 held-out 2026 questions (up from 70.63%) and
-          77.98% Summer 2026 yes/no macro-F1, while White Circle completed{" "}
+          Five faster builds of the Halo 1.3.0 training framework, paired with four open models
+          fine-tuned to forecast clinical trial outcomes. Training speed reaches 4.55× for
+          Qwen3.5-35B-A3B, 4.02× with 53.8% less launch-to-exit time for Muse-Glimmer-30B on 8×
+          H100, and {multiplier(rows[0]!.gain, 0)} for Inkling 2 Mini on one H200. Fine-tuned
+          Muse-Glimmer-30B reached 78.18% pooled accuracy across 773 held-out 2026 questions (up
+          from 70.63%) and 77.98% Summer 2026 yes/no macro-F1, while White Circle completed{" "}
           {count(policy.total_live_reviews)} live training reviews with zero local substitutes.
         </p>
         <div className="leadlinks">
@@ -444,9 +444,9 @@ function TrackInfo({ row: t }: { row: Track }) {
 }
 
 function trackStatusText(t: Track): string {
-  if (t.phases) return multiplier(t.phases[0]!.gain, 0) + " GPU lock";
+  if (t.phases) return multiplier(t.phases[0]!.gain, 0) + " verified";
   if (t.means) {
-    if (t.id === clinical.id) return fmt(t.means[1], 6) + " pooled acc lock";
+    if (t.id === clinical.id) return fmt(t.means[1], 6) + " pooled accuracy (verified)";
     if (!t.draft_pass) return fmt(t.means[1]! * 100, 2) + "% acc · dry-run supervised checkpoint";
     return fmt(t.means[1]! * 100, 2) + "% acc · " + ((t as unknown as { selected_path?: string }).selected_path || "offline/merged");
   }
@@ -465,8 +465,8 @@ function Register() {
     const okModel = model === "All models" || model === t.model;
     const okStatus =
       status === "All results" ||
-      (status === "Verified lock" && t.verified) ||
-      (status === "Withheld draft" && t.status === "DRAFT_SFT_FALLBACK") ||
+      (status === "Verified" && t.verified) ||
+      (status === "Withheld" && t.status === "DRAFT_SFT_FALLBACK") ||
       (status === "Pending GPU" && !t.verified && t.status !== "DRAFT_SFT_FALLBACK");
     return okKind && okModel && okStatus;
   });
@@ -485,7 +485,7 @@ function Register() {
         <h2>Nine submitted tracks (two optional tracks withheld)</h2>
         <span aria-live="polite">
           {filtered.length} of {tracks.length} tracks ({verifiedCount} verified · {draftCount}{" "}
-          withheld draft · {pendingCount} pending GPU)
+          withheld · {pendingCount} pending GPU)
         </span>
       </div>
       <p>
@@ -505,7 +505,7 @@ function Register() {
           ))}
         </select>
         <select aria-label="Status" value={status} onChange={(e) => chooseStatus(e.target.value)}>
-          {["All results", "Verified lock", "Withheld draft", "Pending GPU"].map((s) => (
+          {["All results", "Verified", "Withheld", "Pending GPU"].map((s) => (
             <option key={s}>{s}</option>
           ))}
         </select>
@@ -542,7 +542,7 @@ function CpuLocksTable() {
       <div className="labelled">
         <div>
           <p className="eyeline">16 pinned CPU cores</p>
-          <h2>Six-track text preparation locks</h2>
+          <h2>16-core CPU text preparation</h2>
         </div>
         <Source ids={["11-track status registry"]} label="Status receipt" />
       </div>
@@ -552,7 +552,7 @@ function CpuLocksTable() {
         interleaved runs on 100,000 documents, with exact SHA-256 output matches. Full data
         processing includes tokenization.
       </p>
-      <table aria-label="16-CPU preparation locks across six tracks">
+      <table aria-label="16-core CPU text preparation across six tracks">
         <thead>
           <tr>
             <th>Track</th>
@@ -699,10 +699,59 @@ function Matrix() {
   );
 }
 
+function OptDiagrams() {
+  const figs = [
+    {
+      file: "fig_v46_opt_system_stack.svg",
+      alt: "Three-stage Halo optimization stack: CPU-16 data prep, GPU kernels and routing, and memory planner",
+      caption:
+        "Where the speedup comes from: parallel 16-core CPU prep, fused GPU kernels, and memory-planner fixes unlocking 8k–32k context.",
+    },
+    {
+      file: "fig_v45_opt_wallclock_time_saved.svg",
+      alt: "Measured launch-to-exit wall-clock time saved on eight H100 GPUs",
+      caption:
+        "Summed launch-to-exit time across shared workloads on 8× H100 (up to 53.8% faster on Muse-Glimmer-30B).",
+    },
+    {
+      file: "fig_v45_compensated_bf16_ssd_and_opt6.svg",
+      alt: "Three-pass BF16 to FP32 Mamba kernel and verified GPU training speedups",
+      caption:
+        "Nemotron's 3-pass BF16→FP32 Mamba kernel (0/50,048 mismatches) and verified training speedups with newly fitting context lengths.",
+    },
+    {
+      file: "fig_v45_gemma_cycle_fix.svg",
+      alt: "Gemma 4 checkpointing reference cycle and target = None fix",
+      caption:
+        "Breaking the C++/Python reference cycle in Gemma 4 checkpointing lowered 16k peak memory from 64.8 to 50.0 GiB (3/3 fit).",
+    },
+  ];
+  return (
+    <section className="pub-section">
+      <p className="eyeline">Systems overview</p>
+      <h2>How the Halo speedups work</h2>
+      <div className="diagram-gallery">
+        {figs.map((f) => (
+          <figure key={f.file} className="diagram-card">
+            <img src={"./" + f.file} alt={f.alt} loading="lazy" />
+            <figcaption>
+              {f.caption}{" "}
+              <a href={"./" + f.file} target="_blank" rel="noreferrer">
+                Open SVG <ArrowUpRight size={13} />
+              </a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function Results() {
   return (
     <>
       <Lead />
+      <OptDiagrams />
       <Register />
       <CpuLocksTable />
       <Matrix />
@@ -937,6 +986,40 @@ export function Clinical() {
         questions, Inkling 2 Mini pooled accuracy rose from {fmt(clinical.means![0], 6)} (47.61%) to{" "}
         {fmt(clinical.means![1], 6)} (69.43%).
       </Heading>
+      <section className="pub-section">
+        <p className="eyeline">Pipeline &amp; frontier overview</p>
+        <h2>Zero-overlap split, training pipeline, and held-out accuracy</h2>
+        <div className="diagram-gallery">
+          <figure className="diagram-card">
+            <img
+              src="./fig_v46_clinical_pipeline_and_splits.svg"
+              alt="Zero-overlap temporal split and clinical post-training pipeline"
+              loading="lazy"
+            />
+            <figcaption>
+              Strict temporal split (0 shared trials or protocols) and 2026 held-out accuracy jumps
+              across Muse-Glimmer, Gemma 4, and Inkling 2 Mini.{" "}
+              <a href="./fig_v46_clinical_pipeline_and_splits.svg" target="_blank" rel="noreferrer">
+                Open SVG <ArrowUpRight size={13} />
+              </a>
+            </figcaption>
+          </figure>
+          <figure className="diagram-card">
+            <img
+              src="./fig_v45_clinical_frontier_and_retention.svg"
+              alt="Clinical trial macro-F1 versus GPT-6.3-Astra and 400-question general-skill retention"
+              loading="lazy"
+            />
+            <figcaption>
+              Held-out 2026 clinical macro-F1 alongside GPT-6.3-Astra baselines and 400-question
+              general-skill retention.{" "}
+              <a href="./fig_v45_clinical_frontier_and_retention.svg" target="_blank" rel="noreferrer">
+                Open SVG <ArrowUpRight size={13} />
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
       <ClinicalLeaderboardSection />
       <section className="pub-section">
         <p className="eyeline">Calibration &amp; retention</p>
@@ -1035,7 +1118,7 @@ export function Clinical() {
           seeds).
         </p>
         <a className="inline-link" href="#trials">
-          Read the time-locked trial evidence <ArrowRight size={16} />
+          Read the held-out trial evidence <ArrowRight size={16} />
         </a>
         <Figure index={2} />
       </section>

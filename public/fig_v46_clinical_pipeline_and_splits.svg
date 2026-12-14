@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 616" width="740" height="616" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">Zero-overlap temporal split and clinical post-training pipeline</title>
+  <desc id="fig-desc">Top band: zero-overlap temporal split from Pre-2025 Train (33k rows) and 2025 Dev (808 questions) across a strict zero-overlap divider (0 shared trials or protocols) to 2026 Test (773 questions, 274 trials). Bottom band: Base Model -&gt; SFT -&gt; Brier / White Circle RL -&gt; 3-Seed Eval + 400 Skills, showing 2026 held-out accuracy jumps: Muse-Glimmer 70.6% to 78.2%, Gemma 4 54.5% to 72.3%, Inkling 2 Mini 47.6% to 69.4%.</desc>
+  <rect x="1" y="1" width="738" height="614" rx="12" fill="#fafaf8" stroke="#e2e8f0" stroke-width="2"/>
+  <defs>
+    <marker id="arr_s" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#334155"/>
+    </marker>
+    <marker id="arr_t2" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <!-- Band 1: Zero-Overlap Temporal Split -->
+  <text id="b1_title" x="28" y="44" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Zero-overlap temporal split</text>
+  <line x1="28" y1="60" x2="712" y2="60" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Train box -->
+  <rect x="28" y="78" width="212" height="84" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text id="sp_tr1" x="134" y="113" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Pre-2025 Train</text>
+  <text id="sp_tr2" x="134" y="143" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#475569">33k rows</text>
+
+  <!-- Arrow Train -> Dev -->
+  <line x1="240" y1="120" x2="266" y2="120" stroke="#334155" stroke-width="2.5" marker-end="url(#arr_s)"/>
+
+  <!-- Dev box -->
+  <rect x="270" y="78" width="144" height="84" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text id="sp_dv1" x="342" y="113" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">2025 Dev</text>
+  <text id="sp_dv2" x="342" y="143" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#475569">808 q</text>
+
+  <!-- Red zero-overlap firewall line -->
+  <line x1="444" y1="70" x2="444" y2="180" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="7,5"/>
+
+  <!-- 2026 Test box -->
+  <rect x="474" y="78" width="238" height="84" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/>
+  <text id="sp_te1" x="593" y="113" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">2026 Test</text>
+  <text id="sp_te2" x="593" y="143" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">773 q · 274 trials</text>
+
+  <!-- Red zero-overlap callout pill centered on the red divider -->
+  <rect x="244" y="182" width="400" height="40" rx="20" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text id="sp_zero" x="444" y="209" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#dc2626">0 shared trials or protocols</text>
+
+  <!-- Band Divider -->
+  <line x1="28" y1="244" x2="712" y2="244" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Band 2: Post-Training Pipeline -->
+  <text id="b2_title" x="28" y="282" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Post-training pipeline</text>
+
+  <!-- 4 Pipeline Steps -->
+  <rect x="28" y="304" width="136" height="76" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text id="p_s1a" x="96" y="336" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Base</text>
+  <text id="p_s1b" x="96" y="364" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#475569">Model</text>
+
+  <line x1="164" y1="342" x2="192" y2="342" stroke="#334155" stroke-width="2.5" marker-end="url(#arr_s)"/>
+
+  <rect x="196" y="304" width="104" height="76" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text id="p_s2a" x="248" y="350" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0f172a">SFT</text>
+
+  <line x1="300" y1="342" x2="328" y2="342" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr_t2)"/>
+
+  <rect x="332" y="304" width="164" height="76" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/>
+  <text id="p_s3a" x="414" y="336" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Brier /</text>
+  <text id="p_s3b" x="414" y="364" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">WC RL</text>
+
+  <line x1="496" y1="342" x2="524" y2="342" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr_t2)"/>
+
+  <rect x="528" y="304" width="184" height="76" rx="10" fill="#0f766e"/>
+  <text id="p_s4a" x="620" y="336" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#ffffff">3-Seed Eval</text>
+  <text id="p_s4b" x="620" y="364" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#ccfbf1">+ 400 Skills</text>
+
+  <!-- Results card: 2026 Pooled Accuracy Jump -->
+  <rect x="28" y="402" width="684" height="192" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text id="j_hdr" x="46" y="436" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#334155">2026 held-out accuracy</text>
+  <rect x="466" y="419" width="16" height="16" rx="4" fill="#94a3b8"/>
+  <text id="j_leg_b" x="488" y="435" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#475569">Base</text>
+  <rect x="576" y="419" width="16" height="16" rx="4" fill="#0f766e"/>
+  <text id="j_leg_t" x="598" y="435" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Tuned</text>
+  <line x1="46" y1="448" x2="694" y2="448" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text id="j_lbl_m" x="46" y="481" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Muse-Glimmer</text>
+  <rect x="244.0" y="463" width="236.0" height="22" rx="6" fill="#f1f5f9"/>
+  <rect id="j_bt_m" x="244.0" y="463" width="184.5" height="22" rx="6" fill="#0f766e"/>
+  <rect id="j_bb_m" x="244.0" y="463" width="166.7" height="22" rx="6" fill="#94a3b8"/>
+  <line x1="410.7" y1="463" x2="410.7" y2="485" stroke="#ffffff" stroke-width="2"/>
+  <text id="j_val_m" x="498" y="481" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">70.6% → 78.2%</text>
+  <text id="j_lbl_g" x="46" y="529" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Gemma 4</text>
+  <rect x="244.0" y="511" width="236.0" height="22" rx="6" fill="#f1f5f9"/>
+  <rect id="j_bt_g" x="244.0" y="511" width="170.7" height="22" rx="6" fill="#0f766e"/>
+  <rect id="j_bb_g" x="244.0" y="511" width="128.5" height="22" rx="6" fill="#94a3b8"/>
+  <line x1="372.5" y1="511" x2="372.5" y2="533" stroke="#ffffff" stroke-width="2"/>
+  <text id="j_val_g" x="498" y="529" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">54.5% → 72.3%</text>
+  <text id="j_lbl_i" x="46" y="577" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Inkling 2 Mini</text>
+  <rect x="244.0" y="559" width="236.0" height="22" rx="6" fill="#f1f5f9"/>
+  <rect id="j_bt_i" x="244.0" y="559" width="163.9" height="22" rx="6" fill="#0f766e"/>
+  <rect id="j_bb_i" x="244.0" y="559" width="112.4" height="22" rx="6" fill="#94a3b8"/>
+  <line x1="356.4" y1="559" x2="356.4" y2="581" stroke="#ffffff" stroke-width="2"/>
+  <text id="j_val_i" x="498" y="577" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">47.6% → 69.4%</text>
+</svg>

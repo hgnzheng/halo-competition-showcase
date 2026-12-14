@@ -36,7 +36,7 @@ export default function App() {
 
   const [name, Page] = nav[page]!;
   useEffect(() => {
-    document.title = name + " · Halo 1.3.0 & Clinical Forecasting (Chronos)";
+    document.title = name + " · Faster Halo Training & Clinical Forecasting";
   }, [name]);
 
   return (
@@ -65,7 +65,7 @@ export default function App() {
       >
         <div className="shell top">
           <a className="brand" href="#optimization" onClick={() => setExpanded(false)}>
-            <img src="./mark.svg" alt="" width="30" height="30" /> Halo 1.3.0 · Chronos
+            <img src="./mark.svg" alt="" width="30" height="30" /> Halo 1.3.0 &amp; Clinical Forecasting
           </a>
           <button
             ref={toggle}
@@ -109,7 +109,7 @@ export default function App() {
         )}
       </main>
       <footer className="shell">
-        <span>Halo 1.3.0 &amp; Chronos &nbsp; / &nbsp; 14 December 2026 &nbsp; / &nbsp; Team lead @hgnzheng</span>
+        <span>Halo 1.3.0 &amp; Clinical Forecasting &nbsp; / &nbsp; 14 December 2026 &nbsp; / &nbsp; Team lead @hgnzheng</span>
         <button
           onClick={() => {
             document.querySelector<HTMLAnchorElement>(".brand")?.focus();

@@ -180,7 +180,7 @@ export default function Trials() {
   }
   return (
     <>
-      <Heading tag="Clinical trials" title="Time-locked trial explorer">
+      <Heading tag="Clinical trials" title="Held-out clinical trial explorer">
         Read the evidence available before each trial’s start date or first registry posting,
         whichever came first. Make a forecast, then reveal the outcome reported in 2026.
       </Heading>

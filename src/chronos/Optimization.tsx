@@ -336,7 +336,7 @@ function Preparation() {
                     <>
                       {fmt(gpu.gain, 4)}×
                       <small>
-                        {gpu.locked ? "Lock" : "Prior run"} · {gpu.commit.slice(0, 8)}
+                        {gpu.locked ? "Verified" : "Prior run"} · {gpu.commit.slice(0, 8)}
                       </small>
                     </>
                   ) : (
@@ -510,7 +510,7 @@ export default function Optimization() {
         </p>
         <p className="note below">
           Each comparison uses baseline <code>{results.baseline.slice(0, 8)}</code>. The GPU column
-          above distinguishes published locks from earlier runs.{" "}
+          above distinguishes verified runs from earlier runs.{" "}
           <Source ids={["Six-track scorecard"]} label="Scorecard" />
         </p>
       </section>

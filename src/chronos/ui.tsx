@@ -166,5 +166,5 @@ export function Heading({
 }
 
 export function Pending() {
-  return <em className="pending">Pending lock</em>;
+  return <em className="pending">Withheld</em>;
 }
