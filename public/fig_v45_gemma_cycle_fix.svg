@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 410" width="600" height="410" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">Gemma 4 reference cycle fix in scoped_checkpoint_func</title>
+  <desc id="fig-desc">Five-node reference cycle: Autograd graph to Checkpoint node (C++ opaque) to in_scope closure to Shared KV dict to Grad tensor and back to Autograd graph. Setting target = None breaks the cycle after recompute, lowering 16,384-token peak memory from 64.8 GiB (2/3 fit) to 50.0 GiB (3/3 fit).</desc>
+  <rect x="1" y="1" width="598" height="408" rx="12" fill="#fafaf8" stroke="#e2e8f0" stroke-width="2"/>
+  <defs>
+    <marker id="arr_k4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr_r4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <text id="lbl_g_title" x="24" y="40" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Gemma 4 reference cycle</text>
+  <line x1="24" y1="54" x2="576" y2="54" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Box 1: Autograd graph (top-left) -->
+  <rect x="24" y="72" width="218" height="58" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <text id="lbl_g_b1" x="133" y="108" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Autograd graph</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="242" y1="101" x2="320" y2="101" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arr_k4)"/>
+
+  <!-- Box 2: Checkpoint node (C++) (top-right) -->
+  <rect x="328" y="68" width="248" height="66" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+  <text id="lbl_g_b2a" x="452" y="96" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Checkpoint node</text>
+  <text id="lbl_g_b2b" x="452" y="122" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#dc2626">(C++ opaque)</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="452" y1="134" x2="452" y2="164" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arr_k4)"/>
+
+  <!-- Box 3: in_scope closure (mid-right) -->
+  <rect x="336" y="172" width="240" height="54" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <text id="lbl_g_b3" x="456" y="206" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">in_scope closure</text>
+
+  <!-- Arrow 3 -> 4 (CUT BY target = None) -->
+  <line x1="456" y1="226" x2="456" y2="278" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,4" marker-end="url(#arr_r4)"/>
+  <!-- Red cut X mark -->
+  <line x1="444" y1="244" x2="468" y2="262" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+  <line x1="468" y1="244" x2="444" y2="262" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cut label box on the left of the cut arrow -->
+  <rect x="242" y="234" width="188" height="36" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text id="lbl_g_cut" x="336" y="259" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#dc2626">target = None</text>
+
+  <!-- Box 4: Shared KV dict (bottom-right) -->
+  <rect x="336" y="286" width="240" height="54" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <text id="lbl_g_b4" x="456" y="320" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Shared KV dict</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="336" y1="313" x2="250" y2="313" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arr_k4)"/>
+
+  <!-- Box 5: Grad tensor (bottom-left) -->
+  <rect x="24" y="286" width="218" height="54" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <text id="lbl_g_b5" x="133" y="320" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Grad tensor</text>
+
+  <!-- Arrow 5 -> 1 (up left side closing the ring) -->
+  <line x1="133" y1="286" x2="133" y2="138" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arr_k4)"/>
+
+  <!-- Bottom result badge -->
+  <rect x="24" y="356" width="552" height="40" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <text id="lbl_g_res" x="300" y="383" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">16k peak: 64.8 → 50.0 GiB (3/3 fit)</text>
+</svg>

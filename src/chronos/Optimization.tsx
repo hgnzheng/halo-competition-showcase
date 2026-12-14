@@ -101,7 +101,7 @@ function Workloads({ track, close }: { track: Track; close: () => void }) {
             {lock.devices} × {lock.gpu} · {lock.repeats} repeats · Peak allocation{" "}
             <span className="num">{fmt(lock.vram, 2)} GiB</span>
           </p>
-          {meta && <p>Wave 2 · Full fine-tuning in BF16 precision</p>}
+          {meta && <p>Full fine-tuning in 16-bit brain floating-point (BF16) precision</p>}
           {peak && fastest?.before != null && fastest.after != null && (
             <p>
               Speedup peaked at {idLabel(peak.key)}. At {idLabel(fastest.key)}, peak memory changed

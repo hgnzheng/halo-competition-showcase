@@ -1,24 +1,21 @@
-# Project Migration Hub
+# Halo 1.3.0 Training Speed and Clinical Forecasting Explorer (Chronos)
 
-/skill:migrate-external-project Source: code archive. Migrate the attached project into Lovable.
+**Team lead:** `@hgnzheng` · Built with [Lovable](https://lovable.dev) for the White Circle Halo Competition.
 
-This project was built with [Lovable](https://lovable.dev).
+This interactive web app lets reviewers inspect our nine submitted Halo 1.3.0 tracks:
 
-## Build with Lovable
+- **Results:** Five training-speed optimization builds (up to 4.55× steady-state throughput and 53.8% less launch-to-exit time), 16-core CPU text preparation benchmarks, and four-target GPU register-spill checks.
+- **Forecasts:** The 38-model pre-cutoff clinical trial forecasting leaderboard, Fall 2026 base-rate calibration checks, and 400-question general-skill retention scores.
+- **White Circle:** 4,953 live policy reviews across Halo online reinforcement learning with an interactive 8-rule filter and reward-variance analysis.
+- **Brief & archive:** Executive summary and 778-session privacy-scanned coding-agent explorer.
+- **Trial explorer & code archive:** Time-locked clinical trial protocol inspector (with SHA-256 verified outcome reveal) and earlier GPT-OSS code-security review archive.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/3367b2be-a7e0-44b9-ab32-ff15035d6955).
+## Local development
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js 20+ and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm install
+npm test
+npm run build
 ```

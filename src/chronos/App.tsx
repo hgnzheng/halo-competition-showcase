@@ -3,18 +3,19 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUp, Menu, X } from "lucide-react";
 import { keys } from "./model";
 import { Source, SourceProvider } from "./ui";
-import Optimization from "./Optimization";
-import { Code, Partners } from "./Partners";
+import { Results, Clinical, Reviews, BriefAndArchive } from "./Publication";
+import "./publication.css";
+import { Code } from "./Partners";
 
-const Forecasts = lazy(() => import("./Forecasts"));
 const Trials = lazy(() => import("./Trials"));
 
 const nav = [
-  ["Optimization", Optimization],
-  ["Forecasts", Forecasts],
+  ["Results", Results],
+  ["Forecasts", Clinical],
+  ["White Circle", Reviews],
+  ["Brief & archive", BriefAndArchive],
   ["Trial explorer", Trials],
-  ["Secure code", Code],
-  ["Partners", Partners],
+  ["Code archive", Code],
 ] as const;
 
 export default function App() {
@@ -35,7 +36,7 @@ export default function App() {
 
   const [name, Page] = nav[page]!;
   useEffect(() => {
-    document.title = name + " · CHRONOS Research";
+    document.title = name + " · Halo 1.3.0 & Clinical Forecasting (Chronos)";
   }, [name]);
 
   return (
@@ -64,7 +65,7 @@ export default function App() {
       >
         <div className="shell top">
           <a className="brand" href="#optimization" onClick={() => setExpanded(false)}>
-            <img src="./mark.svg" alt="" width="30" height="30" /> CHRONOS
+            <img src="./mark.svg" alt="" width="30" height="30" /> Halo 1.3.0 · Chronos
           </a>
           <button
             ref={toggle}
@@ -108,7 +109,7 @@ export default function App() {
         )}
       </main>
       <footer className="shell">
-        <span>CHRONOS &nbsp; / &nbsp; Berkeley</span>
+        <span>Halo 1.3.0 &amp; Chronos &nbsp; / &nbsp; 14 December 2026 &nbsp; / &nbsp; Team lead @hgnzheng</span>
         <button
           onClick={() => {
             document.querySelector<HTMLAnchorElement>(".brand")?.focus();

@@ -110,7 +110,7 @@ function Receipts({ ids, close }: { ids: string[]; close: () => void }) {
   );
   return (
     <Dialog close={close} title="Source register">
-      <p>Each SHA-256 fingerprint identifies the exact file used for this release.</p>
+      <p>Each SHA-256 hash identifies the exact file used for this release.</p>
       <SearchBox value={term} change={setTerm} label="Find a source or hash" />
       {list.map(([id, s]) => (
         <div key={id} className="receipt">
@@ -157,7 +157,7 @@ export function Heading({
   return (
     <div className="heading">
       <p className="dateline">
-        <span>{tag}</span> · December 2026
+        <span>{tag}</span> · 14 December 2026
       </p>
       <h1>{title}</h1>
       <p className="abstract">{children}</p>

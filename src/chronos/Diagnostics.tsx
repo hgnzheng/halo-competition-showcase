@@ -91,7 +91,8 @@ export function Calibration() {
             })}
           </div>
           <p>
-            The intercept changed {selected.scores.offset.flips} of {name}’s {replay.n} decisions.
+            For this earlier checkpoint, the intercept changed {selected.scores.offset.flips} of {name}’s{" "}
+            {replay.n} decisions.
             Its Macro-F1 fell from <span className="num">{fmt(selected.scores.raw.f1, 4)}</span> to{" "}
             <span className="num">{fmt(selected.scores.offset.f1, 4)}</span>. Temperature-only
             scaling preserved the original score.

@@ -1,4 +1,3 @@
-import { CodeRuns } from "./FinalRuns";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { security, partners, sources } from "./model";
@@ -22,9 +21,9 @@ export function Code() {
   ] as const;
   return (
     <>
-      <Heading tag="Defensive evaluation" title="Secure code evaluation">
-        White Circle reviewed archived code from a fine-tuned GPT-OSS model. We compared its
-        decisions with the results of functional and security tests.
+      <Heading tag="Earlier experiments" title="Code review archive">
+        White Circle reviewed code from an earlier GPT-OSS model. We compared its flags with tests
+        of correctness and security. The current GPT-OSS track evaluates clinical forecasts.
       </Heading>
       <div className="row-title controls">
         <h2>Review by test suite</h2>
@@ -72,8 +71,8 @@ export function Code() {
           </div>
         </div>
         <p className="note">
-          The policy accepted only nonempty outputs that received an explicit unflagged score. Model
-          checkpoint &nbsp;<code>{security.arm}</code>
+          The policy accepted only non-empty outputs that passed without any flag. Model checkpoint
+          &nbsp;<code>{security.arm}</code>
         </p>
       </figure>
       {security.refs
@@ -83,10 +82,10 @@ export function Code() {
             {sources[id]!.label} <Source ids={[id]} label="Comparison receipt" />
           </p>
         ))}
-      <CodeRuns />
+
       <h2 className="subheading">Remediation references</h2>
       <p className="note above">
-        These archived advisories provide independent examples of defensive guidance.
+        Independent security advisories for these issue types.
       </p>
       <table className="references">
         <thead>

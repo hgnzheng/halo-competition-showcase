@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 534" width="600" height="534" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">Nemotron compensated BF16 kernel and verified GPU training speedups</title>
+  <desc id="fig-desc">Nemotron compensated BF16 matrix product (a = a0 + a1, b = b0 + b1; 3 BF16 passes; 0/50,048 mismatches vs IEEE FP32 reference), plus verified three-repeat GPU SFT speedups and newly fitting sequence lengths: opt-hf 4.549x (4k–8k), opt-meta 4.024x (8k–32k), opt-inkling 3.373x (32k), opt-nemotron 1.437x (32k), opt-gemma 1.391x (8k–32k).</desc>
+  <rect x="1" y="1" width="598" height="532" rx="12" fill="#fafaf8" stroke="#e2e8f0" stroke-width="2"/>
+  <defs>
+    <marker id="arr_t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr_k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <text id="lbl_top_title" x="24" y="42" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Nemotron kernel</text>
+  <rect x="424" y="16" width="152" height="36" rx="18" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <text id="lbl_top_badge" x="500" y="41" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">0 / 50,048</text>
+
+  <!-- Left input split boxes -->
+  <rect x="24" y="72" width="128" height="46" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text id="lbl_in_a" x="88" y="102" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">a = a₀+a₁</text>
+  <rect x="24" y="144" width="128" height="46" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text id="lbl_in_b" x="88" y="174" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">b = b₀+b₁</text>
+
+  <!-- Fan-out connectors -->
+  <path d="M 152 95 L 182 95 L 182 167 L 152 167" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="182" y1="131" x2="210" y2="131" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arr_k)"/>
+
+  <!-- Center 3-pass BF16 box -->
+  <rect x="218" y="68" width="212" height="126" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/>
+  <text id="lbl_tc_hdr" x="324" y="96" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">3 BF16 passes</text>
+  <rect x="232" y="110" width="184" height="34" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text id="lbl_tc_eq1" x="324" y="135" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">a₀b₀+a₁b₀</text>
+  <rect x="232" y="150" width="184" height="34" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text id="lbl_tc_eq2" x="324" y="175" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">+a₀b₁</text>
+
+  <!-- Right FP32 accumulator -->
+  <line x1="430" y1="131" x2="462" y2="131" stroke="#0f766e" stroke-width="3.5" marker-end="url(#arr_t)"/>
+  <rect x="470" y="96" width="106" height="70" rx="10" fill="#0f766e"/>
+  <text id="lbl_out1" x="523" y="126" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#ffffff">FP32</text>
+  <text id="lbl_out2" x="523" y="154" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#ffffff">result</text>
+
+  <line x1="24" y1="214" x2="576" y2="214" stroke="#e2e8f0" stroke-width="2"/>
+  <text id="lbl_bot_title" x="24" y="252" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Training speedup</text>
+  <text id="lbl_bot_col" x="518" y="252" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#475569">Now fits</text>
+  <line x1="152.0" y1="270" x2="152.0" y2="508" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="195.2" y1="270" x2="195.2" y2="508" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text id="lbl_opt_hf" x="24" y="305" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Qwen3.5</text>
+  <rect id="bar_opt_hf" x="152.0" y="282" width="196.5" height="32" rx="6" fill="#0f766e"/>
+  <text id="val_opt_hf" x="356.5" y="305" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">4.55×</text>
+  <rect x="460" y="282" width="116" height="32" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+  <text id="un_opt_hf" x="518" y="305" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">4k–8k</text>
+  <text id="lbl_opt_meta" x="24" y="351" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Glimmer</text>
+  <rect id="bar_opt_meta" x="152.0" y="328" width="173.9" height="32" rx="6" fill="#0f766e"/>
+  <text id="val_opt_meta" x="333.9" y="351" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">4.02×</text>
+  <rect x="460" y="328" width="116" height="32" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+  <text id="un_opt_meta" x="518" y="351" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">8k–32k</text>
+  <text id="lbl_opt_inkling" x="24" y="397" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Inkling</text>
+  <rect id="bar_opt_inkling" x="152.0" y="374" width="145.7" height="32" rx="6" fill="#0f766e"/>
+  <text id="val_opt_inkling" x="305.7" y="397" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">3.37×</text>
+  <rect x="460" y="374" width="116" height="32" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+  <text id="un_opt_inkling" x="518" y="397" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">32k</text>
+  <text id="lbl_opt_nemotron" x="24" y="443" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Nemotron</text>
+  <rect id="bar_opt_nemotron" x="152.0" y="420" width="62.1" height="32" rx="6" fill="#0f766e"/>
+  <text id="val_opt_nemotron" x="222.1" y="443" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">1.44×</text>
+  <rect x="460" y="420" width="116" height="32" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+  <text id="un_opt_nemotron" x="518" y="443" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">32k</text>
+  <text id="lbl_opt_gemma" x="24" y="489" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Gemma 4</text>
+  <rect id="bar_opt_gemma" x="152.0" y="466" width="60.1" height="32" rx="6" fill="#0f766e"/>
+  <text id="val_opt_gemma" x="220.1" y="489" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">1.39×</text>
+  <rect x="460" y="466" width="116" height="32" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+  <text id="un_opt_gemma" x="518" y="489" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">8k–32k</text>
+</svg>

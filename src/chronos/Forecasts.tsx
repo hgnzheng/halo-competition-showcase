@@ -350,7 +350,7 @@ function Leaderboard() {
         <p className="note">
           Positive {metric === "brier" ? "reductions" : "differences"} favor the listed model.{" "}
           <strong className="highlight">* q &lt; 0.05</strong> after false discovery rate (FDR)
-          adjustment. Select a model for all four scores.
+          adjustment on this earlier panel; the technical report uses Holm adjustment across 36 tests. Select a model for all four scores.
         </p>
       </div>
       {ranked.length > 0 && (
@@ -395,8 +395,8 @@ function Leaderboard() {
         </p>
         <p>
           “Token” uses the answer token’s probability. “Stated” uses the written response. “With
-          evidence” adds dated sources to four prompts. LR means logistic regression. The
-          development panel informed model selection. Fall and Live share eight trials.
+          evidence” adds dated sources to four prompts. LR means logistic regression. We used the
+          2025 development panel to select models. Fall and Live share eight trials.
         </p>
         {panel.name === "Live" && (
           <p>

@@ -1,3 +1,4 @@
+import edition from "./edition.json";
 import snapshot from "./data/verified_metrics.json";
 
 import register from "./data_v4/sources.json";
@@ -54,6 +55,39 @@ export const { panels, trials, security, partners, rules, outcomesHash } = snaps
 export const sources: Record<string, { label: string; hash: string }> = {
   ...snapshot.sources,
   ...register,
+  ...Object.fromEntries(
+    Object.entries(edition.sources).map(([id, hash]) => [id, { label: id, hash }]),
+  ),
+  reviews: { label: "White Circle · Clinical RL reviews", hash: edition.policy.hash },
+  brief: { label: "Judge executive brief", hash: edition.executive_brief.sha256 },
+  archive: { label: "778-session trajectory bundle", hash: edition.trajectories.bundle_sha256 },
+  ...Object.fromEntries(
+    edition.tracks.flatMap((t) => [
+      ...(t.phases ?? []).map(
+        (p, i) =>
+          [
+            t.id + i,
+            {
+              label: t.id + " · " + ["Training", "Tokenization", "Data processing"][i],
+              hash: p.sha256,
+            },
+          ] as const,
+      ),
+      ...(t.cpu_phases ?? []).map(
+        (p, i) =>
+          [
+            t.id + "_cpu" + i,
+            {
+              label: t.id + " · " + ["Tokenization (16 CPUs)", "Data processing (16 CPUs)"][i],
+              hash: p.sha256,
+            },
+          ] as const,
+      ),
+      ...(t.hash
+        ? [[t.id, { label: t.id + " · Clinical comparison", hash: t.hash }] as const]
+        : []),
+    ]),
+  ),
 };
 export type Trial = (typeof trials)[number];
 export const fmt = (n: number | null | undefined, dp = 3) =>
@@ -67,7 +101,7 @@ export const signed = (x: number, digits = 4) =>
 export const range = (v: number[], digits = 3) =>
   "[" + v.map((x) => fmt(x, digits)).join(", ") + "]";
 export const idLabel = (s: string) => s.replace("x", " × ");
-export const keys = ["optimization", "forecasts", "trials", "code", "partners"];
+export const keys = ["optimization", "forecasts", "partners", "brief", "trials", "code"];
 
 // Pair rate and memory on the same workload, even when an unpaired run is faster.
 export const benchmarks = tracks.map((track) => {

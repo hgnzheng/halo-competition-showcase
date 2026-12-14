@@ -6,7 +6,7 @@ import { Heading, Source } from "./ui";
 
 const checks = [
   "The cutoff falls one day before the earlier of first posting and trial start. All excerpt dates meet this cutoff.",
-  "The excerpts match the archived text verbatim. The Tavily excerpt also matches the saved search response.",
+  "The excerpts match the archived source text word for word. The Tavily excerpt also matches the saved search response.",
   "The target endpoint matches the certified protocol question.",
   "Both options reproduce the trial comparison exactly.",
   "How closely do the earlier studies resemble this trial’s population and treatment?",
@@ -153,8 +153,8 @@ function TrialView({ item: t }: { item: Trial }) {
       <section>
         <h3>Integrity checks</h3>
         <p className="note">
-          The first four checks cover the archived inputs. The others require a reviewer to assess
-          the forecast.
+          The first four checks verify the archived inputs. The remaining four guide a human
+          reviewer assessing a forecast.
         </p>
         {rules.map((rule, i) => (
           <details key={rule}>

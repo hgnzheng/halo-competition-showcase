@@ -12,7 +12,10 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import type { ConfigEnv } from "vite";
 
 const lovable = defineConfig({
-  vite: { resolve: { tsconfigPaths: true } },
+  vite: {
+    resolve: { tsconfigPaths: true },
+    build: { chunkSizeWarningLimit: 700 },
+  },
   plugins: [
     {
       name: "nitro-rolldown-output",

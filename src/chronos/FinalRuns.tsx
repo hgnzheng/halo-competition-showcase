@@ -15,9 +15,10 @@ const stages: Record<string, string> = {
   base: "Base",
   sft: "Supervised",
   grpo: "Reinforcement learning",
-  soup: "Selected mixture",
-  grpo1: "Round 1",
-  grpo2: "Round 2",
+  soup: "Weight average",
+  grpo1: "Offline preference",
+  grpo2: "Online RL round 1",
+  grpo2b: "Online RL round 2",
 };
 const periods: Record<string, string> = {
   dev_s25: "Development",
@@ -32,9 +33,9 @@ export function ClinicalRuns() {
   return (
     <section className="section">
       <div className="row-title controls">
-        <h2>CHRONOS v4</h2>
+        <h2>Clinical evaluation runs</h2>
         <select
-          aria-label="CHRONOS v4 panel"
+          aria-label="Clinical evaluation panel"
           value={period}
           onChange={(e) => choose(e.target.value)}
         >
@@ -89,7 +90,7 @@ export function CodeRuns() {
   return (
     <section className="section">
       <div className="row-title controls">
-        <h2>GPT-OSS V3++</h2>
+        <h2>Earlier GPT-OSS code-security runs</h2>
         <Source ids={["GPT-OSS V3++"]} label="Run receipt" />
       </div>
       <p className="note above">
