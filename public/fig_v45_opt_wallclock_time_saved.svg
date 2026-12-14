@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 416" width="600" height="416" role="img" aria-labelledby="fig-title fig-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 494" width="600" height="494" role="img" aria-labelledby="fig-title fig-desc">
   <title id="fig-title">Measured Launch-to-Exit Wall-Clock Time Saved Across Locked Optimization Tracks</title>
-  <desc id="fig-desc">Sum of per-workload median launch-to-exit seconds across 3 timed repeats per side from primary launch.json files: Qwen3.5: 195.9s to 117.8s (saved 78.1s, -39.9%); Glimmer: 1,083.1s to 500.4s (saved 582.7s, -53.8%); Nemotron: 952.8s to 791.5s (saved 161.3s, -16.9%); Gemma 4: 393.3s to 369.7s (saved 23.6s, -6.0%).</desc>
-  <rect x="1" y="1" width="598" height="414" rx="12" fill="#fafaf8" stroke="#e2e8f0" stroke-width="2"/>
+  <desc id="fig-desc">Sum of per-workload median launch-to-exit seconds across 3 timed repeats per side from primary launch.json files: Qwen3.5: 195.9s to 117.8s (saved 78.1s, -39.9%); Glimmer: 1,083.1s to 500.4s (saved 582.7s, -53.8%); Nemotron: 952.8s to 791.5s (saved 161.3s, -16.9%); Gemma 4: 393.3s to 369.7s (saved 23.6s, -6.0%); GPT-OSS: 454.1s to 440.7s (saved 13.4s, -3.0%).</desc>
+  <rect x="1" y="1" width="598" height="492" rx="12" fill="#fafaf8" stroke="#e2e8f0" stroke-width="2"/>
   <text id="lbl_wc_title" x="24" y="42" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Launch-to-exit (s)</text>
   <rect x="332" y="25" width="18" height="18" rx="4" fill="#94a3b8"/>
   <text id="lbl_wc_leg_s" x="356" y="41" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#475569">Stock</text>
   <rect x="444" y="25" width="18" height="18" rx="4" fill="#0f766e"/>
   <text id="lbl_wc_leg_r" x="468" y="41" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Ours</text>
   <line x1="24" y1="60" x2="576" y2="60" stroke="#e2e8f0" stroke-width="2"/>
-  <line x1="152.0" y1="70" x2="152.0" y2="402" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="152.0" y1="70" x2="152.0" y2="480" stroke="#cbd5e1" stroke-width="2"/>
   <text id="lbl_w_opt_hf" x="24" y="120" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Qwen3.5</text>
   <rect id="bar_ws_opt_hf" x="152.0" y="84" width="42.4" height="24" rx="4" fill="#94a3b8"/>
   <text id="val_ws_opt_hf" x="202.4" y="103" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#475569">196s</text>
@@ -41,4 +41,12 @@
   <text id="val_wr_opt_gemma" x="245.1" y="367" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">370s</text>
   <rect x="486" y="330" width="90" height="34" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
   <text id="pct_w_opt_gemma" x="531" y="354" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">−6%</text>
+  <text id="lbl_w_opt_gpt_oss" x="24" y="432" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">GPT-OSS</text>
+  <rect id="bar_ws_opt_gpt_oss" x="152.0" y="396" width="98.2" height="24" rx="4" fill="#94a3b8"/>
+  <text id="val_ws_opt_gpt_oss" x="258.2" y="415" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#475569">454s</text>
+  <rect id="bar_wr_opt_gpt_oss" x="152.0" y="426" width="95.3" height="24" rx="4" fill="#0f766e"/>
+  <rect x="247.3" y="426" width="2.9" height="24" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text id="val_wr_opt_gpt_oss" x="258.2" y="445" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">441s</text>
+  <rect x="486" y="408" width="90" height="34" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+  <text id="pct_w_opt_gpt_oss" x="531" y="432" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">−3%</text>
 </svg>

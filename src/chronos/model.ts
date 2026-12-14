@@ -73,7 +73,7 @@ export const sources: Record<string, { label: string; hash: string }> = {
             },
           ] as const,
       ),
-      ...(t.cpu_phases ?? []).map(
+      ...((t as { cpu_phases?: { sha256: string }[] }).cpu_phases ?? []).map(
         (p, i) =>
           [
             t.id + "_cpu" + i,

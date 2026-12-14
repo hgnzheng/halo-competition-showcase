@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 534" width="600" height="534" role="img" aria-labelledby="fig-title fig-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 580" width="600" height="580" role="img" aria-labelledby="fig-title fig-desc">
   <title id="fig-title">Nemotron compensated BF16 kernel and verified GPU training speedups</title>
-  <desc id="fig-desc">Nemotron compensated BF16 matrix product (a = a0 + a1, b = b0 + b1; 3 BF16 passes; 0/50,048 mismatches vs IEEE FP32 reference), plus verified three-repeat GPU SFT speedups and newly fitting sequence lengths: opt-hf 4.549x (4k–8k), opt-meta 4.024x (8k–32k), opt-inkling 3.373x (32k), opt-nemotron 1.437x (32k), opt-gemma 1.391x (8k–32k).</desc>
-  <rect x="1" y="1" width="598" height="532" rx="12" fill="#fafaf8" stroke="#e2e8f0" stroke-width="2"/>
+  <desc id="fig-desc">Nemotron compensated BF16 matrix product (a = a0 + a1, b = b0 + b1; 3 BF16 passes; 0/50,048 mismatches vs IEEE FP32 reference), plus verified three-repeat GPU SFT speedups and newly fitting sequence lengths: opt-hf 4.549x (4k–8k), opt-meta 4.024x (8k–32k), opt-inkling 3.373x (32k), opt-nemotron 1.437x (32k), opt-gemma 1.391x (8k–32k), opt-gpt-oss 1.170x (16k–32k).</desc>
+  <rect x="1" y="1" width="598" height="578" rx="12" fill="#fafaf8" stroke="#e2e8f0" stroke-width="2"/>
   <defs>
     <marker id="arr_t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
@@ -42,8 +42,8 @@
   <line x1="24" y1="214" x2="576" y2="214" stroke="#e2e8f0" stroke-width="2"/>
   <text id="lbl_bot_title" x="24" y="252" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Training speedup</text>
   <text id="lbl_bot_col" x="518" y="252" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#475569">Now fits</text>
-  <line x1="152.0" y1="270" x2="152.0" y2="508" stroke="#cbd5e1" stroke-width="2"/>
-  <line x1="195.2" y1="270" x2="195.2" y2="508" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <line x1="152.0" y1="270" x2="152.0" y2="554" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="195.2" y1="270" x2="195.2" y2="554" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
   <text id="lbl_opt_hf" x="24" y="305" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Qwen3.5</text>
   <rect id="bar_opt_hf" x="152.0" y="282" width="196.5" height="32" rx="6" fill="#0f766e"/>
   <text id="val_opt_hf" x="356.5" y="305" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">4.55×</text>
@@ -69,4 +69,9 @@
   <text id="val_opt_gemma" x="220.1" y="489" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">1.39×</text>
   <rect x="460" y="466" width="116" height="32" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
   <text id="un_opt_gemma" x="518" y="489" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">8k–32k</text>
+  <text id="lbl_opt_gpt_oss" x="24" y="535" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">GPT-OSS</text>
+  <rect id="bar_opt_gpt_oss" x="152.0" y="512" width="50.5" height="32" rx="6" fill="#0f766e"/>
+  <text id="val_opt_gpt_oss" x="210.5" y="535" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f172a">1.17×</text>
+  <rect x="460" y="512" width="116" height="32" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+  <text id="un_opt_gpt_oss" x="518" y="535" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0f766e">16k–32k</text>
 </svg>

@@ -265,13 +265,14 @@ function Lead() {
           clinical trial forecasts
         </h1>
         <p className="dek">
-          Five faster builds of the Halo 1.3.0 training framework, paired with four open models
+          Six faster builds of the Halo 1.3.0 training framework, paired with four open models
           fine-tuned to forecast clinical trial outcomes. Training speed reaches 4.55× for
-          Qwen3.5-35B-A3B, 4.02× with 53.8% less launch-to-exit time for Muse-Glimmer-30B on 8×
-          H100, and {multiplier(rows[0]!.gain, 0)} for Inkling 2 Mini on one H200. Fine-tuned
-          Muse-Glimmer-30B reached 78.18% pooled accuracy across 773 held-out 2026 questions (up
-          from 70.63%) and 77.98% Summer 2026 yes/no macro-F1, while White Circle completed{" "}
-          {count(policy.total_live_reviews)} live training reviews with zero local substitutes.
+          Qwen3.5-35B-A3B, 4.02× with 53.8% less launch-to-exit time for Muse-Glimmer-30B, and
+          1.17× with 16k–32k unlocked for GPT-OSS-20B on 8× H100, plus {multiplier(rows[0]!.gain, 0)}{" "}
+          for Inkling 2 Mini on one H200. Fine-tuned Muse-Glimmer-30B reached 78.18% pooled accuracy
+          across 773 held-out 2026 questions (up from 70.63%) and 77.98% Summer 2026 yes/no
+          macro-F1, while White Circle completed {count(policy.total_live_reviews)} live training
+          reviews with zero local substitutes.
         </p>
         <div className="leadlinks">
           <a href="#forecasts">
@@ -482,16 +483,16 @@ function Register() {
   return (
     <section className="register pub-section">
       <div className="labelled">
-        <h2>Nine submitted tracks (two optional tracks withheld)</h2>
+        <h2>Ten submitted tracks (one optional track withheld)</h2>
         <span aria-live="polite">
           {filtered.length} of {tracks.length} tracks ({verifiedCount} verified · {draftCount}{" "}
-          withheld · {pendingCount} pending GPU)
+          withheld{pendingCount > 0 ? ` · ${pendingCount} pending GPU` : ""})
         </span>
       </div>
       <p>
-        Every reported number links to a git commit hash and a saved result file. Nine tracks are
-        submitted (five speed-optimization builds and four clinical forecasting models), and all nine
-        pass the competition validator; two optional tracks are withheld.
+        Every reported number links to a git commit hash and a saved result file. Ten tracks are
+        submitted (six speed-optimization builds and four clinical forecasting models), and all ten
+        pass the competition validator; one optional track (<code>ft-nemotron</code>) is withheld.
       </p>
       <div className="selectors">
         <select aria-label="Model" value={model} onChange={(e) => chooseModel(e.target.value)}>
@@ -1146,7 +1147,7 @@ export function Clinical() {
         </div>
         <p>
           Team lead: <code>@hgnzheng</code>. Submitted to the White Circle Halo Competition across
-          nine submitted tracks (five optimization, four clinical post-training); two optional tracks withheld.
+          ten submitted tracks (six optimization, four clinical post-training); one optional track withheld.
         </p>
         <table className="archive-table" aria-label="Platforms used">
           <thead>
@@ -1158,7 +1159,7 @@ export function Clinical() {
           <tbody>
             <tr>
               <th scope="row">Dedicated 8× NVIDIA H100 80GB node</th>
-              <td>Three-repeat optimization benchmarks (opt-hf, opt-meta, opt-nemotron, opt-gemma) and clinical post-training (ft-meta 49.98 min, ft-gemma 47.63 min, ft-gpt-oss 7.25 min)</td>
+              <td>Three-repeat optimization benchmarks (opt-hf, opt-meta, opt-nemotron, opt-gemma, opt-gpt-oss) and clinical post-training (ft-meta 49.98 min, ft-gemma 47.63 min, ft-gpt-oss 7.25 min)</td>
             </tr>
             <tr>
               <th scope="row">Modal (1× NVIDIA H200 141GB)</th>
@@ -1174,7 +1175,17 @@ export function Clinical() {
             </tr>
             <tr>
               <th scope="row">Lovable</th>
-              <td>Interactive verification explorer and 38-model clinical trial workbench (six sections verified at 360 and 1,360 px)</td>
+              <td>
+                Interactive verification explorer and 38-model clinical trial workbench (
+                <a href="https://hargen-halo-showcase.lovable.app/" target="_blank" rel="noreferrer">
+                  live app
+                </a>
+                ,{" "}
+                <a href="https://github.com/hgnzheng/halo-competition-showcase" target="_blank" rel="noreferrer">
+                  GitHub repo
+                </a>
+                ; six sections verified at 360 and 1,360 px)
+              </td>
             </tr>
             <tr>
               <th scope="row">Nebius Token Factory</th>

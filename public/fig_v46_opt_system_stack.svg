@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 496" width="760" height="496" role="img" aria-labelledby="fig-title fig-desc">
   <title id="fig-title">Halo 1.3.0 three-stage optimization stack</title>
-  <desc id="fig-desc">Three-stage Halo optimization stack: Stage 1 CPU-16 Data Prep (4.4x to 13.1x with exact SHA-256 parity), Stage 2 GPU Kernels and Routing (fused MoE/attention and 3-pass BF16 to FP32 Mamba: 1.39x to 4.55x, 7/7 parity checks), Stage 3 Memory Planner (cycle fix and lower peak RAM unlocking 8k to 32k context and up to 53.8% wall-clock reduction).</desc>
+  <desc id="fig-desc">Three-stage Halo optimization stack: Stage 1 CPU-16 Data Prep (4.4x to 13.1x with exact SHA-256 parity), Stage 2 GPU Kernels and Routing (fused MoE/attention and 3-pass BF16 to FP32 Mamba: 1.17x to 4.55x, 7/7 parity checks), Stage 3 Memory Planner (cycle fix and lower peak RAM unlocking 8k to 32k context and up to 53.8% wall-clock reduction).</desc>
   <rect x="1" y="1" width="758" height="494" rx="12" fill="#fafaf8" stroke="#e2e8f0" stroke-width="2"/>
   <defs>
     <marker id="arr_down" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
@@ -43,7 +43,7 @@
   <text id="s2_sub" x="124" y="305" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#475569">Fused MoE · 3-pass BF16→FP32</text>
   <!-- Right metric pill -->
   <rect x="514" y="240" width="198" height="44" rx="10" fill="#0f766e"/>
-  <text id="s2_val" x="613" y="270" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">1.39×–4.55×</text>
+  <text id="s2_val" x="613" y="270" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">1.17×–4.55×</text>
   <text id="s2_tag" x="613" y="314" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#0f766e">7/7 parity checks</text>
 
   <!-- Connector 2 -> 3 -->
